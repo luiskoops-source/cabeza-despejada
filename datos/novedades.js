@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-11-29-contenido", titulo:"Cuatro preguntas, un mito y una frase más", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: qué parte del cigarro causa el cáncer, el alcohol diario y la presión arterial, el tramadol y las convulsiones, y si el THC pasa a la leche materna.",
+    "En la guía de cocaína, el mito de que tener trabajo y pagar las cuentas descarta un problema con la cocaína.",
+    "En Lo que dice la voz: cuando la voz dice que todos tienen un vicio y el tuyo es este."
+  ]},
   {id:"2026-11-28-contenido", titulo:"Cuatro preguntas, un mito y una frase más", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: si los cigarros mentolados dañan menos, empezar con marihuana en la adolescencia, el efecto de una benzodiacepina a la mañana siguiente, y la tolerancia a la ketamina.",
     "En la guía de tabaco, el mito de que la pipa de agua (narguile) es más suave porque el agua filtra el humo.",

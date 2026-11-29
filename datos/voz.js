@@ -162,3 +162,8 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Llevo pocos días, no vale la pena cuidar algo tan chico.",r:"Los primeros días son los más caros: cuestan más que cualquiera de los que vienen después, porque el cuerpo y la cabeza todavía están pidiendo. Que el número sea chico no lo hace poco; es justo lo que hay que cuidar hoy. Las semanas y los meses se hacen de estos días, y este ya casi está."}
 );
+
+/* Frase agregada el 29 de noviembre de 2026: cuando la voz normaliza el consumo comparándolo con cualquier otro hábito. */
+window.VOZ.push(
+ {f:"Todos tienen un vicio; el mío es este.",r:"Puede ser. La pregunta no es si tienes un vicio, sino qué te está costando este: la plata, el sueño, las mañanas, la gente que te importa. Si estás en esta app es porque algo de eso ya lo notaste. No hace falta compararse con nadie: basta con mirar lo que te cuesta a ti."}
+);
