@@ -167,3 +167,8 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Todos tienen un vicio; el mío es este.",r:"Puede ser. La pregunta no es si tienes un vicio, sino qué te está costando este: la plata, el sueño, las mañanas, la gente que te importa. Si estás en esta app es porque algo de eso ya lo notaste. No hace falta compararse con nadie: basta con mirar lo que te cuesta a ti."}
 );
+
+/* Frase agregada el 30 de noviembre de 2026: cuando la voz le quita peso a la cerveza para que no cuente como consumo. */
+window.VOZ.push(
+ {f:"La cerveza no cuenta, es casi agua.",r:"Una lata de cerveza trae más o menos el mismo alcohol que una copa de vino o una medida de pisco; cambia el tamaño del vaso, no lo que entra al cuerpo. Si lo que estás dejando es el alcohol, cuenta. Y si estás dejando otra cosa, el alcohol es lo que más seguido abre esa puerta: baja el freno y después la decisión ya no la tomas tú. Si lo que tienes es sed o calor, lo que la quita es agua de verdad."}
+);
