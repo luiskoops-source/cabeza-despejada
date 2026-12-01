@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-01-contenido", titulo:"Cuatro preguntas, un mito y una frase más", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: el cigarro en el embarazo, el alcohol en la adolescencia, antiinflamatorios con alcohol y el estómago, y si la naloxona sirve para una sobredosis de cocaína o metanfetamina.",
+    "En la guía de alcohol, el mito de que después de meses sin tomar se aguanta lo mismo que antes.",
+    "En Lo que dice la voz: cuando la voz dice que consumir en la casa, tranquilo y a solas, no es lo mismo que en la calle."
+  ]},
   {id:"2026-11-30-contenido", titulo:"Cuatro preguntas, un mito y una frase más", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: qué significa que la cara se ponga roja al beber, el alcohol con el estómago vacío y el azúcar en la sangre, si las pastillas para dormir como el zolpidem generan dependencia, y el cigarro y la vista.",
     "En la guía de tabaco, el mito de que si no hay tos ni falta de aire el cigarro no está haciendo daño.",

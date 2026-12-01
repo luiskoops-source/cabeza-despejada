@@ -172,3 +172,8 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"La cerveza no cuenta, es casi agua.",r:"Una lata de cerveza trae más o menos el mismo alcohol que una copa de vino o una medida de pisco; cambia el tamaño del vaso, no lo que entra al cuerpo. Si lo que estás dejando es el alcohol, cuenta. Y si estás dejando otra cosa, el alcohol es lo que más seguido abre esa puerta: baja el freno y después la decisión ya no la tomas tú. Si lo que tienes es sed o calor, lo que la quita es agua de verdad."}
 );
+
+/* Frase agregada el 1 de diciembre de 2026: cuando la voz dice que consumir en la casa, tranquilo y a solas, es distinto de hacerlo afuera. */
+window.VOZ.push(
+ {f:"En mi casa, tranquilo y solo, no es lo mismo que consumir en la calle.",r:"Para el cuerpo es exactamente lo mismo: el corazón, el hígado y el cerebro no saben dónde estás. Y a solas hay un riesgo que afuera no existe: si algo sale mal, no hay nadie que llame al 131. Lo que sí cambia es tu casa, que pasa a ser un lugar más donde el cuerpo aprende a pedir, justo el lugar donde más tiempo pasas. Si ahora mismo estás con ganas, abre el Modo ganas o escríbele a alguien: no tienes que estar solo con esto."}
+);
