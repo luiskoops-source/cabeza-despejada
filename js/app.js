@@ -26,8 +26,8 @@ const defaults={
   diasCalma:[],
   /* Configuración: sustancia principal, modo ("dejar" o "reducir"), meta semanal en modo reducir, PIN opcional */
   sustancia:"cocaina", modo:"dejar", metaSemana:2, pin:"", tema:"auto", tourVisto:false, novedadVista:null, inicio:null, ganasMin:15,
-  celebrado:0, celebradoDia0:null, pledgeDate:null, salirDate:null, salirOk:[], rapidoDate:null, rapidoCount:0, rapidoSeen:[], quizDate:null, quizIdx:null, quizDone:false, quizStreak:0, quizBest:0, volverDia:null, volverOk:[],
-  historia:{disponibles:0,fecha:null}, events:[], seenFacts:[], customFacts:[], dailyIdx:null, dailyDate:null, dailyAI:null, craveWins:0
+  celebrado:0, celebradoDia0:null, pledgeDate:null, salirDate:null, salirOk:[], rapidoDate:null, rapidoCount:0, rapidoSeen:[], quizDate:null, quizIdx:null, quizVistos:[], quizDone:false, quizStreak:0, quizBest:0, volverDia:null, volverOk:[],
+  historia:{disponibles:0,fecha:null}, events:[], seenFacts:[], customFacts:[], dailyIdx:null, dailyDate:null, dailyVistos:[], dailyAI:null, craveWins:0
 };
 const SUST=window.SUSTANCIAS||[];
 function sustActual(){ return SUST.find(s=>s.id===S.sustancia)||SUST[0]; }
@@ -420,7 +420,8 @@ $("celebraOk").onclick=()=>{ S.celebrado=C.hitos(diasSobrio()).ultimo||0; S.cele
 const PREG=window.PREGUNTAS||[];
 function renderQuiz(){
   const t=todayStr();
-  if(S.quizDate!==t){ const pool=PREG.filter(q=>!q.s||q.s===S.sustancia||q.s==="general"); const pick=pool.length?pool[Math.floor(Math.random()*pool.length)]:PREG[0]; S.quizDate=t; S.quizDone=false; S.quizIdx=Math.max(0,PREG.indexOf(pick)); save(); }
+  /* Cada día una pregunta que no hayas visto (de tu sustancia o generales); recién al ver todas vuelven a salir */
+  if(S.quizDate!==t){ const pool=PREG.filter(q=>!q.s||q.s===S.sustancia||q.s==="general"); const r=C.elegirSinRepetir(pool.length?pool:PREG,S.quizVistos,q=>q.q,Math.random()); S.quizVistos=r.vistos; S.quizDate=t; S.quizDone=false; S.quizIdx=Math.max(0,PREG.indexOf(r.elegido)); save(); }
   const q=PREG[S.quizIdx%PREG.length]; if(!q) return;
   $("quizQ").textContent=q.q;
   /* Racha de aciertos: con una sola no tiene sentido decir "seguidas" */
@@ -1203,9 +1204,11 @@ function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 
 /* ---------- Daily fact ---------- */
 function factsMios(){ const m=FACTS.filter(f=>f.s===S.sustancia||f.s==="general"); return m.length?m:FACTS; }
+/* Un dato que no hayas visto todavía; recién al ver todos vuelven a salir (lo visto queda en S.dailyVistos) */
+function elegirDato(){ const r=C.elegirSinRepetir(factsMios(),S.dailyVistos,f=>f.t,Math.random()); S.dailyVistos=r.vistos; S.dailyIdx=FACTS.indexOf(r.elegido); }
 function pickDaily(){
   const t=todayStr();
-  if(S.dailyDate!==t||S.dailyIdx==null){ const pool=factsMios(); S.dailyIdx=FACTS.indexOf(pool[Math.floor(Math.random()*pool.length)]); S.dailyDate=t; S.dailyAI=null; save(); }
+  if(S.dailyDate!==t||S.dailyIdx==null){ elegirDato(); S.dailyDate=t; S.dailyAI=null; save(); }
   showDaily();
 }
 /* Fuentes de un dato: devuelve "Fuentes: A · B" con enlaces que abren fuera de la app, o "" si el dato no tiene */
@@ -1217,7 +1220,7 @@ function showDaily(){
   if(S.dailyAI){ $("dailyTitle").textContent=S.dailyAI.t; $("dailyBody").textContent=S.dailyAI.b; $("dailyPill").textContent="nuevo, de hoy"; $("dailyPill").className="pill warm"; $("dailyFact").classList.add("new"); $("dailySrc").hidden=true; }
   else { const f=FACTS[S.dailyIdx%FACTS.length]; $("dailyTitle").textContent=f.t; $("dailyBody").textContent=f.b; $("dailyPill").textContent="de la base"; $("dailyPill").className="pill"; $("dailyFact").classList.remove("new"); const src=fuentesHTML(f); $("dailySrc").innerHTML=src; $("dailySrc").hidden=!src; }
 }
-$("dailyNext").onclick=()=>{ S.dailyAI=null; const pool=factsMios().filter((f,i,a)=>FACTS.indexOf(f)!==S.dailyIdx); S.dailyIdx=FACTS.indexOf(pool[Math.floor(Math.random()*pool.length)]); save(); showDaily(); };
+$("dailyNext").onclick=()=>{ S.dailyAI=null; elegirDato(); save(); showDaily(); };
 
 /* ---------- Claude (sample) ---------- */
 let sample=null;

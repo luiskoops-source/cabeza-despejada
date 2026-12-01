@@ -21,6 +21,23 @@ prueba("después de 90 días no sigue creciendo",()=>assert.strictEqual(C.tamano
 prueba("siempre crece: cada día mide más que el anterior hasta los 90",()=>{ for(let d=1;d<=90;d++) assert.ok(C.tamanoCactus(d)>C.tamanoCactus(d-1),"día "+d); });
 prueba("texto o vacío no rompe",()=>{ assert.strictEqual(C.tamanoCactus("abc"),0.62); assert.strictEqual(C.tamanoCactus(undefined),0.62); });
 
+console.log("elegirSinRepetir");
+{
+  const L=["a","b","c"], k=x=>x;
+  prueba("no repite hasta mostrar todo",()=>{
+    let v=[]; const salieron=[];
+    for(let i=0;i<3;i++){ const r=C.elegirSinRepetir(L,v,k,0.99); salieron.push(r.elegido); v=r.vistos; }
+    assert.deepStrictEqual(salieron.slice().sort(),["a","b","c"]);
+  });
+  prueba("al terminar la vuelta no repite el último",()=>{
+    for(const az of [0,0.5,0.99]) assert.notStrictEqual(C.elegirSinRepetir(L,["a","b","c"],k,az).elegido,"c");
+  });
+  prueba("al terminar la vuelta empieza la lista de vistos de nuevo",()=>assert.strictEqual(C.elegirSinRepetir(L,["a","b","c"],k,0).vistos.length,1));
+  prueba("olvida claves que ya no están en la lista",()=>assert.deepStrictEqual(C.elegirSinRepetir(L,["borrado","a"],k,0).vistos,["a","b"]));
+  prueba("lista vacía o vistos dañados no rompen",()=>{ assert.strictEqual(C.elegirSinRepetir([],[],k,0).elegido,null); assert.strictEqual(C.elegirSinRepetir(L,"x",k,0).elegido,"a"); });
+  prueba("con un solo elemento siempre sale ese",()=>assert.strictEqual(C.elegirSinRepetir(["a"],["a"],k,0.5).elegido,"a"));
+}
+
 console.log("temporadaFiestas");
 prueba("el 19 de noviembre todavía no hay fiestas",()=>assert.strictEqual(C.temporadaFiestas(new Date(2026,10,19)),null));
 prueba("el 20 de noviembre parte la previa",()=>assert.strictEqual(C.temporadaFiestas(new Date(2026,10,20)),"previa"));

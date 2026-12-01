@@ -453,7 +453,30 @@ function temporadaFiestas(fecha){
   return null;
 }
 
-const Calculos={ fechaTexto, diaDe, diaPico, diasDesde, diasDesdeHora, dineroAhorrado, horasTrabajo, rachaMasLarga, suenoVsGanas, horaPico, resumenSemana, hitos, semanaReduccion, calendario, limpiosAcumulados, avanzarHistoria, siguienteCapitulo, enlaceCodigoPastilla, recordatorioICS, enlaceGoogleCalendar, proximoDiaSemana, horaRecordatorio, fase478, faseTos, faseOlfatea, faseHablar, faseNervios, duracionNervios, fasePranayama, duracionPranayama, duracionHablar, tamanoCactus, esMadrugada, minutosRato, momentoSalida, momentoViernes, mananaSabado, novedadesPendientes, consumosTrasDiscusion, resumenCalma, temporadaFiestas, HITOS, pesos };
+/* Elegir sin repetir: devuelve algo de la lista que todavía no esté en "vistos" (una lista de claves).
+   Solo cuando ya se vio todo vuelve a empezar, evitando igual repetir el último que salió.
+   lista: lo que se puede mostrar. vistos: claves ya mostradas. clave: función que da la clave de cada cosa (por ejemplo su texto).
+   azar: un número entre 0 y 1 (Math.random() en la app; fijo en las pruebas).
+   Devuelve { elegido, vistos } con la lista de vistos ya actualizada, o { elegido:null } si la lista está vacía. */
+function elegirSinRepetir(lista,vistos,clave,azar){
+  if(!Array.isArray(lista)||!lista.length) return {elegido:null,vistos:Array.isArray(vistos)?vistos:[]};
+  const v=Array.isArray(vistos)?vistos:[];
+  const claves=lista.map(clave);
+  let quedan=lista.filter((x,i)=>!v.includes(claves[i]));
+  let nuevos=v;
+  if(!quedan.length){ /* Se vio todo: empieza otra vuelta, sin repetir justo el último */
+    const ultimo=v[v.length-1];
+    quedan=lista.length>1?lista.filter((x,i)=>claves[i]!==ultimo):lista;
+    nuevos=[];
+  }
+  const a=typeof azar==="number"&&azar>=0&&azar<1?azar:0;
+  const elegido=quedan[Math.floor(a*quedan.length)];
+  /* Solo se guardan claves que siguen en la lista, para que no crezca para siempre */
+  nuevos=nuevos.filter(k=>claves.includes(k)).concat(clave(elegido));
+  return {elegido,vistos:nuevos};
+}
+
+const Calculos={ fechaTexto, diaDe, diaPico, diasDesde, diasDesdeHora, dineroAhorrado, horasTrabajo, rachaMasLarga, suenoVsGanas, horaPico, resumenSemana, hitos, semanaReduccion, calendario, limpiosAcumulados, avanzarHistoria, siguienteCapitulo, enlaceCodigoPastilla, recordatorioICS, enlaceGoogleCalendar, proximoDiaSemana, horaRecordatorio, fase478, faseTos, faseOlfatea, faseHablar, faseNervios, duracionNervios, fasePranayama, duracionPranayama, duracionHablar, tamanoCactus, esMadrugada, minutosRato, momentoSalida, momentoViernes, mananaSabado, novedadesPendientes, consumosTrasDiscusion, resumenCalma, temporadaFiestas, elegirSinRepetir, HITOS, pesos };
 if(typeof module!=="undefined"&&module.exports) module.exports=Calculos;
 else raiz.Calculos=Calculos;
 })(typeof window!=="undefined"?window:globalThis);

@@ -82,11 +82,19 @@
   const POLVO='<span class="polvo"></span><span class="polvo"></span><span class="polvo"></span>';
 
   /* No eres el único (datos/no-eres-el-unico.js): personas conocidas que se recuperaron, historia y datos.
-     Elige uno al azar, sin repetir el último que salió */
-  const DATOS=window.NO_ERES_EL_UNICO||[];
+     Elige uno que todavía no hayas visto (Calculos.elegirSinRepetir): recién cuando salieron todos vuelve a empezar.
+     Lo visto se recuerda en el teléfono (cd.noEresVistos), así no se repite aunque cierres la app */
+  const DATOS=window.NO_ERES_EL_UNICO||[], VISTOS="cd.noEresVistos";
   let ultimoDato=-1;
   function datoAlAzar(){
     if(!DATOS.length) return null;
+    if(window.Calculos&&window.Calculos.elegirSinRepetir){
+      let vistos=[]; try{ vistos=JSON.parse(localStorage.getItem(VISTOS)||"[]"); }catch(e){}
+      const r=window.Calculos.elegirSinRepetir(DATOS,vistos,d=>d.t,Math.random());
+      try{ localStorage.setItem(VISTOS,JSON.stringify(r.vistos)); }catch(e){}
+      return r.elegido;
+    }
+    /* Por si calculos.js no cargó: al azar, sin repetir el último */
     let i=Math.floor(Math.random()*DATOS.length);
     if(i===ultimoDato&&DATOS.length>1) i=(i+1)%DATOS.length;
     ultimoDato=i; return DATOS[i];

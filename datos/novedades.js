@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-01-sin-repetir", titulo:"Menos repeticiones", cambios:[
+    "Kay y Floy ya no repiten lo de «No eres el único»: te cuentan todo lo que saben antes de volver a empezar, aunque cierres la app.",
+    "Siete historias nuevas en «No eres el único»: Eminem, Bradley Cooper, Rob Lowe, Edie Falco, Anthony Kiedis, Tony Adams y Chris Herren.",
+    "La pregunta del día y el dato del día tampoco se repiten hasta que hayas visto todos."
+  ]},
   {id:"2026-12-01-contenido", titulo:"Cuatro preguntas, un mito y una frase más", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: el cigarro en el embarazo, el alcohol en la adolescencia, antiinflamatorios con alcohol y el estómago, y si la naloxona sirve para una sobredosis de cocaína o metanfetamina.",
     "En la guía de alcohol, el mito de que después de meses sin tomar se aguanta lo mismo que antes.",

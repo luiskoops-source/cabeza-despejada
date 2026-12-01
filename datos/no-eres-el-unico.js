@@ -3,7 +3,7 @@
    Reglas: solo cosas verdaderas y que la persona contó en público; nunca cómo consumía ni detalles que lo hagan atractivo;
    la fama no es el punto: el punto es que mucha gente pasó por esto y salió. Textos cortos (se leen en unos segundos).
    tipo: "persona", "historia" o "dato". f: de dónde sale (se muestra chiquito debajo).
-   Revisado contra fuentes en octubre de 2026: si una persona vuelve a consumir y lo cuenta en público, su entrada se quita. */
+   Revisado contra fuentes en octubre de 2026 (y las siete nuevas en diciembre de 2026): si una persona vuelve a consumir y lo cuenta en público, su entrada se quita. */
 window.NO_ERES_EL_UNICO=[
   {tipo:"persona", t:"Elton John dejó el alcohol y la cocaína en 1990. Lleva más de 30 años sin consumir y ha contado que pedir ayuda le salvó la vida.", f:"Elton John, autobiografía «Yo» (2019) y redes sociales (2020)"},
   {tipo:"persona", t:"Robert Downey Jr. estuvo preso y pasó varias veces por rehabilitación por drogas. Lo dejó en julio de 2003 y lleva más de 20 años sin consumir.", f:"Entrevistas del actor"},
@@ -13,6 +13,13 @@ window.NO_ERES_EL_UNICO=[
   {tipo:"persona", t:"Jamie Lee Curtis fue adicta a analgésicos durante unos diez años, después de una operación. Está sobria desde 1999 y dice que es lo que más le enorgullece.", f:"Revista People (2018)"},
   {tipo:"persona", t:"Samuel L. Jackson entró a rehabilitación por drogas en 1991. Salió y a los pocos días empezó a filmar; después llegaron sus papeles más conocidos.", f:"The Hollywood Reporter (2019)"},
   {tipo:"persona", t:"Daniel Radcliffe dejó el alcohol después de un par de intentos, desde 2010. Contó que bebía para sobrellevar la fama, que le llegó siendo muy joven.", f:"Daniel Radcliffe, entrevistas en GQ (2011) y Off Camera (2019)"},
+  {tipo:"persona", t:"Eminem tuvo una sobredosis que casi lo mata a fines de 2007. Está sobrio desde el 20 de abril de 2008 y cada año celebra la fecha en público con su ficha de aniversario.", f:"Publicaciones del artista (2018 a 2024), reportadas por CBS News y Global News"},
+  {tipo:"persona", t:"Bradley Cooper dejó el alcohol y la cocaína en 2004, a los 29 años. Cuenta que todo empezó cuando un amigo se atrevió a tener con él una conversación difícil.", f:"The Hollywood Reporter (2012), GQ (2013) y podcast SmartLess (2022)"},
+  {tipo:"persona", t:"Rob Lowe entró a tratamiento el 10 de mayo de 1990, a los 26 años, después de no contestarle el teléfono a su mamá en una emergencia familiar. Lleva más de 30 años sobrio.", f:"Entrevistas y publicaciones del actor por sus aniversarios"},
+  {tipo:"persona", t:"Edie Falco, de «Los Soprano», dejó de beber a los 29 años. Cuenta que un día se despertó y vio que había dejado la puerta de su casa abierta: ahí supo que tenía que parar.", f:"NPR (2014) y The Daily Beast (2010)"},
+  {tipo:"persona", t:"Anthony Kiedis, cantante de Red Hot Chili Peppers, pasó años entrando y saliendo de la adicción. Está limpio desde el 24 de diciembre de 2000 y lo contó en su libro «Scar Tissue».", f:"Anthony Kiedis, «Scar Tissue» (2004)"},
+  {tipo:"persona", t:"Tony Adams, capitán del Arsenal y de Inglaterra, dejó el alcohol en 1996 y jugó sus últimos seis años sobrio. En 2000 fundó Sporting Chance, una clínica para deportistas con adicciones.", f:"Tony Adams, «Addicted» (1998) y Sporting Chance"},
+  {tipo:"persona", t:"Chris Herren jugó en la NBA y perdió casi todo por la adicción. Está limpio desde el 1 de agosto de 2008 y hoy da charlas en colegios y dirige una fundación que ayuda a entrar a tratamiento.", f:"Herren Project, herrenproject.org"},
   {tipo:"historia", t:"En 1935, dos hombres que luchaban con el alcohol se juntaron a conversar en Akron, Estados Unidos. De eso nació Alcohólicos Anónimos, que hoy está en más de 180 países.", f:"Alcohólicos Anónimos, aa.org"},
   {tipo:"historia", t:"En 1840, seis amigos que bebían de más se prometieron dejarlo juntos en Baltimore. Su idea, que uno que ya pasó por eso ayuda al que empieza, sigue viva hoy.", f:"Papers of Abraham Lincoln, Sociedad Washingtoniana"},
   {tipo:"historia", t:"Narcóticos Anónimos nació en 1953 en California, para personas con adicción a cualquier droga. Hoy tiene miles de reuniones cada semana en más de cien países.", f:"Narcóticos Anónimos, na.org"},
