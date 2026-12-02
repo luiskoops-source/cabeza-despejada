@@ -177,3 +177,8 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"En mi casa, tranquilo y solo, no es lo mismo que consumir en la calle.",r:"Para el cuerpo es exactamente lo mismo: el corazón, el hígado y el cerebro no saben dónde estás. Y a solas hay un riesgo que afuera no existe: si algo sale mal, no hay nadie que llame al 131. Lo que sí cambia es tu casa, que pasa a ser un lugar más donde el cuerpo aprende a pedir, justo el lugar donde más tiempo pasas. Si ahora mismo estás con ganas, abre el Modo ganas o escríbele a alguien: no tienes que estar solo con esto."}
 );
+
+/* Frase agregada el 2 de diciembre de 2026: cuando la voz convierte un logro del día en una excusa para consumir. */
+window.VOZ.push(
+ {f:"Me fue bien hoy, esto hay que celebrarlo.",r:"Celebrar está bien; lo que la voz propone no es celebrar, es consumir y ponerle ese nombre. Lo que lograste hoy se lo lleva el bajón de mañana. Celebra con algo que mañana todavía te alegre: cuéntaselo a alguien, sal a comer, cómprate algo con la plata que no gastaste."}
+);

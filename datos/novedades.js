@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-02-contenido", titulo:"Cuatro preguntas, un mito y una frase más", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: las pastillas para bajar de peso con estimulantes, el MDMA cuando 'pega menos' por un antidepresivo, la ansiedad de rebote entre una benzodiacepina y otra, y las anfetaminas con bebidas energéticas.",
+    "En la guía de anfetaminas y metanfetamina, el mito de que mezclarlas con bebidas energéticas no es problema porque la cafeína es legal.",
+    "En Lo que dice la voz: cuando un logro del día se convierte en excusa para consumir.",
+    "Lista de comunidades revisada: todos los enlaces siguen activos."
+  ]},
   {id:"2026-12-01-contenido", titulo:"Cuatro preguntas, un mito y una frase más", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: el cigarro en el embarazo, el alcohol en la adolescencia, antiinflamatorios con alcohol y el estómago, y si la naloxona sirve para una sobredosis de cocaína o metanfetamina.",
     "En la guía de alcohol, el mito de que después de meses sin tomar se aguanta lo mismo que antes.",
