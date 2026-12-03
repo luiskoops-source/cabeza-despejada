@@ -3,7 +3,7 @@
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
   {id:"2026-12-03-sin-repetir", titulo:"Kay y Floy ya no repiten", cambios:[
-    "Kay y Floy recuerdan qué datos ya te contaron y no los repiten hasta que salgan todos.",
+    "Kay y Floy recuerdan qué datos ya te contaron y nunca los repiten. Cada noche llegan datos freak nuevos.",
     "Los datos freak que todavía no has visto salen primero."
   ]},
   {id:"2026-12-03-artistas-2", titulo:"Kay y Floy cuentan datos freak", cambios:[

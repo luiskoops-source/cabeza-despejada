@@ -89,15 +89,16 @@
   const yaCuenta=n=>NO_ERES.some(d=>d.t.startsWith(n));
   const ARTISTAS_CORTOS=((window.ARTISTAS&&window.ARTISTAS.casos)||[]).filter(c=>c.s&&!yaCuenta(c.n)).map(c=>({t:c.s,f:c.f?c.f.n:"",tema:"Dato freak"}));
   const DATOS=NO_ERES.concat(ARTISTAS_CORTOS);
-  /* Sin repetir: el teléfono recuerda qué datos ya mostraron (por su texto, en cd.datosVistos).
-     Solo cuando ya salieron todos, la lista vuelve a empezar. Es una preferencia del aparato, no un dato de la persona */
+  /* Nunca se repiten (pedido del dueño, 3-dic-2026): el teléfono recuerda qué datos ya mostraron (por su texto, en cd.datosVistos).
+     Cuando ya salieron todos, Kay y Floy no cuentan datos (solo consejos) hasta que lleguen datos nuevos con una actualización.
+     Es una preferencia del aparato, no un dato de la persona */
   const VISTOS="cd.datosVistos";
   const leerVistos=()=>{ try{ return JSON.parse(localStorage.getItem(VISTOS)||"[]"); }catch(e){ return []; } };
   function datoAlAzar(){
     if(!DATOS.length) return null;
     let vistos=leerVistos();
     let quedan=DATOS.filter(d=>!vistos.includes(d.t.slice(0,40)));
-    if(!quedan.length){ vistos=[]; quedan=DATOS.slice(); }
+    if(!quedan.length) return null; /* ya los viste todos: no se repite ninguno */
     /* Si hay datos freak sin ver, salen primero: son los nuevos */
     const nuevos=quedan.filter(d=>d.tema);
     const lista=nuevos.length?nuevos:quedan;
@@ -224,7 +225,7 @@
     const irse=()=>{ clearTimeout(fuera); el.classList.add("sale"); setTimeout(()=>{ el.remove(); visitando=false; },700); };
     el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
       /* "Otro": cambia el dato y se queda un rato más para que alcances a leerlo */
-      if(b.dataset.a==="otro"){ const d=datoAlAzar(); if(d) llenarDato(el.querySelector(".compa-globo"),d); clearTimeout(fuera); fuera=setTimeout(irse,16000); return; }
+      if(b.dataset.a==="otro"){ const d=datoAlAzar(); if(d) llenarDato(el.querySelector(".compa-globo"),d); else { b.hidden=true; el.querySelector(".compa-globo p").textContent="Ya te conté todos mis datos. Mañana traigo nuevos."; el.querySelector(".compa-globo small").textContent=""; } clearTimeout(fuera); fuera=setTimeout(irse,16000); return; }
       if(b.dataset.a==="hacer") c.hacer(); if(b.dataset.a==="nunca"){ apagar(true); const cfg=document.getElementById("cfgSalchicha"); if(cfg) cfg.checked=false; } irse(); });
     /* Si tocas al perrito, vuelve a dar vueltas */
     el.querySelector(".compa-perro").onclick=()=>{ const d=el.querySelector(".compa-perro"); d.classList.remove("gira"); void d.offsetWidth; d.classList.add("gira"); };
