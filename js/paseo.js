@@ -83,15 +83,28 @@
 
   /* No eres el único (datos/no-eres-el-unico.js): personas conocidas que se recuperaron, historia y datos.
      Elige uno al azar, sin repetir el último que salió */
-  /* Desde diciembre de 2026 también cuentan los datos freak de artistas (datos/artistas.js, el campo s, corto) */
-  const ARTISTAS_CORTOS=((window.ARTISTAS&&window.ARTISTAS.casos)||[]).filter(c=>c.s).map(c=>({t:c.s,f:c.f?c.f.n:"",tema:"Dato freak"}));
-  const DATOS=(window.NO_ERES_EL_UNICO||[]).concat(ARTISTAS_CORTOS);
-  let ultimoDato=-1;
+  /* Desde diciembre de 2026 también cuentan los datos freak de artistas (datos/artistas.js, el campo s, corto).
+     Si un artista ya sale en "No eres el único" (como Elton John), no se cuenta dos veces */
+  const NO_ERES=window.NO_ERES_EL_UNICO||[];
+  const yaCuenta=n=>NO_ERES.some(d=>d.t.startsWith(n));
+  const ARTISTAS_CORTOS=((window.ARTISTAS&&window.ARTISTAS.casos)||[]).filter(c=>c.s&&!yaCuenta(c.n)).map(c=>({t:c.s,f:c.f?c.f.n:"",tema:"Dato freak"}));
+  const DATOS=NO_ERES.concat(ARTISTAS_CORTOS);
+  /* Sin repetir: el teléfono recuerda qué datos ya mostraron (por su texto, en cd.datosVistos).
+     Solo cuando ya salieron todos, la lista vuelve a empezar. Es una preferencia del aparato, no un dato de la persona */
+  const VISTOS="cd.datosVistos";
+  const leerVistos=()=>{ try{ return JSON.parse(localStorage.getItem(VISTOS)||"[]"); }catch(e){ return []; } };
   function datoAlAzar(){
     if(!DATOS.length) return null;
-    let i=Math.floor(Math.random()*DATOS.length);
-    if(i===ultimoDato&&DATOS.length>1) i=(i+1)%DATOS.length;
-    ultimoDato=i; return DATOS[i];
+    let vistos=leerVistos();
+    let quedan=DATOS.filter(d=>!vistos.includes(d.t.slice(0,40)));
+    if(!quedan.length){ vistos=[]; quedan=DATOS.slice(); }
+    /* Si hay datos freak sin ver, salen primero: son los nuevos */
+    const nuevos=quedan.filter(d=>d.tema);
+    const lista=nuevos.length?nuevos:quedan;
+    const d=lista[Math.floor(Math.random()*lista.length)];
+    vistos.push(d.t.slice(0,40));
+    try{ localStorage.setItem(VISTOS,JSON.stringify(vistos)); }catch(e){}
+    return d;
   }
   /* El globo que muestra el dato: título, texto y fuente chiquita. Se llena con textContent (nunca HTML) */
   function llenarDato(globo,d){

@@ -2,6 +2,10 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-03-sin-repetir", titulo:"Kay y Floy ya no repiten", cambios:[
+    "Kay y Floy recuerdan qué datos ya te contaron y no los repiten hasta que salgan todos.",
+    "Los datos freak que todavía no has visto salen primero."
+  ]},
   {id:"2026-12-03-artistas-2", titulo:"Kay y Floy cuentan datos freak", cambios:[
     "Cuando Kay y Floy pasan o te visitan, a veces te cuentan un dato freak de un artista, con su fuente.",
     "Cinco historias nuevas en Datos freak: Tom Petty, Mac Miller, Lil Peep, Juice WRLD y DMX."
