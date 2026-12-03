@@ -2,6 +2,10 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-03-artistas-2", titulo:"Kay y Floy cuentan datos freak", cambios:[
+    "Cuando Kay y Floy pasan o te visitan, a veces te cuentan un dato freak de un artista, con su fuente.",
+    "Cinco historias nuevas en Datos freak: Tom Petty, Mac Miller, Lil Peep, Juice WRLD y DMX."
+  ]},
   {id:"2026-12-03-artistas", titulo:"Datos freak de artistas", cambios:[
     "En Saber, una tarjeta nueva con casos reales de artistas y sustancias: Amy Winehouse, Whitney Houston, Elvis, Prince y Philip Seymour Hoffman, con lo que enseña cada historia y su fuente.",
     "También dos estudios: por qué el club de los 27 es un mito y por qué los solistas mueren antes que los que tocan en banda.",

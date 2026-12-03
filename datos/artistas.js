@@ -1,7 +1,8 @@
 /* Datos freak: artistas y sustancias (tarjeta en Saber, js/app.js renderArtistas).
    Casos públicos y documentados (informes forenses, fiscalías o lo que el propio artista contó), contados con nuestras palabras.
    Tono: informar sin morbo y sin glorificar. Nunca cómo se consume ni cantidades para consumir.
-   Cada caso: n (nombre), a (años), d (el dato freak), e (lo que enseña), f (fuente: n nombre, u enlace).
+   Cada caso: n (nombre), a (años), d (el dato freak), e (lo que enseña), f (fuente: n nombre, u enlace),
+   s (versión corta, de una o dos frases: la cuentan Kay y Floy en su globo, js/paseo.js).
    Los estudios van aparte, arriba de los casos. Los que salieron van al final, para cerrar con esperanza. */
 window.ARTISTAS={
   estudios:[
@@ -13,31 +14,51 @@ window.ARTISTAS={
      f:{n:"BMJ Open, 2012 (Bellis y otros)",u:"https://www.eurekalert.org/news-releases/861051"}}
   ],
   casos:[
-    {n:"Amy Winehouse",a:"1983 a 2011",
+    {n:"Amy Winehouse",s:"Amy Winehouse llevaba unas tres semanas sin tomar. Volvió a beber y su cuerpo ya no lo aguantaba como antes: después de una pausa es cuando más peligro hay.",a:"1983 a 2011",
      d:"Había dejado las drogas en 2008, pero no el alcohol. Murió después de unas tres semanas sin tomar: volvió a beber y su cuerpo ya no lo aguantaba como antes. El informe forense habló de intoxicación accidental.",
      e:"Después de un tiempo sin consumir, el cuerpo pierde la costumbre. Volver \"a lo de antes\" es justamente cuando más peligro hay.",
      f:{n:"CBS News, 2011",u:"https://www.cbsnews.com/sacramento/news/coroner-amy-winehouse-died-from-too-much-alcohol"}},
-    {n:"Whitney Houston",a:"1963 a 2012",
+    {n:"Whitney Houston",s:"Whitney Houston tenía las arterias del corazón tapadas. El forense dijo que la cocaína y ese corazón dañado fueron parte de su muerte. La cocaína daña sin avisar.",a:"1963 a 2012",
      d:"Murió en la tina de un hotel la noche antes de los Grammy. El forense dijo que se ahogó, pero que la cocaína y una enfermedad del corazón (arterias tapadas) fueron parte de la causa, y que el consumo era de años.",
      e:"La cocaína daña el corazón en silencio. Muchas veces no hay aviso antes.",
      f:{n:"NPR, 2012",u:"https://www.npr.org/sections/thetwo-way/2012/03/22/149174735/coroner-whitney-houstons-death-ruled-accidental-drowning"}},
-    {n:"Elvis Presley",a:"1935 a 1977",
+    {n:"Elvis Presley",s:"Todo lo que tomaba Elvis era recetado: en ocho meses de 1977, su médico le firmó más de 10.000 dosis. A ese médico después le quitaron la licencia.",a:"1935 a 1977",
      d:"Todo lo que tomaba era recetado. Solo en los primeros ocho meses de 1977, su médico le firmó más de 10.000 dosis de estimulantes, calmantes y opioides. Años después, a ese médico le quitaron la licencia.",
      e:"Que algo venga de una farmacia no lo hace seguro. Las pastillas también enganchan.",
      f:{n:"PBS NewsHour",u:"https://www.pbs.org/newshour/health/elvis-addiction-was-the-perfect-prescription-for-an-early-death"}},
-    {n:"Prince",a:"1958 a 2016",
+    {n:"Prince",s:"Prince creyó que tomaba un analgésico común. Era una pastilla falsa, idéntica a la original, con fentanilo. Lo que te pasan no siempre es lo que dicen.",a:"1958 a 2016",
      d:"Creía que estaba tomando un analgésico común para el dolor. Las pastillas eran falsas, una copia exacta, y tenían fentanilo. La fiscalía concluyó que, con toda probabilidad, él no sabía lo que tomaba.",
      e:"Lo que te pasan no siempre es lo que dicen. Ni siquiera una pastilla que se ve \"de farmacia\".",
      f:{n:"NBC News, 2018",u:"https://nbcnews.com/news/us-news/no-criminal-charges-prince-s-overdose-death-prosecutor-announces-n867491"}},
-    {n:"Philip Seymour Hoffman",a:"1967 a 2014",
+    {n:"Philip Seymour Hoffman",s:"Philip Seymour Hoffman estuvo 23 años sin consumir y recayó. La adicción no se borra con los años: se cuida todos los días.",a:"1967 a 2014",
      d:"Ganador del Óscar. Estuvo 23 años sin consumir, recayó y murió menos de dos años después. El informe habló de una mezcla de varias drogas.",
      e:"La adicción no se borra con los años: se cuida todos los días. Y mezclar sustancias multiplica el riesgo.",
      f:{n:"Time, 2014",u:"https://time.com/10836/philip-seymour-hoffman-died-of-toxic-drug-mix-medical-examiner-says"}},
-    {n:"Eminem",a:"Vive",salio:true,
+    {n:"Tom Petty",a:"1950 a 2017",s:"Tom Petty hizo 53 conciertos con la cadera fracturada, aguantando con remedios para el dolor. Murió por una mezcla de esos remedios, entre ellos fentanilo.",
+     d:"Hizo 53 conciertos de una gira con la cadera fracturada, y la lesión empeoró. Su familia contó que el dolor era insoportable. El forense dijo que murió por una mezcla accidental de remedios para el dolor y para dormir, entre ellos fentanilo.",
+     e:"Aguantar el dolor a punta de pastillas para seguir funcionando es una trampa. Los remedios recetados también se mezclan mal.",
+     f:{n:"NPR, 2018",u:"https://www.npr.org/sections/thetwo-way/2018/01/19/579300512/l-a-coroner-tom-petty-s-death-was-due-to-an-accidental-overdose"}},
+    {n:"Mac Miller",a:"1992 a 2018",s:"Mac Miller compró lo que creía que era un analgésico. Eran pastillas falsas con fentanilo. Los que se las vendieron terminaron presos.",
+     d:"Pidió un analgésico y le vendieron pastillas falsas con fentanilo. Murió dos días después, con 26 años. Su mamá dijo que él nunca habría tomado fentanilo a sabiendas. Tres personas de la cadena que se las vendió fueron a juicio, y uno recibió más de 17 años de cárcel.",
+     e:"Si no viene de una farmacia, no sabes qué tiene. Ni el que vende lo sabe muchas veces.",
+     f:{n:"NPR, 2022",u:"https://www.npr.org/2022/05/17/1099449075/mac-miller-drug-dealer-stephen-walter-prison-fentanyl"}},
+    {n:"Lil Peep",a:"1996 a 2017",s:"Lil Peep murió a los 21 en su bus de gira, antes de un concierto. Calmantes con fentanilo: una mezcla que apaga la respiración.",
+     d:"Murió a los 21 años en su bus de gira, horas antes de tocar. Su disco de ese año se llamaba \"Ven cuando estés sobrio\". El forense habló de fentanilo junto con un calmante para la ansiedad, y su hermano contó que creían que había algo en lo que tomó que él no esperaba.",
+     e:"Calmantes y opioides juntos apagan la respiración. Es de las mezclas más peligrosas que hay.",
+     f:{n:"NPR, 2017",u:"https://www.npr.org/sections/therecord/2017/11/16/564571082/lil-peep-a-rising-emo-rapper-has-died-at-21"}},
+    {n:"Juice WRLD",a:"1998 a 2019",s:"Meses antes de morir, Juice WRLD escribió que había dejado la codeína: \"la adicción mata, pero se puede superar\". Murió a los 21 por opioides.",
+     d:"Meses antes de morir había escrito a sus seguidores que dejaba la codeína y que la adicción se puede superar. Murió a los 21 años, después de bajar de un avión en Chicago. El forense habló de una intoxicación accidental por dos opioides.",
+     e:"Decir \"ya lo dejé\" es un gran paso, pero las primeras etapas son las más frágiles. Pedir ayuda no es exagerar.",
+     f:{n:"CBS News, 2020",u:"https://www.cbsnews.com/chicago/news/juice-wrld-autopsy-drug-overdose-oxycodone-codeine"}},
+    {n:"DMX",a:"1970 a 2021",s:"DMX tuvo un infarto por cocaína a los 50 años. Su cerebro se quedó sin sangre y nunca despertó del coma.",
+     d:"Tuvo un infarto en su casa a los 50 años. Según la oficina forense, la causa fue una intoxicación por cocaína: el corazón se detuvo un rato, al cerebro no le llegó sangre y nunca despertó.",
+     e:"La cocaína puede parar el corazón incluso en alguien fuerte y con años de experiencia. No avisa.",
+     f:{n:"iHeart, 2021",u:"https://www.iheart.com/content/2021-07-08-dmxs-official-cause-of-death-revealed"}},
+    {n:"Eminem",s:"Eminem estuvo a unas dos horas de morir en 2007 por unas pastillas que no eran lo que creía. Está sin consumir desde abril de 2008.",a:"Vive",salio:true,
      d:"En diciembre de 2007 casi muere: tomó unas pastillas que le dieron como si fueran otras, y eran metadona. Los médicos le dijeron que estuvo a unas dos horas de morir. Está sin consumir desde el 20 de abril de 2008.",
      e:"Tocar fondo no es el final. Él dice que empezó a tratar la sobriedad como un superpoder.",
      f:{n:"Global News, 2020",u:"https://globalnews.ca/news/6847339/eminem-12-years-sober/amp"}},
-    {n:"Elton John",a:"Vive",salio:true,
+    {n:"Elton John",s:"Elton John le decía a la cocaína su \"peor mejor amiga\". Está sobrio desde 1990 y dice que lo salvaron tres palabras: \"necesito ayuda\".",a:"Vive",salio:true,
      d:"Llamaba a la cocaína su \"peor mejor amiga\". El 29 de julio de 1990 se internó en un hospital de Chicago y desde ese día está sobrio. Después ayudó a otros artistas a salir, Eminem entre ellos.",
      e:"Él dice que la frase que le cambió la vida fue de tres palabras: \"necesito ayuda\".",
      f:{n:"CBS News, 2020",u:"https://www.cbsnews.com/news/elton-john-30-years-of-sobriety-says-he-would-be-dead-if-he-didnt-ask-for-help/"}}

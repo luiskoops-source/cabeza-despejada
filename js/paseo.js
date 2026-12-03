@@ -83,7 +83,9 @@
 
   /* No eres el único (datos/no-eres-el-unico.js): personas conocidas que se recuperaron, historia y datos.
      Elige uno al azar, sin repetir el último que salió */
-  const DATOS=window.NO_ERES_EL_UNICO||[];
+  /* Desde diciembre de 2026 también cuentan los datos freak de artistas (datos/artistas.js, el campo s, corto) */
+  const ARTISTAS_CORTOS=((window.ARTISTAS&&window.ARTISTAS.casos)||[]).filter(c=>c.s).map(c=>({t:c.s,f:c.f?c.f.n:"",tema:"Dato freak"}));
+  const DATOS=(window.NO_ERES_EL_UNICO||[]).concat(ARTISTAS_CORTOS);
   let ultimoDato=-1;
   function datoAlAzar(){
     if(!DATOS.length) return null;
@@ -93,6 +95,8 @@
   }
   /* El globo que muestra el dato: título, texto y fuente chiquita. Se llena con textContent (nunca HTML) */
   function llenarDato(globo,d){
+    /* El título dice quién lo cuenta y de qué se trata: "No eres el único" o "Dato freak" (artistas) */
+    const b=globo.querySelector("b"); if(b&&b.dataset.quien) b.textContent=b.dataset.quien+" · "+(d.tema||"No eres el único");
     globo.querySelector("p").textContent=d.t;
     globo.querySelector("small").textContent=d.f?"Fuente: "+d.f:"";
   }
@@ -148,7 +152,7 @@
       const globo=document.createElement("div");
       globo.className="paseo-globo"; globo.setAttribute("role","status");
       globo.innerHTML='<b></b><p></p><small></small>';
-      globo.querySelector("b").textContent=quienPasea(tipo)+" · No eres el único"; /* quién te lo cuenta */
+      globo.querySelector("b").dataset.quien=quienPasea(tipo); /* quién te lo cuenta: llenarDato arma el título */
       llenarDato(globo,dato); el.appendChild(globo);
     }
     /* Si lo tocas, da un saltito de gusto y te vuelve a lamer */
@@ -200,7 +204,7 @@
     el.innerHTML='<div class="compa-globo"><b class="compa-titulo"></b>'+'<p></p>'+(dato?'<small class="compa-fuente"></small>':'')+'<div class="compa-botones">'+(c.boton?'<button class="primary small" data-a="hacer"></button>':'')+(dato?'<button class="primary small" data-a="otro">Otro</button>':'')+
       '<button class="small" data-a="gracias">Gracias</button><button class="ghost small" data-a="nunca">No volver a mostrar</button></div></div>'+
       '<div class="compa-perro"><span class="compa-svg">'+(esFloy?FLOY:DIBUJO)+'</span>'+MINI_CACTUS+'<span class="compa-corazon" aria-hidden="true">♥</span></div>';
-    el.querySelector(".compa-titulo").textContent=dato?nombre+" · No eres el único":nombre;
+    el.querySelector(".compa-titulo").textContent=nombre; if(dato) el.querySelector(".compa-titulo").dataset.quien=nombre;
     if(dato) llenarDato(el.querySelector(".compa-globo"),dato); else el.querySelector("p").textContent=c.t;
     if(c.boton) el.querySelector('[data-a="hacer"]').textContent=c.boton;
     let fuera=null;
