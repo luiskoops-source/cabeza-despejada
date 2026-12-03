@@ -160,6 +160,10 @@ function renderHoy(){
 function renderFiestas(){
   const parte=C.temporadaFiestas(new Date()), F=window.FIESTAS||{}, t=parte?F[parte]:null;
   $("guirnalda").hidden=!t; $("fiestasCard").hidden=!t;
+  /* Colores navideños en toda la app mientras dure la temporada (css/estilos.css, data-fiestas) */
+  const raiz=document.documentElement, antes=raiz.hasAttribute("data-fiestas");
+  if(t) raiz.setAttribute("data-fiestas",""); else raiz.removeAttribute("data-fiestas");
+  if(antes!==!!t) aplicarTema(); /* la barra del sistema toma el fondo navideño, o vuelve al de siempre */
   if(!t) return;
   $("fiestasTitulo").textContent=t.titulo;
   $("fiestasTexto").textContent=t.texto;
@@ -453,7 +457,8 @@ function aplicarTema(){
   if(S.tema==="claro") r.setAttribute("data-theme","light"); else if(S.tema==="oscuro") r.setAttribute("data-theme","dark"); else r.removeAttribute("data-theme");
   /* La barra del sistema (arriba, en el celular) toma el color del fondo del tema que quedó activo */
   const oscuro=S.tema==="oscuro"||(S.tema!=="claro"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ m.content=oscuro?"#15120e":"#f3ecdc"; });
+  const fiestas=r.hasAttribute("data-fiestas"); /* en las fiestas, el fondo navideño (css/estilos.css) */
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ m.content=oscuro?(fiestas?"#16100f":"#15120e"):(fiestas?"#f7ebe1":"#f3ecdc"); });
 }
 $("cfgTema").onchange=()=>{ S.tema=$("cfgTema").value; save(); aplicarTema(); };
 /* ¿Por qué abraza al cactus? Al tocar el logo se abre o se cierra la explicación, y el salchicha aprieta el abrazo */
@@ -821,7 +826,7 @@ $("buscarOut").addEventListener("click",e=>{
 });
 
 /* ---------- Diagnóstico para reportar problemas (sin datos personales) ---------- */
-const VERSION_APP="2026.12.03";
+const VERSION_APP="2026.12.03.2";
 $("copiarDiag").onclick=()=>copyText(`Cabeza Despejada ${VERSION_APP} · ${navigator.userAgent} · pantalla ${window.innerWidth}x${window.innerHeight} · modo ${document.documentElement.getAttribute("data-theme")||"auto"} · instalada: ${window.matchMedia("(display-mode: standalone)").matches?"sí":"no"}`);
 
 /* ---------- Compartir ---------- */

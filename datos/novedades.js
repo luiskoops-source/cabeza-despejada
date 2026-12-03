@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-03-navidad", titulo:"La app se vistió de Navidad", cambios:[
+    "Hasta el 6 de enero, toda la app usa colores navideños: rojo, verde pino y detalles dorados, en modo claro y oscuro.",
+    "El fondo lleva puntitos suaves como papel de regalo, y la tarjeta grande de arriba pasa de rojo a verde.",
+    "Las pantallas de calma siguen en azul, para que se sientan tranquilas. Después de Reyes vuelven solos los colores de siempre."
+  ]},
   {id:"2026-12-03-contenido", titulo:"Cuatro preguntas, un mito y una frase más", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: qué hacer si alguien con ketamina no responde, las pausas del baile con MDMA, el riesgo al corazón de fumar 'solo uno o dos' cigarros, y el hambre y el sueño de los primeros días sin pasta base.",
     "En la guía de pasta base, el mito de que fumada no le hace nada al corazón.",
