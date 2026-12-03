@@ -182,3 +182,8 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Me fue bien hoy, esto hay que celebrarlo.",r:"Celebrar está bien; lo que la voz propone no es celebrar, es consumir y ponerle ese nombre. Lo que lograste hoy se lo lleva el bajón de mañana. Celebra con algo que mañana todavía te alegre: cuéntaselo a alguien, sal a comer, cómprate algo con la plata que no gastaste."}
 );
+
+/* Frase agregada el 3 de diciembre de 2026: cuando la voz usa el día libre de mañana como permiso para consumir hoy. */
+window.VOZ.push(
+ {f:"Mañana no tengo nada que hacer, así que tengo tiempo para recuperarme.",r:"Ese día libre era tuyo, y la voz lo quiere gastar en bajón. Lo que se recupera en un día de cama es solo el sueño, no el daño ni la plata. El día libre que de verdad descansa es el que amaneces sin bajón: ese sí es tuyo."}
+);

@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-03-contenido", titulo:"Cuatro preguntas, un mito y una frase más", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: qué hacer si alguien con ketamina no responde, las pausas del baile con MDMA, el riesgo al corazón de fumar 'solo uno o dos' cigarros, y el hambre y el sueño de los primeros días sin pasta base.",
+    "En la guía de pasta base, el mito de que fumada no le hace nada al corazón.",
+    "En Lo que dice la voz: cuando el día libre de mañana se vuelve permiso para consumir hoy."
+  ]},
   {id:"2026-12-02-contenido", titulo:"Cuatro preguntas, un mito y una frase más", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: las pastillas para bajar de peso con estimulantes, el MDMA cuando 'pega menos' por un antidepresivo, la ansiedad de rebote entre una benzodiacepina y otra, y las anfetaminas con bebidas energéticas.",
     "En la guía de anfetaminas y metanfetamina, el mito de que mezclarlas con bebidas energéticas no es problema porque la cafeína es legal.",
