@@ -353,6 +353,16 @@ function renderNoRecaer(){
 }
 renderNoRecaer();
 
+/* ---------- Datos freak: artistas y sustancias ---------- */
+/* Primero dos estudios, después cada artista plegado: el dato, lo que enseña y la fuente. Los que salieron llevan la marca "Salió". Datos en datos/artistas.js */
+function renderArtistas(){
+  const A=window.ARTISTAS; $("artistasCard").hidden=!A; if(!A) return;
+  const fuente=f=>f?`<p class="small muted">Fuente: <a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.n)}</a></p>`:"";
+  $("artistasEstudios").innerHTML=A.estudios.map(x=>`<details class="etapa"><summary>${esc(x.t)}</summary><p class="small">${esc(x.b)}</p>${fuente(x.f)}</details>`).join("");
+  $("artistasCasos").innerHTML=A.casos.map(c=>`<details class="etapa"><summary>${esc(c.n)} <span class="small muted">· ${esc(c.a)}</span>${c.salio?' <span class="pill good">Salió</span>':""}</summary><p class="small">${esc(c.d)}</p><p class="small"><b>Lo que enseña:</b> ${esc(c.e)}</p>${fuente(c.f)}</details>`).join("");
+}
+renderArtistas();
+
 /* ---------- Si recaíste ---------- */
 /* Frases para leer en el momento, ideas que se abren de a una (con su fuente) y el aviso de cuidado. Datos en datos/si-recaiste.js */
 function renderSiRecaiste(){
@@ -826,7 +836,7 @@ $("buscarOut").addEventListener("click",e=>{
 });
 
 /* ---------- Diagnóstico para reportar problemas (sin datos personales) ---------- */
-const VERSION_APP="2026.12.03.2";
+const VERSION_APP="2026.12.03.3";
 $("copiarDiag").onclick=()=>copyText(`Cabeza Despejada ${VERSION_APP} · ${navigator.userAgent} · pantalla ${window.innerWidth}x${window.innerHeight} · modo ${document.documentElement.getAttribute("data-theme")||"auto"} · instalada: ${window.matchMedia("(display-mode: standalone)").matches?"sí":"no"}`);
 
 /* ---------- Compartir ---------- */

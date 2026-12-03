@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-03-artistas", titulo:"Datos freak de artistas", cambios:[
+    "En Saber, una tarjeta nueva con casos reales de artistas y sustancias: Amy Winehouse, Whitney Houston, Elvis, Prince y Philip Seymour Hoffman, con lo que enseña cada historia y su fuente.",
+    "También dos estudios: por qué el club de los 27 es un mito y por qué los solistas mueren antes que los que tocan en banda.",
+    "Y dos que salieron: Eminem y Elton John."
+  ]},
   {id:"2026-12-03-navidad", titulo:"La app se vistió de Navidad", cambios:[
     "Hasta el 6 de enero, toda la app usa colores navideños: rojo, verde pino y detalles dorados, en modo claro y oscuro.",
     "El fondo lleva puntitos suaves como papel de regalo, y la tarjeta grande de arriba pasa de rojo a verde.",
