@@ -26,6 +26,12 @@ window.ACTUALIDAD=[
  resumen:"Es el 6,2% de las personas entre 15 y 64 años, frente al 5,2% de hace una década. 25 millones usaron cocaína. Con la caída de la heroína tras la prohibición del opio en Afganistán, los traficantes se vuelcan a opioides sintéticos como fentanilos y nitazenos. Brecha de tratamiento: solo 1 de cada 23 mujeres con un trastorno por consumo recibe tratamiento, frente a 1 de cada 9 hombres.",
  enlace:"https://news.un.org/en/story/2026/06/1167817"},
 
+{fecha:"Mayo 2026",tipo:"Alerta",fuente:"Secretaría de Salud de Medellín y Échele Cabeza, vía Infobae",
+ titulo:"En Medellín, 18 personas hospitalizadas tras consumir tusi; una terminó con una amputación",
+ resumen:"La Secretaría de Salud de Medellín alertó por 18 personas que llegaron a hospitales de Medellín, Bello e Itagüí con daños graves después de consumir tusi mezclado con otras sustancias: siete pasaron por cuidados intensivos y a una hubo que amputarle una pierna. Échele Cabeza, que analiza sustancias en Colombia, no pudo verificar esos casos, pero explica que el tusi es una mezcla que cambia de bolsa en bolsa y plantea tres hipótesis: el levamisol (un antiparasitario veterinario frecuente en la cocaína, que daña los vasos sanguíneos), la ketamina en uso frecuente, y la xilacina, un sedante veterinario que encontraron en 10 muestras entre 2024 y 2026 y que en Estados Unidos se asocia a heridas que no cierran y amputaciones. Ellos mismos aclaran que todavía no hay evidencia para culpar a una sola sustancia.",
+ nota:"Lo que sirve de acá: una extremidad fría, muy dolorosa o con manchas oscuras, o una herida que no cierra, después de consumir, es para ir a urgencias y decir qué se consumió. Y lo de siempre con el tusi: nadie sabe qué trae, ni quien lo vende.",
+ enlace:"https://www.infobae.com/colombia/2026/05/27/alerta-por-amputaciones-derivadas-del-consumo-de-tusi-mezclado-echele-cabeza-dio-conocer-hipotesis-sobre-un-caso-reportado-en-medellin/"},
+
 {fecha:"Abril 2026",tipo:"Informe",fuente:"OEA / CICAD · Observatorio Interamericano sobre Drogas, vía Infobae",
  titulo:"En Latinoamérica el mercado ya no vende sustancias: vende mezclas",
  resumen:"El sistema de alerta temprana de las Américas muestra que desde 2022-2023 dominan las mezclas: estimulantes, opioides, sedantes y aditivos industriales juntos. El 'tusi' llegó a tener hasta 9 sustancias en una sola muestra (ketamina, MDMA, metanfetamina, cafeína, catinonas, benzodiacepinas, opioides). Los nitazenos ya se detectaron en Sudamérica. En 2022, en Argentina, cocaína adulterada con carfentanilo dejó 24 muertos y 80 hospitalizados en 48 horas.",
@@ -41,7 +47,7 @@ window.ACTUALIDAD=[
 /* Comunidades y servicios activos. Sin fechas: se revisan cada tanto para confirmar que siguen funcionando. */
 /* Fecha de la última revisión de los enlaces. La tarea nocturna la actualiza solo cuando de verdad pudo abrirlos:
    si esa noche no se pudo entrar a los sitios, la fecha queda como estaba (la app se la muestra a la persona). */
-window.COMUNIDADES_REVISADO="2026-12-02";
+window.COMUNIDADES_REVISADO="2026-12-04";
 window.COMUNIDADES=[
 {nombre:"Chat 1412 de SENDA",que:"Consejería por chat, gratuita y anónima, también fines de semana de 8:00 a 20:00. Complementa al fono 1412, que atiende 24 horas.",enlace:"https://www.senda.gob.cl"},
 {nombre:"r/StopSpeeding",que:"Comunidad en inglés para dejar estimulantes (cocaína, anfetaminas, metanfetamina). Muy activa: gente contando sus días limpios, recaídas y qué les sirvió.",enlace:"https://www.reddit.com/r/StopSpeeding/"},

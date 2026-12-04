@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-04-tusi-medellin", titulo:"Alerta por tusi en Medellín y una frase nueva para diciembre", cambios:[
+    "En Actualidad: en Medellín, 18 personas terminaron hospitalizadas después de consumir tusi, y a una le amputaron una pierna. Échele Cabeza explica qué podría traer la mezcla y por qué nadie sabe lo que hay en la bolsa.",
+    "La voz tiene una frase nueva para la cena de Navidad, cuando parece que todos en la mesa toman.",
+    "Los enlaces de Comunidades se revisaron el 4 de diciembre."
+  ]},
   {id:"2026-12-03-sin-repetir", titulo:"Kay y Floy ya no repiten", cambios:[
     "Kay y Floy recuerdan qué datos ya te contaron y nunca los repiten. Cada noche llegan datos freak nuevos.",
     "Los datos freak que todavía no has visto salen primero."
