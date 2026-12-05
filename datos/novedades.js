@@ -2,6 +2,13 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-05-reduciendo-dano", titulo:"Una comunidad chilena de reducción de daños y preguntas nuevas", cambios:[
+    "En Comunidades se sumó Reduciendo Daño, una fundación chilena sin fines de lucro con fichas por sustancia en español y análisis de sustancias en fiestas.",
+    "Cuatro preguntas nuevas de verdadero o falso: qué dice y qué no dice un test de reactivo, las señales de la vejiga con tusi, la paranoia después de la pasta base y las ganas que vuelven meses después.",
+    "Dos mitos nuevos en la guía: manejar con benzodiacepinas recetadas y tapar el bajón del MDMA usando de nuevo el fin de semana siguiente.",
+    "La voz tiene una frase nueva para la fiesta de fin de año del trabajo.",
+    "Los enlaces de Comunidades se revisaron el 5 de diciembre."
+  ]},
   {id:"2026-12-04-tusi-medellin", titulo:"Alerta por tusi en Medellín y una frase nueva para diciembre", cambios:[
     "En Actualidad: en Medellín, 18 personas terminaron hospitalizadas después de consumir tusi, y a una le amputaron una pierna. Échele Cabeza explica qué podría traer la mezcla y por qué nadie sabe lo que hay en la bolsa.",
     "La voz tiene una frase nueva para la cena de Navidad, cuando parece que todos en la mesa toman.",

@@ -47,7 +47,7 @@ window.ACTUALIDAD=[
 /* Comunidades y servicios activos. Sin fechas: se revisan cada tanto para confirmar que siguen funcionando. */
 /* Fecha de la última revisión de los enlaces. La tarea nocturna la actualiza solo cuando de verdad pudo abrirlos:
    si esa noche no se pudo entrar a los sitios, la fecha queda como estaba (la app se la muestra a la persona). */
-window.COMUNIDADES_REVISADO="2026-12-04";
+window.COMUNIDADES_REVISADO="2026-12-05";
 window.COMUNIDADES=[
 {nombre:"Chat 1412 de SENDA",que:"Consejería por chat, gratuita y anónima, también fines de semana de 8:00 a 20:00. Complementa al fono 1412, que atiende 24 horas.",enlace:"https://www.senda.gob.cl"},
 {nombre:"r/StopSpeeding",que:"Comunidad en inglés para dejar estimulantes (cocaína, anfetaminas, metanfetamina). Muy activa: gente contando sus días limpios, recaídas y qué les sirvió.",enlace:"https://www.reddit.com/r/StopSpeeding/"},
@@ -60,6 +60,7 @@ window.COMUNIDADES=[
 {nombre:"SMART Recovery en español",que:"Alternativa a los 12 pasos, basada en herramientas prácticas. Reuniones por Zoom en español, organizadas desde España.",enlace:"https://smartrecovery.org.es"},
 {nombre:"DanceSafe",que:"Organización de reducción de daños (EE.UU.). Fichas por sustancia y kits de prueba para saber qué contiene algo.",enlace:"https://dancesafe.org/drug-information/"},
 {nombre:"Échele Cabeza (Colombia)",que:"Programa colombiano que analiza sustancias en fiestas y publica alertas sobre lo que realmente contienen (incluido el tusi).",enlace:"https://www.echelecabeza.com"},
+{nombre:"Reduciendo Daño (Chile)",que:"Fundación chilena de reducción de daños, sin fines de lucro, en terreno desde 2019. Fichas por sustancia en español, análisis de sustancias en fiestas de Santiago (el primer servicio de este tipo en Chile) y orientación en salud por videollamada. No promueve el consumo: informa sobre lo que de verdad contiene lo que circula.",enlace:"https://reduciendodano.cl"},
 {nombre:"Energy Control (España)",que:"Programa español de reducción de riesgos, de la asociación ABD. Información por sustancia en español, alertas sobre lo que de verdad contienen las drogas que analizan y \"Habla con Energy\", un servicio en línea, confidencial y gratuito, para hacer preguntas sobre el consumo propio o el de alguien cercano.",enlace:"https://energycontrol.org"},
 {nombre:"TripSit",que:"Wiki y chat de reducción de daños en inglés, con tabla de combinaciones peligrosas.",enlace:"https://wiki.tripsit.me"}
 ];

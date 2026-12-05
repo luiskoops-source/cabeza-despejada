@@ -191,3 +191,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"En la cena de Navidad todos van a tomar; no voy a ser el único de la mesa que no.",r:"En esa mesa casi siempre hay alguien más que no toma, aunque no lo diga: por un remedio, porque maneja, porque está embarazada o porque no quiere. Un vaso con algo sin alcohol en la mano cierra la pregunta antes de que la hagan. Y la mesa dura unas horas; el bajón del 25 dura más que la cena."}
 );
+/* Frase agregada el 5 de diciembre de 2026: la fiesta de fin de año del trabajo, donde la voz dice que no tomar queda mal con los compañeros. */
+window.VOZ.push(
+ {f:"En la fiesta de fin de año del trabajo todos se sueltan; si no tomo, van a pensar que soy aburrido.",r:"Lo que la gente recuerda de esa fiesta no es quién tomó jugo: es quién terminó mal, y eso sí se comenta en enero. Llegar con el vaso ya servido de algo sin alcohol evita la pregunta, y 'estoy tomando un medicamento' o 'mañana manejo temprano' cierran cualquier insistencia. Puedes irte cuando quieras: las fiestas del trabajo se juzgan por quién llegó, no por quién se quedó hasta el final."}
+);
