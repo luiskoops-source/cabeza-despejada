@@ -331,7 +331,7 @@ function renderHistoria(){
   $("historiaPregunta").textContent=cap.pregunta||"";
   $("historiaPregunta").hidden=!cap.pregunta;
   $("historiaNota").textContent=esperando>0?(esperando===1?"Tienes 1 capítulo más esperándote.":"Tienes "+esperando+" capítulos más esperándote.")
-    :n<H.length?"Mañana se abre el capítulo "+(n+1)+".":"Por ahora la historia llega hasta aquí. Pronto vienen más capítulos.";
+    :n<H.length?"Mañana se abre el capítulo "+(n+1)+".":"La historia de Mati llega hasta aquí, por ahora. Gracias por acompañarlo todo el año.";
   $("historiaSiguiente").hidden=esperando<1;
   /* Los capítulos ya leídos, del más reciente al primero, plegados */
   $("historiaAnteriores").hidden=n<2;
@@ -836,7 +836,7 @@ $("buscarOut").addEventListener("click",e=>{
 });
 
 /* ---------- Diagnóstico para reportar problemas (sin datos personales) ---------- */
-const VERSION_APP="2026.12.06.2";
+const VERSION_APP="2026.12.06.3";
 $("copiarDiag").onclick=()=>copyText(`Cabeza Despejada ${VERSION_APP} · ${navigator.userAgent} · pantalla ${window.innerWidth}x${window.innerHeight} · modo ${document.documentElement.getAttribute("data-theme")||"auto"} · instalada: ${window.matchMedia("(display-mode: standalone)").matches?"sí":"no"}`);
 
 /* ---------- Compartir ---------- */

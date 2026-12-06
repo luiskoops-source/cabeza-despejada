@@ -2,6 +2,10 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-06-mati-un-ano", titulo:"La historia de Mati sigue todo un año", cambios:[
+    "La historia de Mati pasó de 15 a 365 capítulos: un año entero de su vida, de a uno por día, con su mamá, Vale, el tío Ramón, el grupo de los jueves y gente nueva.",
+    "Si ya ibas en el capítulo 15, mañana se abre el 16 y así cada día. Los capítulos anteriores siguen plegados abajo para releer."
+  ]},
   {id:"2026-12-06-historia-del-dia", titulo:"Una historia nueva cada día", cambios:[
     "Cuenta tu historia tiene ahora 365 historias cortas de ficción, inspiradas en situaciones comunes: una distinta por cada día del año.",
     "Cada día se abre una, igual para todos, y las que ya salieron quedan plegadas abajo para releerlas.",
