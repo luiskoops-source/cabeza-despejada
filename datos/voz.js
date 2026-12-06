@@ -195,3 +195,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"En la fiesta de fin de año del trabajo todos se sueltan; si no tomo, van a pensar que soy aburrido.",r:"Lo que la gente recuerda de esa fiesta no es quién tomó jugo: es quién terminó mal, y eso sí se comenta en enero. Llegar con el vaso ya servido de algo sin alcohol evita la pregunta, y 'estoy tomando un medicamento' o 'mañana manejo temprano' cierran cualquier insistencia. Puedes irte cuando quieras: las fiestas del trabajo se juzgan por quién llegó, no por quién se quedó hasta el final."}
 );
+/* Frase agregada el 6 de diciembre de 2026: pasar la Navidad solo, cuando la voz usa la soledad de la fecha como excusa. */
+window.VOZ.push(
+ {f:"Es Navidad y estoy solo; todos tienen con quién estar y yo no.",r:"La soledad de esta fecha pesa de verdad, y consumir la tapa unas horas para devolverla más grande, con bajón encima y el 26 igual de solo. Esta noche no tienes que arreglar la soledad entera: basta con pasar las próximas horas. Escríbele a alguien aunque sea para saludar, abre Un rato contigo, o llama al 1412: atiende las 24 horas, también hoy, y no pregunta el nombre."}
+);

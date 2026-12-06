@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-06-navidad-solo", titulo:"Preguntas nuevas, dos mitos y una frase para la Navidad a solas", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: el riesgo del corazón que sigue horas después de la cocaína, qué dice un test de orina de marihuana, qué hacer ante un golpe de calor por estimulantes y la memoria con benzodiacepinas de uso largo.",
+    "Dos mitos nuevos en la guía: creer que con ketamina no te puedes lastimar porque no sientes dolor, y creer que un test de reactivo dice todo lo que trae el tusi.",
+    "La voz tiene una frase nueva para cuando la Navidad se pasa solo.",
+    "Los enlaces de Comunidades se revisaron el 6 de diciembre."
+  ]},
   {id:"2026-12-05-reduciendo-dano", titulo:"Una comunidad chilena de reducción de daños y preguntas nuevas", cambios:[
     "En Comunidades se sumó Reduciendo Daño, una fundación chilena sin fines de lucro con fichas por sustancia en español y análisis de sustancias en fiestas.",
     "Cuatro preguntas nuevas de verdadero o falso: qué dice y qué no dice un test de reactivo, las señales de la vejiga con tusi, la paranoia después de la pasta base y las ganas que vuelven meses después.",
