@@ -836,7 +836,7 @@ $("buscarOut").addEventListener("click",e=>{
 });
 
 /* ---------- Diagnóstico para reportar problemas (sin datos personales) ---------- */
-const VERSION_APP="2026.12.06";
+const VERSION_APP="2026.12.06.2";
 $("copiarDiag").onclick=()=>copyText(`Cabeza Despejada ${VERSION_APP} · ${navigator.userAgent} · pantalla ${window.innerWidth}x${window.innerHeight} · modo ${document.documentElement.getAttribute("data-theme")||"auto"} · instalada: ${window.matchMedia("(display-mode: standalone)").matches?"sí":"no"}`);
 
 /* ---------- Compartir ---------- */
@@ -1522,13 +1522,29 @@ $("nocheCheckin").onclick=()=>{ irA("hoy"); setTimeout(()=>{ const d=$("checkinF
 $("nocheRegistro").onclick=()=>{ irA("registro"); setTimeout(()=>{ $("cInt").scrollIntoView({behavior:"smooth",block:"center"}); },50); };
 
 /* ---------- Cuenta tu historia ---------- */
-/* Historias de la gente, revisadas antes de publicarse (datos/cuentan.js). El formulario anónimo se abre afuera de la app. */
+/* Historias de la gente, revisadas antes de publicarse (datos/cuentan.js). El formulario anónimo se abre afuera de la app.
+   Las reales (enviadas por alguien) van siempre arriba. Las de ficción se abren de a una por día del calendario,
+   igual para todos (la regla está en js/calculos.js, historiaDelDia); las que ya salieron quedan plegadas para releer. */
 function renderCuentan(){
   const d=window.CUENTAN||{formulario:"",historias:[]};
   const hay=/^https:\/\//.test(d.formulario||"");
   $("cuentanBotones").hidden=!hay; $("cuentanProximo").hidden=hay;
   if(hay){ $("cuentanContar").href=d.formulario; $("cuentanCelebrar").href=d.formulario; }
-  $("cuentanLista").innerHTML=(d.historias||[]).map(h=>`<details class="historia"><summary><b>${esc(h.titulo)}</b><span class="pill${h.tema==="celebrar"?" good":""}">${h.tipo==="real"?"Historia real, enviada de forma anónima":"Ficción inspirada en situaciones comunes"}</span></summary><p class="small">${esc(h.texto).replace(/\n\n/g,"</p><p class=\"small\">")}</p></details>`).join("");
+  const todas=d.historias||[], reales=todas.filter(h=>h.tipo==="real"), ficcion=todas.filter(h=>h.tipo!=="real");
+  const etiqueta=h=>`<span class="pill${h.tema==="celebrar"?" good":""}">${h.tipo==="real"?"Historia real, enviada de forma anónima":"Ficción inspirada en situaciones comunes"}</span>`;
+  const parrafos=t=>`<p class="small">${esc(t).replace(/\n\n/g,"</p><p class=\"small\">")}</p>`;
+  const plegada=h=>`<details class="historia"><summary><b>${esc(h.titulo)}</b>${etiqueta(h)}</summary>${parrafos(h.texto)}</details>`;
+  let html=reales.map(plegada).join("");
+  if(ficcion.length){
+    const {indice,abiertas}=C.historiaDelDia(d.inicio,todayStr(),ficcion.length), hoy=ficcion[indice];
+    html+=`<p class="eyebrow">Historia de hoy · ${indice+1} de ${ficcion.length}</p>`
+      +`<div class="historia"><b>${esc(hoy.titulo)}</b><div>${etiqueta(hoy)}</div>${parrafos(hoy.texto)}</div>`
+      +`<p class="small muted">Mañana se abre una historia nueva.</p>`;
+    /* Las anteriores, de la más reciente a la primera (si ya dieron la vuelta, el resto sigue desde la última) */
+    const anteriores=[]; for(let i=1;i<abiertas;i++) anteriores.push(ficcion[(indice-i+ficcion.length)%ficcion.length]);
+    if(anteriores.length) html+=`<details class="aparte"><summary>Historias anteriores (${anteriores.length})</summary><div class="stack">${anteriores.map(plegada).join("")}</div></details>`;
+  }
+  $("cuentanLista").innerHTML=html;
 }
 
 /* ---------- Lo que cuentan en los foros ---------- */

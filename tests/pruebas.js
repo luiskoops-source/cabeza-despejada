@@ -226,6 +226,14 @@ prueba("traducida, pasa por el traductor de Google",()=>assert.ok(C.enlaceCodigo
 prueba("solo viaja el código: borra símbolos y corta a 20",()=>{ assert.strictEqual(C.enlaceCodigoPastilla("<b>ab&c?</b>",false),"https://www.drugs.com/imprints.php?imprint=BABCB"); assert.ok(C.enlaceCodigoPastilla("1234567890123456789012345",false).endsWith("12345678901234567890")); });
 prueba("vacío o solo símbolos no abre nada",()=>{ assert.strictEqual(C.enlaceCodigoPastilla("",true),null); assert.strictEqual(C.enlaceCodigoPastilla("¿?¡!",true),null); });
 
+console.log("historiaDelDia");
+prueba("el día de inicio toca la historia 1 y solo esa está abierta",()=>assert.deepStrictEqual(C.historiaDelDia("2026-12-06","2026-12-06",365),{indice:0,abiertas:1}));
+prueba("al día siguiente toca la 2 y hay dos abiertas",()=>assert.deepStrictEqual(C.historiaDelDia("2026-12-06","2026-12-07",365),{indice:1,abiertas:2}));
+prueba("a los 364 días toca la última",()=>assert.deepStrictEqual(C.historiaDelDia("2026-12-06","2027-12-05",365),{indice:364,abiertas:365}));
+prueba("al año vuelve a la primera y las 365 siguen abiertas",()=>assert.deepStrictEqual(C.historiaDelDia("2026-12-06","2027-12-06",365),{indice:0,abiertas:365}));
+prueba("antes del inicio (reloj atrasado) muestra la primera",()=>assert.deepStrictEqual(C.historiaDelDia("2026-12-06","2026-12-01",365),{indice:0,abiertas:1}));
+prueba("sin historias no rompe",()=>assert.deepStrictEqual(C.historiaDelDia("2026-12-06","2026-12-07",0),{indice:0,abiertas:0}));
+
 console.log("avanzarHistoria");
 prueba("la primera vez abre el capítulo 1",()=>assert.deepStrictEqual(C.avanzarHistoria(null,"2026-10-14",15),{disponibles:1,fecha:"2026-10-14",leido:1}));
 prueba("el mismo día no abre otro",()=>assert.strictEqual(C.avanzarHistoria({disponibles:1,fecha:"2026-10-14"},"2026-10-14",15).disponibles,1));

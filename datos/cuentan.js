@@ -6,6 +6,8 @@
    y cualquier detalle que pueda identificar a alguien. Nunca publicar cómo se consume, dosis ni cómo conseguir. */
 window.CUENTAN={
   formulario:"https://docs.google.com/forms/d/e/1FAIpQLScSY-wQj3gHOv8-USbPiFZeni3N6L0KbxkJRQgoDFZuwolJSA/viewform",
+  /* inicio: el día en que se publicó la historia 1 de ficción; desde ahí se abre una por día (js/calculos.js, historiaDelDia) */
+  inicio:"2026-12-06",
   historias:[
     {tipo:"ficcion", tema:"contar", titulo:"Lo que buscaba afuera",
      texto:"Había una persona a la que siempre volvía cuando me sentía mal. Me decía que solo ella me entendía, y en ese momento lo creía. Pero cada vez que la buscaba, la noche terminaba igual: consumiendo, y al otro día peor que antes.\n\nUn martes me llegó un mensaje suyo justo en una tarde difícil. Tenía el celular en la mano y la respuesta escrita. No la mandé. Abrí la app, puse el reloj de las ganas y me senté en el suelo de la pieza a esperar.\n\nFueron los quince minutos más largos que recuerdo. Pero la ola bajó, como dicen que baja. Y ahí entendí algo que nadie me había podido explicar: la calma que iba a buscar donde esa persona nunca estuvo ahí. Estaba en mí, y yo no lo sabía.\n\nNo la bloqueé ese día; lo hice una semana después, con la cabeza más tranquila. Le conté a un amigo que me hace bien, y desde entonces le escribo a él cuando la tarde se pone pesada.\n\nNo sé si las ganas se van a ir del todo. Sé que la mente es más fuerte de lo que uno cree cuando está con la cabeza despejada."},

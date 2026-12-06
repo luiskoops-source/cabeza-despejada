@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-06-historia-del-dia", titulo:"Una historia nueva cada día", cambios:[
+    "Cuenta tu historia tiene ahora 365 historias cortas de ficción, inspiradas en situaciones comunes: una distinta por cada día del año.",
+    "Cada día se abre una, igual para todos, y las que ya salieron quedan plegadas abajo para releerlas.",
+    "Las historias reales que la gente envíe por el formulario seguirán apareciendo arriba, siempre."
+  ]},
   {id:"2026-12-06-navidad-solo", titulo:"Preguntas nuevas, dos mitos y una frase para la Navidad a solas", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: el riesgo del corazón que sigue horas después de la cocaína, qué dice un test de orina de marihuana, qué hacer ante un golpe de calor por estimulantes y la memoria con benzodiacepinas de uso largo.",
     "Dos mitos nuevos en la guía: creer que con ketamina no te puedes lastimar porque no sientes dolor, y creer que un test de reactivo dice todo lo que trae el tusi.",

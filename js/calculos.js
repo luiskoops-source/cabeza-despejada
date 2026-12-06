@@ -195,6 +195,16 @@ function avanzarHistoria(estado, hoy, total){
   e.fecha=hoy;
   return e;
 }
+/* Cuenta tu historia: una historia distinta por día del calendario, igual para todos (no depende de la persona).
+   inicio: la fecha (AAAA-MM-DD) en que se publicó la historia 1; hoy: la fecha de hoy; total: cuántas historias hay.
+   Devuelve cuál toca hoy (de 0 a total-1) y cuántas ya se abrieron (para releer las anteriores).
+   Cuando ya salieron todas, vuelve a empezar desde la primera, y las anteriores quedan todas disponibles. */
+function historiaDelDia(inicio, hoy, total){
+  total=Number(total)||0;
+  if(total<1) return { indice:0, abiertas:0 };
+  const dias=diasDesde(inicio, hoy);
+  return { indice:dias%total, abiertas:Math.min(total, dias+1) };
+}
 /* Buscar una pastilla de farmacia por el código grabado (letras o números), en el buscador de Drugs.com.
    Limpia lo escrito: solo letras, números, espacios y guiones, máximo 20 caracteres (así no viaja nada más que el código).
    traducir: lo abre a través del traductor de Google, en español. Devuelve la dirección, o null si no queda código. */
@@ -453,7 +463,7 @@ function temporadaFiestas(fecha){
   return null;
 }
 
-const Calculos={ fechaTexto, diaDe, diaPico, diasDesde, diasDesdeHora, dineroAhorrado, horasTrabajo, rachaMasLarga, suenoVsGanas, horaPico, resumenSemana, hitos, semanaReduccion, calendario, limpiosAcumulados, avanzarHistoria, siguienteCapitulo, enlaceCodigoPastilla, recordatorioICS, enlaceGoogleCalendar, proximoDiaSemana, horaRecordatorio, fase478, faseTos, faseOlfatea, faseHablar, faseNervios, duracionNervios, fasePranayama, duracionPranayama, duracionHablar, tamanoCactus, esMadrugada, minutosRato, momentoSalida, momentoViernes, mananaSabado, novedadesPendientes, consumosTrasDiscusion, resumenCalma, temporadaFiestas, HITOS, pesos };
+const Calculos={ fechaTexto, diaDe, diaPico, diasDesde, diasDesdeHora, dineroAhorrado, horasTrabajo, rachaMasLarga, suenoVsGanas, horaPico, resumenSemana, hitos, semanaReduccion, calendario, limpiosAcumulados, avanzarHistoria, siguienteCapitulo, historiaDelDia, enlaceCodigoPastilla, recordatorioICS, enlaceGoogleCalendar, proximoDiaSemana, horaRecordatorio, fase478, faseTos, faseOlfatea, faseHablar, faseNervios, duracionNervios, fasePranayama, duracionPranayama, duracionHablar, tamanoCactus, esMadrugada, minutosRato, momentoSalida, momentoViernes, mananaSabado, novedadesPendientes, consumosTrasDiscusion, resumenCalma, temporadaFiestas, HITOS, pesos };
 if(typeof module!=="undefined"&&module.exports) module.exports=Calculos;
 else raiz.Calculos=Calculos;
 })(typeof window!=="undefined"?window:globalThis);

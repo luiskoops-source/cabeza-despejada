@@ -638,6 +638,8 @@ a.llamar{background:var(--accent);color:var(--accent-ink);border-radius:10px;pad
 /* Tarjeta de la hora de salida: lo opcional (Un rato contigo) va aparte de las tres preguntas */
 /* .aparte: lo mismo para cualquier tarjeta con una parte opcional (por ejemplo Un día en calma) */
 .salida-extra,.aparte{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+/* Historias anteriores (Cuenta tu historia): la lista plegada deja aire después del título */
+details.aparte>.stack{margin-top:10px}
 .salida-extra p{margin:0 0 8px}
 #salidaEstado.ok{color:var(--good);font-weight:600}
 
