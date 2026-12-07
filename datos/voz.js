@@ -199,3 +199,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Es Navidad y estoy solo; todos tienen con quién estar y yo no.",r:"La soledad de esta fecha pesa de verdad, y consumir la tapa unas horas para devolverla más grande, con bajón encima y el 26 igual de solo. Esta noche no tienes que arreglar la soledad entera: basta con pasar las próximas horas. Escríbele a alguien aunque sea para saludar, abre Un rato contigo, o llama al 1412: atiende las 24 horas, también hoy, y no pregunta el nombre."}
 );
+/* Frase agregada el 7 de diciembre de 2026: la última noche del año, cuando la voz promete que el 1 de enero se parte de cero. */
+window.VOZ.push(
+ {f:"Es la última noche del año; el 1 de enero parto limpio.",r:"El 1 de enero no parte limpio: parte con el bajón del 31, con menos plata y con la cabeza pidiendo más. El calendario cambia de número, el cerebro no se reinicia. Si llevas días sin consumir, esa racha también cuenta el 31: no hay una noche que no cuente. Y si quieres cambiar algo el 1, lo más fácil es amanecer sin tener que recuperarte de nada."}
+);

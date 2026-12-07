@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-07-ultima-noche", titulo:"Preguntas nuevas, un mito de ketamina y una frase para la última noche del año", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: qué hacer si una pastilla de éxtasis no hace efecto, por qué el bajón del MDMA no se arregla repitiendo, el ánimo bajo al dejar la metanfetamina y el dolor en el pecho después de fumar pasta base.",
+    "Un mito nuevo en la guía de ketamina: creer que no engancha porque al dejarla el cuerpo no sufre como con el alcohol.",
+    "La voz tiene una frase nueva para la última noche del año, cuando promete que el 1 de enero se parte de cero."
+  ]},
   {id:"2026-12-06-mati-un-ano", titulo:"La historia de Mati sigue todo un año", cambios:[
     "La historia de Mati pasó de 15 a 365 capítulos: un año entero de su vida, de a uno por día, con su mamá, Vale, el tío Ramón, el grupo de los jueves y gente nueva.",
     "Si ya ibas en el capítulo 15, mañana se abre el 16 y así cada día. Los capítulos anteriores siguen plegados abajo para releer."
