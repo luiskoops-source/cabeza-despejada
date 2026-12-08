@@ -203,3 +203,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Es la última noche del año; el 1 de enero parto limpio.",r:"El 1 de enero no parte limpio: parte con el bajón del 31, con menos plata y con la cabeza pidiendo más. El calendario cambia de número, el cerebro no se reinicia. Si llevas días sin consumir, esa racha también cuenta el 31: no hay una noche que no cuente. Y si quieres cambiar algo el 1, lo más fácil es amanecer sin tener que recuperarte de nada."}
 );
+/* Frase agregada el 8 de diciembre de 2026: la plata extra de diciembre (aguinaldo, bono, propinas) como excusa. */
+window.VOZ.push(
+ {f:"Me llegó el aguinaldo; con esta plata extra me alcanza para darme un gusto.",r:"La plata extra de diciembre es la excusa más vieja del mes: llega una vez y se va en una noche, con bajón incluido y sin regalos. Un gusto es algo que mañana sigue estando. Antes de moverla, decide hoy en qué va, y si puedes, pásala a algo que no se pueda sacar de un día para otro. La app te muestra cuánto llevas sin gastar: ese número también es tuyo."}
+);

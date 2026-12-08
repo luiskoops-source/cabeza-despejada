@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-08-aguinaldo", titulo:"Tres preguntas nuevas, un mito de tusi y la voz del aguinaldo", cambios:[
+    "Tres preguntas nuevas de verdadero o falso: alternar tragos con agua en una fiesta larga, la memoria que se recupera al dejar la ketamina, y por qué aspirar tusi no evita una intoxicación grave.",
+    "Un mito nuevo en la guía de tusi: creer que si dio sueño en vez de energía es que 'venía malo'.",
+    "La voz tiene una frase nueva para cuando llega el aguinaldo y la plata extra parece una excusa.",
+    "Comunidades revisadas el 8 de diciembre: todos los enlaces siguen activos."
+  ]},
   {id:"2026-12-07-ultima-noche", titulo:"Preguntas nuevas, un mito de ketamina y una frase para la última noche del año", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: qué hacer si una pastilla de éxtasis no hace efecto, por qué el bajón del MDMA no se arregla repitiendo, el ánimo bajo al dejar la metanfetamina y el dolor en el pecho después de fumar pasta base.",
     "Un mito nuevo en la guía de ketamina: creer que no engancha porque al dejarla el cuerpo no sufre como con el alcohol.",
