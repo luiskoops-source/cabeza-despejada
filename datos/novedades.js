@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-09-balance", titulo:"Cuatro preguntas nuevas y la voz del balance de fin de año", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: por qué la cocaína puede causar un infarto, el riesgo de mezclar MDMA con otros estimulantes, por qué fumar retrasa la cicatrización de heridas y fracturas, y el daño del alcohol en los nervios de pies y manos.",
+    "La voz tiene una frase nueva para cuando el balance de fin de año dice \"no logré nada\".",
+    "Comunidades revisadas el 9 de diciembre: todos los enlaces siguen activos."
+  ]},
   {id:"2026-12-08-aguinaldo", titulo:"Tres preguntas nuevas, un mito de tusi y la voz del aguinaldo", cambios:[
     "Tres preguntas nuevas de verdadero o falso: alternar tragos con agua en una fiesta larga, la memoria que se recupera al dejar la ketamina, y por qué aspirar tusi no evita una intoxicación grave.",
     "Un mito nuevo en la guía de tusi: creer que si dio sueño en vez de energía es que 'venía malo'.",

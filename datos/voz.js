@@ -207,3 +207,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Me llegó el aguinaldo; con esta plata extra me alcanza para darme un gusto.",r:"La plata extra de diciembre es la excusa más vieja del mes: llega una vez y se va en una noche, con bajón incluido y sin regalos. Un gusto es algo que mañana sigue estando. Antes de moverla, decide hoy en qué va, y si puedes, pásala a algo que no se pueda sacar de un día para otro. La app te muestra cuánto llevas sin gastar: ese número también es tuyo."}
 );
+/* Frase agregada el 9 de diciembre de 2026: el balance de fin de año como excusa ("no logré nada"). */
+window.VOZ.push(
+ {f:"Terminó el año y no logré nada de lo que quería; para qué seguir cuidándome.",r:"El balance de diciembre mira lo que faltó y se salta lo que sí pasó: cada día que no consumiste, cada vez que abriste esta app en vez de salir a buscar, cada mañana sin bajón. Eso no sale en ninguna lista y cuenta igual. Lo que no lograste este año no se arregla consumiendo hoy; lo único que cambia es cómo empiezas el que viene. Lo de hoy, aunque sea un día más, también es un logro."}
+);
