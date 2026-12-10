@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-10-playa", titulo:"Cuatro preguntas nuevas y la voz del paseo a la playa", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: la pancreatitis por alcohol, el daño del cigarro en las encías, el hígado y las vías biliares con ketamina, y la tos crónica de fumar marihuana a diario.",
+    "La voz tiene una frase nueva para cuando el grupo de siempre invita a la playa y parece imposible ir sin consumir.",
+    "Comunidades revisadas el 10 de diciembre: todos los enlaces siguen activos."
+  ]},
   {id:"2026-12-09-balance", titulo:"Cuatro preguntas nuevas y la voz del balance de fin de año", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: por qué la cocaína puede causar un infarto, el riesgo de mezclar MDMA con otros estimulantes, por qué fumar retrasa la cicatrización de heridas y fracturas, y el daño del alcohol en los nervios de pies y manos.",
     "La voz tiene una frase nueva para cuando el balance de fin de año dice \"no logré nada\".",

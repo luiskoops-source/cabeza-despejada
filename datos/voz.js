@@ -211,3 +211,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Terminó el año y no logré nada de lo que quería; para qué seguir cuidándome.",r:"El balance de diciembre mira lo que faltó y se salta lo que sí pasó: cada día que no consumiste, cada vez que abriste esta app en vez de salir a buscar, cada mañana sin bajón. Eso no sale en ninguna lista y cuenta igual. Lo que no lograste este año no se arregla consumiendo hoy; lo único que cambia es cómo empiezas el que viene. Lo de hoy, aunque sea un día más, también es un logro."}
 );
+/* Frase agregada el 10 de diciembre de 2026: el paseo de verano con el grupo de siempre. */
+window.VOZ.push(
+ {f:"Me invitaron a la playa con el grupo de siempre; allá todos consumen, no puedo ir y no hacerlo.",r:"Sí puedes, pero no improvisando. Decide antes de ir: qué vas a tomar en vez de eso, a quién le vas a escribir si se pone difícil y cómo te vuelves si hace falta, aunque sea antes que los demás. Y si sabes que ese grupo y ese lugar son justo la señal que enciende las ganas, también vale no ir esta vez: un plan de verano se puede cambiar; un bajón de tres días, no. En Noche tienes 'Antes de salir' para armarlo."}
+);

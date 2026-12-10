@@ -461,3 +461,15 @@ window.PREGUNTAS.push(
 {q:"Fumar hace que las heridas y las fracturas tarden más en sanar.",v:true,e:"Verdadero. El cigarro reduce el oxígeno que llega a los tejidos y estrecha los vasos pequeños: las heridas cicatrizan más lento, se infectan más y los huesos rotos tardan más en soldar. Dejar de fumar, aunque sea por unas semanas, ayuda a sanar.",s:"tabaco"},
 {q:"Beber mucho alcohol durante años puede dañar los nervios de pies y manos, con hormigueo o pérdida de sensibilidad.",v:true,e:"Verdadero. Se llama neuropatía alcohólica: el alcohol y la mala alimentación que suele acompañarlo dañan los nervios largos, y aparecen hormigueo, ardor o entumecimiento, primero en los pies. Al dejar de beber y alimentarse bien, parte mejora; por eso conviene consultar temprano.",s:"alcohol"}
 );
+
+/* Preguntas agregadas el 10 de diciembre de 2026. Hechos establecidos: el alcohol es la causa más frecuente de pancreatitis
+   junto con los cálculos biliares (gastroenterología); fumar es el principal factor de riesgo evitable de la enfermedad de las
+   encías y la pérdida de dientes (odontología, OMS); el uso frecuente de ketamina puede dañar el hígado y las vías biliares,
+   además de la vejiga (hepatología, series clínicas); fumar marihuana a diario produce tos y flema crónicas que mejoran al
+   dejarla (informe de la Academia Nacional de Ciencias de EE.UU., 2017). */
+window.PREGUNTAS.push(
+{q:"Beber mucho alcohol puede inflamar el páncreas, con un dolor muy fuerte en la parte alta del abdomen que se va hacia la espalda.",v:true,e:"Verdadero. Se llama pancreatitis, y el alcohol es una de sus dos causas más frecuentes. Es una urgencia: dolor intenso arriba del ombligo que atraviesa hacia la espalda, con vómitos, después de beber mucho, es para ir a urgencias o llamar al 131, no para esperar que pase.",s:"alcohol"},
+{q:"Fumar daña las encías y aumenta el riesgo de perder dientes.",v:true,e:"Verdadero. El cigarro reduce la sangre que llega a las encías y debilita sus defensas: la enfermedad de las encías avanza más rápido y con menos señales (sangran menos, así que se nota tarde), y es una de las causas principales de perder dientes en adultos. Al dejar de fumar, las encías responden mejor al tratamiento.",s:"tabaco"},
+{q:"La ketamina usada seguido solo daña la vejiga; el resto del cuerpo no se ve afectado.",v:false,e:"Falso. Con el uso frecuente también puede dañar el hígado y las vías biliares, y produce dolores fuertes en el abdomen (los 'calambres de ketamina'). Como la vejiga, mejora en gran parte al dejarla. Dolor abdominal fuerte y repetido en quien la usa seguido es para consultar, no para aguantar.",s:"ketamina"},
+{q:"Fumar marihuana todos los días puede dejar tos y flema crónicas, como una bronquitis.",v:true,e:"Verdadero. El humo irrita los bronquios y, con el uso diario, aparecen tos, flema y pecho apretado, igual que en quien fuma tabaco. Al dejar de fumarla, esos síntomas mejoran en semanas o meses.",s:"marihuana"}
+);
