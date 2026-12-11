@@ -47,12 +47,13 @@ window.ACTUALIDAD=[
 /* Comunidades y servicios activos. Sin fechas: se revisan cada tanto para confirmar que siguen funcionando. */
 /* Fecha de la última revisión de los enlaces. La tarea nocturna la actualiza solo cuando de verdad pudo abrirlos:
    si esa noche no se pudo entrar a los sitios, la fecha queda como estaba (la app se la muestra a la persona). */
-window.COMUNIDADES_REVISADO="2026-12-10";
+window.COMUNIDADES_REVISADO="2026-12-11";
 window.COMUNIDADES=[
 {nombre:"Chat 1412 de SENDA",que:"Consejería por chat, gratuita y anónima, también fines de semana de 8:00 a 20:00. Complementa al fono 1412, que atiende 24 horas.",enlace:"https://www.senda.gob.cl"},
 {nombre:"r/StopSpeeding",que:"Comunidad en inglés para dejar estimulantes (cocaína, anfetaminas, metanfetamina). Muy activa: gente contando sus días limpios, recaídas y qué les sirvió.",enlace:"https://www.reddit.com/r/StopSpeeding/"},
 {nombre:"r/REDDITORSINRECOVERY",que:"Recuperación de cualquier sustancia, en inglés. Historias largas de gente con años limpios.",enlace:"https://www.reddit.com/r/REDDITORSINRECOVERY/"},
 {nombre:"r/Adicciones",que:"Comunidad en español, más pequeña, con gente de Chile y Latinoamérica.",enlace:"https://www.reddit.com/r/Adicciones/"},
+{nombre:"r/stopdrinking",que:"Comunidad en inglés para dejar o controlar el alcohol, una de las más grandes y activas de Reddit. Gente contando sus días sin tomar, pidiendo consejo y animando a otros. Una regla suya: se publica estando sobrio.",enlace:"https://www.reddit.com/r/stopdrinking/"},
 {nombre:"Narcóticos Anónimos",que:"Reuniones gratuitas y anónimas, presenciales y por videollamada. El buscador lleva a los grupos de cada país y a las reuniones virtuales. No hay que inscribirse.",enlace:"https://www.na.org/meetingsearch/"},
 {nombre:"Alcohólicos Anónimos",que:"Reuniones gratuitas y anónimas para dejar el alcohol, presenciales y en línea. El directorio oficial en español lleva a los contactos de AA de cada país (no es un buscador de reuniones: la oficina de tu país te dice dónde y cuándo se juntan). No hay que inscribirse ni dar el nombre.",enlace:"https://www.aa.org/es/find-aa/world"},
 {nombre:"Al-Anon en español",que:"Para familiares y amigos de alguien que bebe: si en tu casa hay alguien con problemas de alcohol, esto es para ti, no para quien bebe. Reuniones gratuitas y anónimas, presenciales, por teléfono y en línea; el buscador está en español, y Alateen es la versión para adolescentes.",enlace:"https://al-anon.org/es/reuniones-de-al-anon/"},

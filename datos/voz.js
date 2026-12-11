@@ -215,3 +215,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Me invitaron a la playa con el grupo de siempre; allá todos consumen, no puedo ir y no hacerlo.",r:"Sí puedes, pero no improvisando. Decide antes de ir: qué vas a tomar en vez de eso, a quién le vas a escribir si se pone difícil y cómo te vuelves si hace falta, aunque sea antes que los demás. Y si sabes que ese grupo y ese lugar son justo la señal que enciende las ganas, también vale no ir esta vez: un plan de verano se puede cambiar; un bajón de tres días, no. En Noche tienes 'Antes de salir' para armarlo."}
 );
+/* Frase agregada el 11 de diciembre de 2026: consumir "antes de llegar" a la junta familiar para aguantar los nervios. */
+window.VOZ.push(
+ {f:"La cena familiar me pone nervioso; me tomo algo antes de llegar y así la aguanto mejor.",r:"Llegar con algo encima es llegar con menos freno justo donde más lo vas a necesitar: una pregunta incómoda o un comentario de siempre se aguantan peor, no mejor, y después queda el bajón y la culpa. Los nervios de antes suben y bajan solos, igual que las ganas. Decide antes cómo te cuidas adentro: llegar un poco más tarde, salir a caminar diez minutos si se pone pesado y una persona a quien escribirle. Y si en la casa hubo o hay violencia, tu seguridad va primero: no tienes que ir."}
+);

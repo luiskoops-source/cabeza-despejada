@@ -473,3 +473,17 @@ window.PREGUNTAS.push(
 {q:"La ketamina usada seguido solo daña la vejiga; el resto del cuerpo no se ve afectado.",v:false,e:"Falso. Con el uso frecuente también puede dañar el hígado y las vías biliares, y produce dolores fuertes en el abdomen (los 'calambres de ketamina'). Como la vejiga, mejora en gran parte al dejarla. Dolor abdominal fuerte y repetido en quien la usa seguido es para consultar, no para aguantar.",s:"ketamina"},
 {q:"Fumar marihuana todos los días puede dejar tos y flema crónicas, como una bronquitis.",v:true,e:"Verdadero. El humo irrita los bronquios y, con el uso diario, aparecen tos, flema y pecho apretado, igual que en quien fuma tabaco. Al dejar de fumarla, esos síntomas mejoran en semanas o meses.",s:"marihuana"}
 );
+
+/* Preguntas agregadas el 11 de diciembre de 2026. Hechos establecidos: una laguna alcohólica es la memoria que deja de
+   grabarse mientras la persona sigue despierta y actuando, y aparece cuando el alcohol en la sangre sube rápido (NIAAA);
+   los problemas de memoria y atención del uso diario de marihuana mejoran en gran parte tras semanas sin consumir, con
+   más dudas en quienes empezaron de adolescentes (revisiones de neuropsicología, informe de la Academia Nacional de Ciencias
+   de EE.UU., 2017); las anfetaminas y la metanfetamina suben la presión y pueden causar un sangrado cerebral, cuya señal
+   típica es un dolor de cabeza repentino y muy fuerte (neurología); las ganas también se encienden con emociones agradables
+   y celebraciones, no solo con el malestar (prevención de recaídas, Marlatt). */
+window.PREGUNTAS.push(
+{q:"Si después de beber no te acuerdas de parte de la noche, es porque te quedaste dormido.",v:false,e:"Falso. Es una laguna: el cerebro deja de grabar recuerdos mientras la persona sigue despierta, hablando y caminando. Aparece cuando el alcohol en la sangre sube rápido (tomar mucho en poco tiempo o con el estómago vacío), y es una señal de riesgo: en ese estado se decide y se hace de todo sin registro.",s:"alcohol"},
+{q:"Los problemas de memoria y concentración que deja fumar marihuana todos los días son permanentes.",v:false,e:"Falso. En adultos, la memoria y la atención mejoran en gran parte después de algunas semanas sin consumir. Donde hay más dudas es en quienes empezaron de adolescentes, cuando el cerebro todavía se estaba formando. Dejarla es lo que más ayuda a recuperarlas.",s:"marihuana"},
+{q:"Un dolor de cabeza repentino y muy fuerte después de usar anfetaminas o metanfetamina es una emergencia.",v:true,e:"Verdadero. Suben mucho la presión arterial y pueden provocar un sangrado dentro del cerebro, también en gente joven. Un dolor de cabeza que aparece de golpe y es el peor de la vida, con o sin vómitos, confusión o debilidad de un lado, es para llamar al 131 de inmediato, no para esperar que pase.",s:"anfetaminas"},
+{q:"Las ganas de consumir solo aparecen en los momentos malos: tristeza, rabia o estrés.",v:false,e:"Falso. También se encienden con lo bueno: una celebración, una buena noticia, el viernes, la plata del sueldo. Son las recaídas que más sorprenden, porque nadie las espera. Tener un plan para los días felices es tan importante como tenerlo para los difíciles.",s:"general"}
+);

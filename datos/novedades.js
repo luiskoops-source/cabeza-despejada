@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-11-cena", titulo:"Cuatro preguntas nuevas, un mito de marihuana y la voz de antes de la cena familiar", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: las lagunas de memoria del alcohol, si la memoria se recupera al dejar la marihuana, el dolor de cabeza repentino con anfetaminas como señal de emergencia, y las ganas que aparecen también en los días buenos.",
+    "En la guía de marihuana hay un mito nuevo: \"la fumo para la ansiedad, así que me hace bien\".",
+    "La voz tiene una frase nueva para cuando la cena familiar pone nervioso y aparece la idea de tomar algo antes de llegar.",
+    "En Comunidades se sumó r/stopdrinking, una comunidad en inglés para dejar o controlar el alcohol. Comunidades revisadas el 11 de diciembre: todos los enlaces siguen activos."
+  ]},
   {id:"2026-12-10-playa", titulo:"Cuatro preguntas nuevas y la voz del paseo a la playa", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: la pancreatitis por alcohol, el daño del cigarro en las encías, el hígado y las vías biliares con ketamina, y la tos crónica de fumar marihuana a diario.",
     "La voz tiene una frase nueva para cuando el grupo de siempre invita a la playa y parece imposible ir sin consumir.",
