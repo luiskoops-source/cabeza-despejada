@@ -219,3 +219,8 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"La cena familiar me pone nervioso; me tomo algo antes de llegar y así la aguanto mejor.",r:"Llegar con algo encima es llegar con menos freno justo donde más lo vas a necesitar: una pregunta incómoda o un comentario de siempre se aguantan peor, no mejor, y después queda el bajón y la culpa. Los nervios de antes suben y bajan solos, igual que las ganas. Decide antes cómo te cuidas adentro: llegar un poco más tarde, salir a caminar diez minutos si se pone pesado y una persona a quien escribirle. Y si en la casa hubo o hay violencia, tu seguridad va primero: no tienes que ir."}
 );
+
+/* Frase agregada el 12 de diciembre de 2026: las noches de calor del verano en que no se puede dormir. */
+window.VOZ.push(
+ {f:"Con este calor no duermo nada; algo para relajarme y poder dormir no cuenta como consumir.",r:"Cuenta, y además no funciona: el alcohol y la marihuana ayudan a quedarse dormido, pero dejan el sueño liviano y cortado, y mañana el calor va a seguir y vas a estar peor dormido. Ducha tibia, la pieza oscura, agua al lado y la respiración 4-7-8 de la app duermen mejor que eso. Si llevas varias noches sin dormir, Salud Responde (600 360 7777) orienta gratis."}
+);

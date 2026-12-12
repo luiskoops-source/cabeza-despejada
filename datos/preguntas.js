@@ -487,3 +487,16 @@ window.PREGUNTAS.push(
 {q:"Un dolor de cabeza repentino y muy fuerte después de usar anfetaminas o metanfetamina es una emergencia.",v:true,e:"Verdadero. Suben mucho la presión arterial y pueden provocar un sangrado dentro del cerebro, también en gente joven. Un dolor de cabeza que aparece de golpe y es el peor de la vida, con o sin vómitos, confusión o debilidad de un lado, es para llamar al 131 de inmediato, no para esperar que pase.",s:"anfetaminas"},
 {q:"Las ganas de consumir solo aparecen en los momentos malos: tristeza, rabia o estrés.",v:false,e:"Falso. También se encienden con lo bueno: una celebración, una buena noticia, el viernes, la plata del sueldo. Son las recaídas que más sorprenden, porque nadie las espera. Tener un plan para los días felices es tan importante como tenerlo para los difíciles.",s:"general"}
 );
+
+/* Preguntas agregadas el 12 de diciembre de 2026. Hechos establecidos: a los 20 minutos de dejar de fumar el pulso y la presión
+   empiezan a bajar (OMS, beneficios de dejar el tabaco); el alcohol ayuda a quedarse dormido pero fragmenta la segunda mitad
+   de la noche y reduce el sueño profundo reparador (NIAAA, revisiones de medicina del sueño); dormir poco debilita el
+   autocontrol y hace más intensas las ganas, y el mal dormir se asocia con más recaídas (revisiones sobre sueño y adicción);
+   en una sobredosis de opioides las pupilas se ven muy pequeñas, con respiración lenta y sin respuesta (guías de naloxona,
+   OMS y SAMHSA). */
+window.PREGUNTAS.push(
+{q:"Los beneficios de dejar de fumar tardan años en empezar a notarse.",v:false,e:"Falso. A los 20 minutos del último cigarro el pulso y la presión arterial ya empiezan a bajar, y en las semanas siguientes mejoran la respiración y la circulación. El riesgo de infarto y de cáncer tarda más en bajar, pero el cuerpo empieza a recuperarse desde el primer día.",s:"tabaco"},
+{q:"Un trago antes de acostarse ayuda a dormir mejor toda la noche.",v:false,e:"Falso. El alcohol ayuda a quedarse dormido, pero cuando el efecto se va, en la segunda mitad de la noche, el sueño se vuelve liviano y con despertares, y hay menos sueño profundo. Por eso después de beber se duerme más horas y se descansa menos, y usado seguido deja el insomnio peor.",s:"alcohol"},
+{q:"Dormir poco o mal hace más fuertes las ganas de consumir al día siguiente.",v:true,e:"Verdadero. Sin dormir, la parte del cerebro que frena los impulsos trabaja a medias y las ganas se sienten más intensas. El mal dormir se asocia con más recaídas en varias sustancias. Por eso la app pregunta cómo dormiste: cuidar el sueño es cuidar la racha.",s:"general"},
+{q:"En una sobredosis de opioides (tramadol, heroína, fentanilo) las pupilas se ven muy grandes.",v:false,e:"Falso. Se ven muy pequeñas, como la punta de un alfiler, junto con respiración muy lenta o ausente, labios azulados y una persona que no responde. Esas señales juntas son para llamar al 131 de inmediato y, si hay naloxona, usarla.",s:"opioides"}
+);

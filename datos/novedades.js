@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-12-calor", titulo:"Cuatro preguntas nuevas, un mito de opioides y la voz de las noches de calor", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: qué tan rápido empieza a recuperarse el cuerpo al dejar de fumar, por qué un trago antes de dormir deja peor la noche, cómo el mal dormir hace más fuertes las ganas, y cómo se ven las pupilas en una sobredosis de opioides.",
+    "En la guía de opioides hay un mito nuevo: mezclar un clonazepam con el tramadol \"para dormir\".",
+    "La voz tiene una frase nueva para las noches de calor en que no se puede dormir y aparece la idea de tomar algo para relajarse.",
+    "Comunidades revisadas el 12 de diciembre: todos los enlaces siguen activos."
+  ]},
   {id:"2026-12-11-cena", titulo:"Cuatro preguntas nuevas, un mito de marihuana y la voz de antes de la cena familiar", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: las lagunas de memoria del alcohol, si la memoria se recupera al dejar la marihuana, el dolor de cabeza repentino con anfetaminas como señal de emergencia, y las ganas que aparecen también en los días buenos.",
     "En la guía de marihuana hay un mito nuevo: \"la fumo para la ansiedad, así que me hace bien\".",
