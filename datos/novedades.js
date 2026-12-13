@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-13-vacaciones", titulo:"Cuatro preguntas nuevas, un mito de cocaína y la voz de las vacaciones", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: la convulsión por abstinencia de alcohol como emergencia, el hambre que quitan las anfetaminas y la desnutrición, la tos de las primeras semanas sin fumar, y cuándo empieza y cuánto dura la abstinencia de marihuana.",
+    "En la guía de cocaína hay un mito nuevo: usarla \"para bajar de peso\".",
+    "La voz tiene una frase nueva para las vacaciones de verano, cuando se va la rutina y un día parece no contar.",
+    "Comunidades revisadas el 13 de diciembre: todos los enlaces siguen activos."
+  ]},
   {id:"2026-12-12-calor", titulo:"Cuatro preguntas nuevas, un mito de opioides y la voz de las noches de calor", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: qué tan rápido empieza a recuperarse el cuerpo al dejar de fumar, por qué un trago antes de dormir deja peor la noche, cómo el mal dormir hace más fuertes las ganas, y cómo se ven las pupilas en una sobredosis de opioides.",
     "En la guía de opioides hay un mito nuevo: mezclar un clonazepam con el tramadol \"para dormir\".",

@@ -500,3 +500,16 @@ window.PREGUNTAS.push(
 {q:"Dormir poco o mal hace más fuertes las ganas de consumir al día siguiente.",v:true,e:"Verdadero. Sin dormir, la parte del cerebro que frena los impulsos trabaja a medias y las ganas se sienten más intensas. El mal dormir se asocia con más recaídas en varias sustancias. Por eso la app pregunta cómo dormiste: cuidar el sueño es cuidar la racha.",s:"general"},
 {q:"En una sobredosis de opioides (tramadol, heroína, fentanilo) las pupilas se ven muy grandes.",v:false,e:"Falso. Se ven muy pequeñas, como la punta de un alfiler, junto con respiración muy lenta o ausente, labios azulados y una persona que no responde. Esas señales juntas son para llamar al 131 de inmediato y, si hay naloxona, usarla.",s:"opioides"}
 );
+
+/* Preguntas agregadas el 13 de diciembre de 2026. Hechos establecidos: una convulsión por abstinencia de alcohol es una
+   emergencia médica porque puede repetirse y anunciar un delirium tremens (guías clínicas de abstinencia alcohólica,
+   NIAAA); las anfetaminas y la metanfetamina quitan el apetito, y su uso seguido lleva a pérdida de peso y desnutrición
+   (NIDA); después de dejar de fumar es común toser y botar más flema durante algunas semanas, porque los cilios de las
+   vías respiratorias vuelven a funcionar y limpian los pulmones (NHS, Mayo Clinic); la abstinencia de marihuana empieza
+   en los primeros días y es más fuerte en la primera semana, con irritabilidad, insomnio y menos apetito (DSM-5, NIDA). */
+window.PREGUNTAS.push(
+{q:"Si alguien que bebe mucho a diario deja de tomar y convulsiona, basta con esperar a que se le pase.",v:false,e:"Falso. Una convulsión por abstinencia de alcohol es una emergencia: puede repetirse y puede ser el aviso de un delirium tremens, que es grave. Hay que llamar al 131, ponerlo de lado y no darle nada de tomar. Por eso quien bebe mucho a diario deja con apoyo médico, no de golpe.",s:"alcohol"},
+{q:"Las anfetaminas y la metanfetamina quitan el hambre, y usarlas seguido puede llevar a la desnutrición.",v:true,e:"Verdadero. Mientras dura el efecto el cuerpo no pide comida ni sueño, y con el uso repetido se pierde peso, músculo y defensas. Parte de lo que se recupera al dejarlas es justamente el apetito: comer con hambre de nuevo es señal de que el cuerpo se está ordenando.",s:"anfetaminas"},
+{q:"Toser más y botar flema en las primeras semanas sin fumar es señal de que los pulmones empeoraron.",v:false,e:"Falso. Es parte de la recuperación: los cilios que recubren las vías respiratorias, que el humo dejaba paralizados, vuelven a moverse y empiezan a limpiar lo acumulado. Esa tos suele pasar sola en semanas. Si hay sangre, fiebre o falta de aire, eso sí es para consultar.",s:"tabaco"},
+{q:"La abstinencia de marihuana empieza en los primeros días sin fumar y suele ser más fuerte durante la primera semana.",v:true,e:"Verdadero. Irritabilidad, dificultad para dormir, menos apetito y ansiedad aparecen en los primeros días y van bajando en una o dos semanas; el sueño puede tardar un poco más en ordenarse. No es peligrosa, pero incomoda, y saber que tiene fecha de término ayuda a pasarla.",s:"marihuana"}
+);

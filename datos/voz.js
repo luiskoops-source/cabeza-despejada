@@ -224,3 +224,8 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Con este calor no duermo nada; algo para relajarme y poder dormir no cuenta como consumir.",r:"Cuenta, y además no funciona: el alcohol y la marihuana ayudan a quedarse dormido, pero dejan el sueño liviano y cortado, y mañana el calor va a seguir y vas a estar peor dormido. Ducha tibia, la pieza oscura, agua al lado y la respiración 4-7-8 de la app duermen mejor que eso. Si llevas varias noches sin dormir, Salud Responde (600 360 7777) orienta gratis."}
 );
+
+/* Frase agregada el 13 de diciembre de 2026: las vacaciones de verano, sin horarios ni rutina, como excusa. */
+window.VOZ.push(
+ {f:"Estoy de vacaciones, sin pega ni horarios; un día más o un día menos no se nota.",r:"Se nota, porque lo que te estaba sosteniendo era justo la rutina: la hora de levantarte, el trabajo, la gente de siempre. Las vacaciones sacan esa estructura y dejan el tiempo libre sin plan, que es de los gatillantes más comunes. No necesitas llenar el día entero: una hora fija para levantarte, una cosa en la mañana y una en la tarde, aunque sean chicas. Y si una tarde se te hace larga, en Hoy está 'Un rato contigo' para pasarla acompañado."}
+);
