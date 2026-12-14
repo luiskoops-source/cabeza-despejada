@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-14-brindis", titulo:"Cuatro preguntas nuevas, un mito de benzodiacepinas y la voz del brindis de Año Nuevo", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: los ronquidos y las pausas al respirar después de benzodiacepinas con alcohol, la mandíbula apretada con MDMA, por qué la metanfetamina daña los dientes, y qué ayuda de verdad en una crisis de paranoia.",
+    "En la guía de benzodiacepinas hay un mito nuevo: que a la gente mayor \"no le hacen nada\".",
+    "La voz tiene una frase nueva para el brindis de las doce en Año Nuevo.",
+    "Comunidades revisadas el 14 de diciembre: todos los enlaces siguen activos."
+  ]},
   {id:"2026-12-13-vacaciones", titulo:"Cuatro preguntas nuevas, un mito de cocaína y la voz de las vacaciones", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: la convulsión por abstinencia de alcohol como emergencia, el hambre que quitan las anfetaminas y la desnutrición, la tos de las primeras semanas sin fumar, y cuándo empieza y cuánto dura la abstinencia de marihuana.",
     "En la guía de cocaína hay un mito nuevo: usarla \"para bajar de peso\".",

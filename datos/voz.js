@@ -229,3 +229,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Estoy de vacaciones, sin pega ni horarios; un día más o un día menos no se nota.",r:"Se nota, porque lo que te estaba sosteniendo era justo la rutina: la hora de levantarte, el trabajo, la gente de siempre. Las vacaciones sacan esa estructura y dejan el tiempo libre sin plan, que es de los gatillantes más comunes. No necesitas llenar el día entero: una hora fija para levantarte, una cosa en la mañana y una en la tarde, aunque sean chicas. Y si una tarde se te hace larga, en Hoy está 'Un rato contigo' para pasarla acompañado."}
 );
+/* Frase agregada el 14 de diciembre de 2026: el brindis de las doce en Año Nuevo, cuando la voz dice que uno solo no cuenta. */
+window.VOZ.push(
+ {f:"A las doce todos brindan; un solo brindis de Año Nuevo no cuenta.",r:"Cuenta, porque para ti el primero casi nunca es uno: es el que abre la noche, y a las doce la noche recién empieza. El abrazo y el 'feliz año' no cambian con lo que haya en el vaso: brinda con jugo, con bebida o con agua con hielo, y nadie se fija. Lo que sí cambia es cómo despiertas el 1: con la cabeza despejada es la mejor forma de empezar un año."}
+);
