@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-15-aguinaldo", titulo:"Cuatro preguntas nuevas, un mito de MDMA, la voz del aguinaldo y una comunidad más", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: si dejar la marihuana de golpe es peligroso, la reacción paradójica de las benzodiacepinas (agitación en vez de calma), el tabaco y la erección, y por qué consumir a solas hace más grave una sobredosis.",
+    "En la guía de MDMA hay un mito nuevo: que como se estudia para la depresión y el trauma, tomarlo en la fiesta 'también hace bien'.",
+    "La voz tiene una frase nueva para cuando llega el aguinaldo y la plata extra se vuelve permiso.",
+    "En Comunidades se sumó Hablemos de Todo, el chat gratuito con psicólogos del INJUV para personas de 15 a 29 años, que también orienta en consumos problemáticos. Enlaces revisados el 15 de diciembre: todos siguen activos."
+  ]},
   {id:"2026-12-14-brindis", titulo:"Cuatro preguntas nuevas, un mito de benzodiacepinas y la voz del brindis de Año Nuevo", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: los ronquidos y las pausas al respirar después de benzodiacepinas con alcohol, la mandíbula apretada con MDMA, por qué la metanfetamina daña los dientes, y qué ayuda de verdad en una crisis de paranoia.",
     "En la guía de benzodiacepinas hay un mito nuevo: que a la gente mayor \"no le hacen nada\".",

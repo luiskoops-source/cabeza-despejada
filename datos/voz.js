@@ -233,3 +233,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"A las doce todos brindan; un solo brindis de Año Nuevo no cuenta.",r:"Cuenta, porque para ti el primero casi nunca es uno: es el que abre la noche, y a las doce la noche recién empieza. El abrazo y el 'feliz año' no cambian con lo que haya en el vaso: brinda con jugo, con bebida o con agua con hielo, y nadie se fija. Lo que sí cambia es cómo despiertas el 1: con la cabeza despejada es la mejor forma de empezar un año."}
 );
+/* Frase agregada el 15 de diciembre de 2026: el aguinaldo o la plata extra de fin de año, que la voz convierte en permiso. */
+window.VOZ.push(
+ {f:"Me llegó el aguinaldo, es plata extra; me lo gané y da para un gusto.",r:"Te lo ganaste, y por eso mismo vale más que unas horas de efecto. La plata en la cuenta es una de las señales que el cerebro guardó junto con la sustancia: se enciende sola apenas llega, no porque la necesites. Decide antes de que la voz decida por ti: paga algo que tenías pendiente, pásala a una cuenta de la que cueste sacarla o cómprale algo a alguien, y deja en el bolsillo solo lo del día. En Hoy, el contador de dinero no gastado te muestra lo que ya llevas guardado por no consumir."}
+);
