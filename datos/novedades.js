@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-16-botella-regalo", titulo:"Cuatro preguntas nuevas, un mito de metanfetamina y la voz de la botella de regalo", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: la cocaína en el embarazo, si el MDMA en cristal es 'más puro', el daño de memoria por falta de vitamina B1 en quien bebe mucho durante años, y por qué cambiar una sustancia por otra no es una forma de dejar.",
+    "En la guía de anfetaminas y metanfetamina hay un mito nuevo: que después de varios días sin dormir, con un par de horas de sueño ya se está recuperado.",
+    "La voz tiene una frase nueva para la botella que llega de regalo en estas fechas.",
+    "Enlaces de Comunidades revisados el 16 de diciembre: los que se pudieron abrir siguen activos."
+  ]},
   {id:"2026-12-15-aguinaldo", titulo:"Cuatro preguntas nuevas, un mito de MDMA, la voz del aguinaldo y una comunidad más", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: si dejar la marihuana de golpe es peligroso, la reacción paradójica de las benzodiacepinas (agitación en vez de calma), el tabaco y la erección, y por qué consumir a solas hace más grave una sobredosis.",
     "En la guía de MDMA hay un mito nuevo: que como se estudia para la depresión y el trauma, tomarlo en la fiesta 'también hace bien'.",

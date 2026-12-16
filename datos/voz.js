@@ -237,3 +237,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Me llegó el aguinaldo, es plata extra; me lo gané y da para un gusto.",r:"Te lo ganaste, y por eso mismo vale más que unas horas de efecto. La plata en la cuenta es una de las señales que el cerebro guardó junto con la sustancia: se enciende sola apenas llega, no porque la necesites. Decide antes de que la voz decida por ti: paga algo que tenías pendiente, pásala a una cuenta de la que cueste sacarla o cómprale algo a alguien, y deja en el bolsillo solo lo del día. En Hoy, el contador de dinero no gastado te muestra lo que ya llevas guardado por no consumir."}
 );
+/* Frase agregada el 16 de diciembre de 2026: la botella que llega de regalo en estas fechas, cuando la voz la convierte en obligación. */
+window.VOZ.push(
+ {f:"Me regalaron una botella para la Navidad; sería un desperdicio no abrirla.",r:"El regalo fue el gesto, no el contenido, y el gesto ya lo recibiste. Una botella cerrada no se echa a perder: se regala a alguien que la vaya a disfrutar o se lleva cerrada a la próxima junta; mejor que no se quede en tu casa. Lo que sí se desperdicia es una noche y el día siguiente. Si te la dio alguien que no sabe que estás dejando, no tienes que explicar nada: 'gracias' alcanza."}
+);
