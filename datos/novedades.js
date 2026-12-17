@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-17-analisis-chile", titulo:"Datos chilenos de análisis de sustancias y una frase repetida menos", cambios:[
+    "En Actualidad hay una entrada nueva con el primer estudio chileno de análisis de sustancias en fiestas (Reduciendo Daño, publicado en Harm Reduction Journal en febrero de 2026): de 992 muestras analizadas en Santiago, 7 de cada 10 de cocaína venían adulteradas y las de tusi no se parecían entre sí.",
+    "La voz tenía dos frases casi iguales sobre el aguinaldo; quedó una sola.",
+    "Enlaces de Comunidades revisados el 17 de diciembre: los que se pudieron abrir siguen activos."
+  ]},
   {id:"2026-12-16-botella-regalo", titulo:"Cuatro preguntas nuevas, un mito de metanfetamina y la voz de la botella de regalo", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: la cocaína en el embarazo, si el MDMA en cristal es 'más puro', el daño de memoria por falta de vitamina B1 en quien bebe mucho durante años, y por qué cambiar una sustancia por otra no es una forma de dejar.",
     "En la guía de anfetaminas y metanfetamina hay un mito nuevo: que después de varios días sin dormir, con un par de horas de sueño ya se está recuperado.",

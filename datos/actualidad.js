@@ -38,6 +38,12 @@ window.ACTUALIDAD=[
  nota:"Por eso, aunque en Chile el fentanilo no sea masivo, la lección del caso argentino aplica: la cocaína también puede venir con un opioide adentro. Alguien que 'no despierta' después de consumir es emergencia, siempre.",
  enlace:"https://www.infobae.com/america/america-latina/2026/04/22/el-avance-de-las-drogas-sinteticas-en-la-region-mezclas-impredecibles-y-un-desafio-sanitario-creciente/"},
 
+{fecha:"Febrero 2026",tipo:"Datos Chile",fuente:"Harm Reduction Journal · Reduciendo Daño, vía IDPC",
+ titulo:"En fiestas de Santiago, 7 de cada 10 muestras de cocaína venían adulteradas",
+ resumen:"El primer servicio de análisis de sustancias de Chile, de la fundación Reduciendo Daño, analizó 992 muestras en 22 fiestas de música electrónica en Santiago durante 2024. Dejando fuera el tusi, cerca del 70% de las muestras eran lo que la persona creía. De las 62 que se esperaba que fueran cocaína, el 71% estaba adulterada. En las de MDMA, lo más común que apareció sin que nadie lo esperara fue metanfetamina (8%). Las 48 muestras de tusi tenían composiciones muy distintas entre sí.",
+ nota:"Es la primera vez que hay datos chilenos de este tipo. Lo que sirve de acá: ni la cocaína ni el tusi que circulan en Chile son lo que dicen ser, y mirándolos no se nota. Si alguien se pone mal después de consumir, el 131 no pregunta qué era.",
+ enlace:"https://idpc.net/es/publications/2026/02/analisis-de-sustancias-liderado-por-pares-en-chile-estudio-de-caso-del-primer-servicio-de"},
+
 {fecha:"Diciembre 2025",tipo:"Datos Chile",fuente:"SENDA · 16° Estudio de Drogas en Población General (datos 2024)",
  titulo:"En Chile baja el alcohol y la marihuana; la cocaína baja solo en el nivel socioeconómico medio",
  resumen:"Encuesta a 18.668 personas de 12 a 65 años en 109 comunas. Consumo de alcohol en el último mes: 34,6%, el más bajo de la serie, pero casi la mitad de quienes beben lo hacen en exceso (5 o más tragos). Marihuana en el último año: 10,1%, la más baja en una década. La cocaína bajó de forma significativa solo en el nivel socioeconómico medio. La gente reporta menos ofertas de drogas.",
@@ -47,7 +53,7 @@ window.ACTUALIDAD=[
 /* Comunidades y servicios activos. Sin fechas: se revisan cada tanto para confirmar que siguen funcionando. */
 /* Fecha de la última revisión de los enlaces. La tarea nocturna la actualiza solo cuando de verdad pudo abrirlos:
    si esa noche no se pudo entrar a los sitios, la fecha queda como estaba (la app se la muestra a la persona). */
-window.COMUNIDADES_REVISADO="2026-12-16";
+window.COMUNIDADES_REVISADO="2026-12-17";
 window.COMUNIDADES=[
 {nombre:"Chat 1412 de SENDA",que:"Consejería por chat, gratuita y anónima, también fines de semana de 8:00 a 20:00. Complementa al fono 1412, que atiende 24 horas.",enlace:"https://www.senda.gob.cl"},
 {nombre:"Hablemos de Todo (INJUV, Chile)",que:"Chat gratuito con psicólogos del Instituto Nacional de la Juventud, para personas de 15 a 29 años. Orientación y apoyo (no es terapia) en ansiedad, ánimo, consumos problemáticos y otros temas; el primer contacto es anónimo. Atiende de lunes a viernes de 10:00 a 21:00 y sábados de 11:00 a 17:00, salvo feriados.",enlace:"https://hablemosdetodo.injuv.gob.cl"},
