@@ -53,7 +53,7 @@ window.ACTUALIDAD=[
 /* Comunidades y servicios activos. Sin fechas: se revisan cada tanto para confirmar que siguen funcionando. */
 /* Fecha de la última revisión de los enlaces. La tarea nocturna la actualiza solo cuando de verdad pudo abrirlos:
    si esa noche no se pudo entrar a los sitios, la fecha queda como estaba (la app se la muestra a la persona). */
-window.COMUNIDADES_REVISADO="2026-12-17";
+window.COMUNIDADES_REVISADO="2026-12-18";
 window.COMUNIDADES=[
 {nombre:"Chat 1412 de SENDA",que:"Consejería por chat, gratuita y anónima, también fines de semana de 8:00 a 20:00. Complementa al fono 1412, que atiende 24 horas.",enlace:"https://www.senda.gob.cl"},
 {nombre:"Hablemos de Todo (INJUV, Chile)",que:"Chat gratuito con psicólogos del Instituto Nacional de la Juventud, para personas de 15 a 29 años. Orientación y apoyo (no es terapia) en ansiedad, ánimo, consumos problemáticos y otros temas; el primer contacto es anónimo. Atiende de lunes a viernes de 10:00 a 21:00 y sábados de 11:00 a 17:00, salvo feriados.",enlace:"https://hablemosdetodo.injuv.gob.cl"},
@@ -70,5 +70,6 @@ window.COMUNIDADES=[
 {nombre:"Échele Cabeza (Colombia)",que:"Programa colombiano que analiza sustancias en fiestas y publica alertas sobre lo que realmente contienen (incluido el tusi).",enlace:"https://www.echelecabeza.com"},
 {nombre:"Reduciendo Daño (Chile)",que:"Fundación chilena de reducción de daños, sin fines de lucro, en terreno desde 2019. Fichas por sustancia en español, análisis de sustancias en fiestas de Santiago (el primer servicio de este tipo en Chile) y orientación en salud por videollamada. No promueve el consumo: informa sobre lo que de verdad contiene lo que circula.",enlace:"https://reduciendodano.cl"},
 {nombre:"Energy Control (España)",que:"Programa español de reducción de riesgos, de la asociación ABD. Información por sustancia en español, alertas sobre lo que de verdad contienen las drogas que analizan y \"Habla con Energy\", un servicio en línea, confidencial y gratuito, para hacer preguntas sobre el consumo propio o el de alguien cercano.",enlace:"https://energycontrol.org"},
-{nombre:"TripSit",que:"Wiki y chat de reducción de daños en inglés, con tabla de combinaciones peligrosas.",enlace:"https://wiki.tripsit.me"}
+{nombre:"TripSit",que:"Wiki y chat de reducción de daños en inglés, con tabla de combinaciones peligrosas.",enlace:"https://wiki.tripsit.me"},
+{nombre:"Find A Helpline (directorio)",que:"Directorio internacional de líneas de ayuda, en español: eliges tu país y el tema (por ejemplo, consumo de sustancias) y muestra servicios gratuitos y confidenciales por chat, mensaje o llamada, sin registrarse ni dar datos. Útil si no estás en Chile o quieres ayudar a alguien de otro país.",enlace:"https://findahelpline.com/es-419/topics/substance-use"}
 ];

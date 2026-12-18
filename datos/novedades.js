@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-18-verano-fiestas", titulo:"Cuatro preguntas de verano y fiestas, un directorio de líneas de ayuda y ejemplos que ya caben", cambios:[
+    "Cuatro preguntas nuevas de verdadero o falso: si el alcohol deja de subir en la sangre apenas se para de tomar, meterse al agua con alcohol encima, tomar al sol con calor, y si el corazón corre riesgo con la pasta base desde la primera vez.",
+    "En Comunidades se sumó Find A Helpline, un directorio internacional de líneas de ayuda gratuitas y confidenciales, en español, por país y tema: sirve si no estás en Chile o quieres ayudar a alguien de otro país.",
+    "Tres ejemplos de los campos para escribir (Mi plan para el viernes, Antes de salir y Explícame) eran más largos que el campo en pantallas de 360 píxeles y se veían cortados; ahora son más cortos.",
+    "Enlaces de Comunidades revisados el 18 de diciembre: los que se pudieron abrir siguen activos."
+  ]},
   {id:"2026-12-17-analisis-chile", titulo:"Datos chilenos de análisis de sustancias y una frase repetida menos", cambios:[
     "En Actualidad hay una entrada nueva con el primer estudio chileno de análisis de sustancias en fiestas (Reduciendo Daño, publicado en Harm Reduction Journal en febrero de 2026): de 992 muestras analizadas en Santiago, 7 de cada 10 de cocaína venían adulteradas y las de tusi no se parecían entre sí.",
     "La voz tenía dos frases casi iguales sobre el aguinaldo; quedó una sola.",
