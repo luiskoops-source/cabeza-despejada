@@ -2,6 +2,9 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-19-razon-ejemplo", titulo:"Un ejemplo que ya cabe", cambios:[
+    "En Mis razones, el texto de ejemplo del campo para agregar una razón se veía cortado en pantallas de 360 píxeles; ahora es más corto (\"Ej: quiero dormir bien\")."
+  ]},
   {id:"2026-12-18-verano-fiestas", titulo:"Cuatro preguntas de verano y fiestas, un directorio de líneas de ayuda y ejemplos que ya caben", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: si el alcohol deja de subir en la sangre apenas se para de tomar, meterse al agua con alcohol encima, tomar al sol con calor, y si el corazón corre riesgo con la pasta base desde la primera vez.",
     "En Comunidades se sumó Find A Helpline, un directorio internacional de líneas de ayuda gratuitas y confidenciales, en español, por país y tema: sirve si no estás en Chile o quieres ayudar a alguien de otro país.",
