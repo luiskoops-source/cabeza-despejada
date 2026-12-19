@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-19-tusi-ca", titulo:"Tres preguntas sobre el tusi y Cocaína Anónimos en Comunidades", cambios:[
+    "Tres preguntas nuevas de verdadero o falso sobre el tusi: si de verdad trae cocaína, qué hacer si alguien queda 'ido' y deja de responder, y cómo se deja.",
+    "En Comunidades se sumó Cocaína Anónimos (CA): doce pasos para dejar la cocaína y cualquier otra sustancia, con reuniones gratuitas y anónimas en línea las 24 horas (en inglés).",
+    "Enlaces de Comunidades revisados el 19 de diciembre: los que se pudieron abrir siguen activos."
+  ]},
   {id:"2026-12-19-razon-ejemplo", titulo:"Un ejemplo que ya cabe", cambios:[
     "En Mis razones, el texto de ejemplo del campo para agregar una razón se veía cortado en pantallas de 360 píxeles; ahora es más corto (\"Ej: quiero dormir bien\")."
   ]},

@@ -53,7 +53,7 @@ window.ACTUALIDAD=[
 /* Comunidades y servicios activos. Sin fechas: se revisan cada tanto para confirmar que siguen funcionando. */
 /* Fecha de la última revisión de los enlaces. La tarea nocturna la actualiza solo cuando de verdad pudo abrirlos:
    si esa noche no se pudo entrar a los sitios, la fecha queda como estaba (la app se la muestra a la persona). */
-window.COMUNIDADES_REVISADO="2026-12-18";
+window.COMUNIDADES_REVISADO="2026-12-19";
 window.COMUNIDADES=[
 {nombre:"Chat 1412 de SENDA",que:"Consejería por chat, gratuita y anónima, también fines de semana de 8:00 a 20:00. Complementa al fono 1412, que atiende 24 horas.",enlace:"https://www.senda.gob.cl"},
 {nombre:"Hablemos de Todo (INJUV, Chile)",que:"Chat gratuito con psicólogos del Instituto Nacional de la Juventud, para personas de 15 a 29 años. Orientación y apoyo (no es terapia) en ansiedad, ánimo, consumos problemáticos y otros temas; el primer contacto es anónimo. Atiende de lunes a viernes de 10:00 a 21:00 y sábados de 11:00 a 17:00, salvo feriados.",enlace:"https://hablemosdetodo.injuv.gob.cl"},
@@ -62,6 +62,7 @@ window.COMUNIDADES=[
 {nombre:"r/Adicciones",que:"Comunidad en español, más pequeña, con gente de Chile y Latinoamérica.",enlace:"https://www.reddit.com/r/Adicciones/"},
 {nombre:"r/stopdrinking",que:"Comunidad en inglés para dejar o controlar el alcohol, una de las más grandes y activas de Reddit. Gente contando sus días sin tomar, pidiendo consejo y animando a otros. Una regla suya: se publica estando sobrio.",enlace:"https://www.reddit.com/r/stopdrinking/"},
 {nombre:"Narcóticos Anónimos",que:"Reuniones gratuitas y anónimas, presenciales y por videollamada. El buscador lleva a los grupos de cada país y a las reuniones virtuales. No hay que inscribirse.",enlace:"https://www.na.org/meetingsearch/"},
+{nombre:"Cocaína Anónimos (CA)",que:"Doce pasos para dejar la cocaína y cualquier otra sustancia: el único requisito es querer dejarlas. Reuniones gratuitas y anónimas (solo el nombre de pila), presenciales y en línea las 24 horas; el buscador está en inglés y la mayoría de las reuniones también.",enlace:"https://ca.org/meetings/"},
 {nombre:"Alcohólicos Anónimos",que:"Reuniones gratuitas y anónimas para dejar el alcohol, presenciales y en línea. El directorio oficial en español lleva a los contactos de AA de cada país (no es un buscador de reuniones: la oficina de tu país te dice dónde y cuándo se juntan). No hay que inscribirse ni dar el nombre.",enlace:"https://www.aa.org/es/find-aa/world"},
 {nombre:"Al-Anon en español",que:"Para familiares y amigos de alguien que bebe: si en tu casa hay alguien con problemas de alcohol, esto es para ti, no para quien bebe. Reuniones gratuitas y anónimas, presenciales, por teléfono y en línea; el buscador está en español, y Alateen es la versión para adolescentes.",enlace:"https://al-anon.org/es/reuniones-de-al-anon/"},
 {nombre:"Nar-Anon",que:"Para familiares y amigos de alguien que consume drogas: el equivalente de Al-Anon para otras sustancias. Reuniones gratuitas y anónimas, presenciales y en línea, con grupos en varios países de Latinoamérica; el sitio tiene buscador de reuniones.",enlace:"https://www.nar-anon.org"},

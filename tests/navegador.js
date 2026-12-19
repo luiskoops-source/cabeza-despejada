@@ -300,6 +300,22 @@ const path = require("path");
   const quedan = await pagina.evaluate(() => Object.keys(localStorage));
   for (const k of ["cd.nube", "cd.rato"]) if (quedan.includes(k)) errores.push("Borrar todos mis datos dejó " + k);
   if (!quedan.includes("otra.app")) errores.push("Borrar todos mis datos borró cosas que no son de la app");
+  /* 10. Colores navideños: con el reloj del navegador fijo en Navidad, <html> lleva data-fiestas y se ve la guirnalda;
+         fijo en julio, no hay nada de eso y la paleta es la de siempre (css/estilos.css, js/app.js renderFiestas) */
+  const conFecha = async (fecha, esperaFiestas) => {
+    const p = await navegador.newPage({ viewport: { width: 360, height: 780 }, locale: "es-CL" });
+    await p.clock.setFixedTime(new Date(fecha));
+    await p.goto(url);
+    await p.selectOption("#welcomeSust", "cocaina"); await p.fill("#welcomeDay0", "2026-03-01"); await p.check("#welcomeEdad"); await p.click("#welcomeGo");
+    await p.waitForTimeout(200);
+    const fiestas = await p.evaluate(() => document.documentElement.hasAttribute("data-fiestas"));
+    const guirnalda = await p.isVisible("#guirnalda");
+    if (fiestas !== esperaFiestas) errores.push(`El ${fecha} data-fiestas ${fiestas ? "está puesto" : "no está puesto"} y ${esperaFiestas ? "debería" : "no debería"}`);
+    if (guirnalda !== esperaFiestas) errores.push(`El ${fecha} la guirnalda ${guirnalda ? "se ve" : "no se ve"} y ${esperaFiestas ? "debería" : "no debería"}`);
+    await p.close();
+  };
+  await conFecha("2026-12-24T12:00:00", true);
+  await conFecha("2026-07-15T12:00:00", false);
   await navegador.close();
   if (errores.length) { console.error("FALLÓ:\n  " + errores.join("\n  ")); process.exit(1); }
   console.log("OK: la app abre y lo esencial funciona.");

@@ -553,3 +553,12 @@ window.PREGUNTAS.push(
 {q:"Tomar alcohol al sol y con calor aumenta el riesgo de deshidratarse y de un golpe de calor.",v:true,e:"Verdadero. El alcohol hace orinar más y abre los vasos de la piel, así que el cuerpo pierde agua y maneja peor el calor; además tapa la sed y el cansancio que avisan. Al sol: agua, sombra y pausas. Si alguien está confuso, con la piel muy caliente o dejó de sudar, es un golpe de calor: llevarlo a la sombra, enfriarlo y llamar al 131.",s:"alcohol"},
 {q:"Los problemas al corazón por pasta base solo le pasan a quien lleva años fumándola.",v:false,e:"Falso. La pasta base es cocaína fumada: llega a la sangre en segundos y aprieta las arterias del corazón desde la primera vez. Infarto, latidos irregulares y convulsiones pueden aparecer con cualquier cantidad, también en gente joven y sana. Dolor en el pecho o una convulsión después de fumar son para llamar al 131, aunque se pasen solos.",s:"pasta-base"}
 );
+
+/* Preguntas agregadas el 19 de diciembre de 2026 sobre el tusi, la sustancia con menos preguntas. Las tres salen de su ficha en
+   datos/sustancias.js: casi nunca trae cocaína, la ketamina que suele traer puede dejar a la persona sin responder (de lado y 131),
+   y se deja igual que la ketamina y el MDMA, espaciando primero. */
+window.PREGUNTAS.push(
+{q:"Lo que se vende como tusi suele tener cocaína; por eso le dicen 'cocaína rosada'.",v:false,e:"Falso. A pesar del nombre, casi nunca tiene cocaína ni 2C-B. Los análisis en Chile y Colombia muestran ketamina, MDMA y cafeína con colorante, en proporciones que cambian de bolsa en bolsa.",s:"tusi"},
+{q:"Si alguien que tomó tusi queda 'ido' y deja de responder, hay que ponerlo de lado y llamar al 131.",v:true,e:"Verdadero. Lo más común en el tusi es la ketamina, que puede dejar a la persona sin responder y con riesgo de ahogarse con su vómito. De lado, 131 y decir que fue tusi.",s:"tusi"},
+{q:"Dejar el tusi se parece a dejar ketamina y MDMA: lo que mejor funciona es espaciar primero y después dejar.",v:true,e:"Verdadero. Como suele ser una mezcla de las dos, se deja igual que ellas. Cuentan 1 a 2 semanas de ánimo bajo y ganas, que después pasan.",s:"tusi"}
+);
