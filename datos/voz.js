@@ -237,3 +237,7 @@ window.VOZ.push(
 window.VOZ.push(
  {f:"Me regalaron una botella para la Navidad; sería un desperdicio no abrirla.",r:"El regalo fue el gesto, no el contenido, y el gesto ya lo recibiste. Una botella cerrada no se echa a perder: se regala a alguien que la vaya a disfrutar o se lleva cerrada a la próxima junta; mejor que no se quede en tu casa. Lo que sí se desperdicia es una noche y el día siguiente. Si te la dio alguien que no sabe que estás dejando, no tienes que explicar nada: 'gracias' alcanza."}
 );
+/* Frase agregada el 20 de diciembre de 2026: la idea de que, como hasta ahora no pasó nada grave, a uno no le va a tocar. */
+window.VOZ.push(
+ {f:"Llevo años consumiendo y nunca me ha pasado nada grave; a mí no me va a tocar.",r:"Que no haya pasado todavía no es protección: el riesgo del corazón y de lo que trae esa bolsa se corre cada vez, también la próxima, y no avisa. Y algo sí te ha pasado: el bajón, la plata, la paranoia, las peleas. Solo que la voz los descuenta porque no fueron 'graves'. Que estés aquí dice que ya te tocó."}
+);

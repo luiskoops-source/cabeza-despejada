@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-20-mito-voz", titulo:"Un mito más sobre la pasta base y una frase nueva de la voz", cambios:[
+    "En la guía de pasta base se sumó el mito de que fumar varios días seguidos sin dormir ni comer no es peligroso si después se descansa, con por qué sí lo es y cuándo llamar al 131.",
+    "En Lo que dice la voz hay una frase nueva: \"Llevo años consumiendo y nunca me ha pasado nada grave; a mí no me va a tocar\", con su respuesta.",
+    "Enlaces de Comunidades revisados el 20 de diciembre: los que se pudieron abrir siguen activos."
+  ]},
   {id:"2026-12-19-tusi-ca", titulo:"Tres preguntas sobre el tusi y Cocaína Anónimos en Comunidades", cambios:[
     "Tres preguntas nuevas de verdadero o falso sobre el tusi: si de verdad trae cocaína, qué hacer si alguien queda 'ido' y deja de responder, y cómo se deja.",
     "En Comunidades se sumó Cocaína Anónimos (CA): doce pasos para dejar la cocaína y cualquier otra sustancia, con reuniones gratuitas y anónimas en línea las 24 horas (en inglés).",
