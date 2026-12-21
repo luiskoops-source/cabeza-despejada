@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-21-brindis-razones", titulo:"El brindis de Año Nuevo, más claro, y aviso al agregar una razón", cambios:[
+    "La tarjeta de Año Nuevo decía \"Brinda con lo que quieras tomar\", que se podía entender mal; ahora dice \"Brinda con jugo, bebida o agua\".",
+    "En Mis razones, al agregar una aparece \"Razón agregada\"; si el campo está vacío, la app lo dice.",
+    "Se quitó una pregunta de verdadero o falso que estaba repetida (fumar y las heridas)."
+  ]},
   {id:"2026-12-21-preguntas-sueno", titulo:"Cuatro preguntas nuevas y un dato sobre el alcohol y el sueño", cambios:[
     "Cuatro preguntas nuevas de verdadero o falso: el peso del cuerpo y el alcohol en la sangre, cuánto dura una convulsión y qué decirle al 131, las benzodiacepinas en adultos mayores, y por qué fumar hace que las heridas tarden más en sanar.",
     "En la biblioteca de Saber hay un dato nuevo: el alcohol ayuda a dormirse, pero interrumpe el sueño de la segunda mitad de la noche, aumenta los ronquidos y crea tolerancia; por eso al dejarlo las primeras noches son malas y después el sueño mejora.",

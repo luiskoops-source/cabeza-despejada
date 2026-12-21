@@ -307,6 +307,16 @@ prueba("el aviso de los viernes parte el próximo viernes",()=>assert.ok(icsVier
 prueba("el aviso de los viernes no reemplaza al diario",()=>assert.ok(icsViernes.includes("UID:recordatorio-viernes@")&&!icsViernes.includes("recordatorio-diario")));
 prueba("el aviso diario sigue igual",()=>{ const d=C.recordatorioICS(20,30,"2026-10-18",Date.UTC(2026,9,18)); assert.ok(d.includes("RRULE:FREQ=DAILY")&&d.includes("DTSTART:20261018T203000")&&d.includes("UID:recordatorio-diario@")); });
 prueba("el enlace de Google para los viernes se repite cada viernes",()=>{ const u=C.enlaceGoogleCalendar(18,0,"2026-10-18","viernes"); assert.ok(u.includes(encodeURIComponent("BYDAY=FR"))&&u.includes("dates=20261023T180000")); });
+
+/* Los textos se agregan casi todos los días: esto avisa si uno ya existía (sin contar tildes, mayúsculas ni signos) */
+console.log("contenido sin repetidos");
+const fs=require("fs"), path=require("path"), vm=require("vm");
+function cargarDatos(archivo){ const caja={window:{}}; vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../datos",archivo),"utf8"),caja); return caja.window; }
+const limpio=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const repetidos=textos=>textos.filter((t,i)=>textos.findIndex(o=>limpio(o)===limpio(t))!==i);
+prueba("ninguna pregunta de verdadero o falso está repetida",()=>assert.strictEqual(repetidos(cargarDatos("preguntas.js").PREGUNTAS.map(p=>p.q)).join(" | "),""));
+prueba("ninguna frase de la voz está repetida",()=>assert.strictEqual(repetidos(cargarDatos("voz.js").VOZ.map(v=>v.f)).join(" | "),""));
+prueba("ninguna historia ni capítulo repite el título",()=>{ assert.strictEqual(repetidos(cargarDatos("cuentan.js").CUENTAN.historias.map(h=>h.titulo)).join(" | "),""); assert.strictEqual(repetidos(cargarDatos("historia.js").HISTORIA.map(c=>c.titulo)).join(" | "),""); });
 console.log(process.exitCode?"\nHay pruebas fallando.":"\nOK: "+n+" pruebas pasaron.");
 
 /* ---------- Respaldo (js/respaldo.js) ---------- */
