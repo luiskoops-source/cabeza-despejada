@@ -53,7 +53,7 @@ window.ACTUALIDAD=[
 /* Comunidades y servicios activos. Sin fechas: se revisan cada tanto para confirmar que siguen funcionando. */
 /* Fecha de la última revisión de los enlaces. La tarea nocturna la actualiza solo cuando de verdad pudo abrirlos:
    si esa noche no se pudo entrar a los sitios, la fecha queda como estaba (la app se la muestra a la persona). */
-window.COMUNIDADES_REVISADO="2026-12-20";
+window.COMUNIDADES_REVISADO="2026-12-21";
 window.COMUNIDADES=[
 {nombre:"Chat 1412 de SENDA",que:"Consejería por chat, gratuita y anónima, también fines de semana de 8:00 a 20:00. Complementa al fono 1412, que atiende 24 horas.",enlace:"https://www.senda.gob.cl"},
 {nombre:"Hablemos de Todo (INJUV, Chile)",que:"Chat gratuito con psicólogos del Instituto Nacional de la Juventud, para personas de 15 a 29 años. Orientación y apoyo (no es terapia) en ansiedad, ánimo, consumos problemáticos y otros temas; el primer contacto es anónimo. Atiende de lunes a viernes de 10:00 a 21:00 y sábados de 11:00 a 17:00, salvo feriados.",enlace:"https://hablemosdetodo.injuv.gob.cl"},

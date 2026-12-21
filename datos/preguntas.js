@@ -562,3 +562,16 @@ window.PREGUNTAS.push(
 {q:"Si alguien que tomó tusi queda 'ido' y deja de responder, hay que ponerlo de lado y llamar al 131.",v:true,e:"Verdadero. Lo más común en el tusi es la ketamina, que puede dejar a la persona sin responder y con riesgo de ahogarse con su vómito. De lado, 131 y decir que fue tusi.",s:"tusi"},
 {q:"Dejar el tusi se parece a dejar ketamina y MDMA: lo que mejor funciona es espaciar primero y después dejar.",v:true,e:"Verdadero. Como suele ser una mezcla de las dos, se deja igual que ellas. Cuentan 1 a 2 semanas de ánimo bajo y ganas, que después pasan.",s:"tusi"}
 );
+
+/* Preguntas agregadas el 21 de diciembre de 2026. Hechos establecidos: con la misma cantidad de alcohol, quien pesa menos tiene menos agua
+   en el cuerpo donde repartirlo y llega a un nivel más alto en la sangre (NIAAA); una convulsión que dura más de 5 minutos, o que se repite
+   sin que la persona despierte entre medio, se considera una emergencia mayor (guías de primeros auxilios de la Cruz Roja y la Epilepsy Foundation);
+   en adultos mayores las benzodiacepinas se eliminan más lento y aumentan el riesgo de caídas, fracturas y confusión (criterios de Beers de la
+   Sociedad Americana de Geriatría); fumar retrasa la cicatrización de heridas y la consolidación de fracturas porque la nicotina y el monóxido
+   de carbono reducen la llegada de oxígeno a los tejidos (CDC, Cirujano General de EE.UU.). */
+window.PREGUNTAS.push(
+{q:"Con la misma cantidad de alcohol, una persona de menos peso llega a un nivel más alto en la sangre que una de más peso.",v:true,e:"Verdadero. Quien pesa menos tiene menos agua en el cuerpo donde el alcohol se reparte, así que la misma cantidad sube más y le pega más fuerte. Por eso 'tomar lo mismo que el otro' no es una medida segura: cada cuerpo es distinto.",s:"alcohol"},
+{q:"Si alguien convulsiona, da lo mismo cuánto dure: la atención es la misma.",v:false,e:"Falso. Siempre es una emergencia si fue por consumo, pero conviene mirar la hora: una convulsión que pasa de los 5 minutos, o que se repite sin que la persona despierte entre medio, es todavía más grave y hay que decírselo al 131. Mientras tanto: alejar objetos, nada en la boca, no sujetarla, y de lado cuando termine.",s:"general"},
+{q:"En adultos mayores, las benzodiacepinas (clonazepam, alprazolam) se eliminan más lento y aumentan el riesgo de caídas y de confusión.",v:true,e:"Verdadero. Con la edad el cuerpo tarda más en eliminarlas, así que la misma pastilla dura más y se acumula. Las guías de geriatría recomiendan evitarlas en mayores de 65 años por las caídas, las fracturas y la confusión que provocan. Si un familiar mayor las toma todos los días, vale la pena conversarlo con su médico; nunca dejarlas de golpe.",s:"benzodiacepinas"},
+{q:"Fumar hace que las heridas y las fracturas tarden más en sanar.",v:true,e:"Verdadero. La nicotina estrecha los vasos sanguíneos y el monóxido de carbono le quita oxígeno a la sangre, así que a los tejidos les llega menos de lo que necesitan para repararse. Por eso antes de una operación se pide dejar de fumar, y al dejarlo la cicatrización mejora.",s:"tabaco"}
+);
