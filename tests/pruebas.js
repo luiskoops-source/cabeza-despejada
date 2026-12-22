@@ -120,6 +120,9 @@ const ev=[
 ];
 prueba("elige el tramo más largo entre consumos (16 días)",()=>assert.strictEqual(C.rachaMasLarga(ev,"2026-09-27","2026-10-05"),16));
 prueba("la racha actual gana si es mayor",()=>assert.strictEqual(C.rachaMasLarga(ev,"2026-09-27","2026-10-20"),23));
+prueba("la primera recaída no borra la racha que venía desde el Día 0 (73 días)",()=>assert.strictEqual(C.rachaMasLarga([{type:"relapse",ts:"2026-12-22T17:00:00.000Z"}],"2026-12-22","2026-12-22","2026-10-10"),73));
+prueba("con varios consumos, el primer tramo también compite",()=>{ assert.strictEqual(C.rachaMasLarga(ev,"2026-09-27","2026-10-05","2026-07-01"),62-(C.diaDe(ev[0].ts)==="2026-08-31"?1:0)); assert.strictEqual(C.rachaMasLarga(ev,"2026-09-27","2026-10-05","2026-08-25"),16); });
+prueba("un inicio posterior al primer consumo no cambia nada",()=>assert.strictEqual(C.rachaMasLarga(ev,"2026-09-27","2026-10-05","2026-09-20"),16));
 prueba("sin consumos usa solo la racha actual",()=>assert.strictEqual(C.rachaMasLarga([],"2026-10-01","2026-10-09"),8));
 
 console.log("suenoVsGanas");
@@ -199,6 +202,13 @@ prueba("30 días con un consumo y dos ganas",()=>{
   assert.strictEqual(r.limpios,8); /* 2 al 9 de octubre */
 });
 
+prueba("tras una recaída, los días limpios anteriores siguen en el calendario y calzan con los acumulados",()=>{
+  const recaida=[{type:"relapse",ts:"2026-12-12T17:00:00.000Z"}];
+  const c=C.calendario(recaida,"2026-12-12",30,"2026-12-22","2026-10-10");
+  assert.strictEqual(c.limpios,29); assert.strictEqual(c.dias.filter(x=>x.antes).length,0);
+  assert.strictEqual(c.limpios,C.limpiosAcumulados(recaida,"2026-12-12",30,"2026-12-22","2026-10-10").enVentana);
+  assert.strictEqual(C.resumenSemana([{type:"relapse",ts:"2026-12-21T17:00:00.000Z"}],70000,"2026-12-22","2026-10-10").diasLimpios,6);
+});
 console.log("limpiosAcumulados");
 prueba("un consumo no borra los días anteriores",()=>{
   const evs=[{type:"crave",ts:"2026-10-01T12:00:00.000Z"},{type:"relapse",ts:"2026-10-12T12:00:00.000Z"}];

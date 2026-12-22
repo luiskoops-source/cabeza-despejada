@@ -48,9 +48,12 @@ function horasTrabajo(ahorro, sueldoMensual){
 }
 
 /* Racha más larga en días, a partir de los consumos registrados y el Día 0 actual.
-   Las rachas son los tramos entre consumos, más el tramo actual. */
-function rachaMasLarga(eventos, dia0, hoy){
+   Las rachas son los tramos entre consumos, más el tramo actual.
+   inicioConocido (opcional): el Día 0 más antiguo, guardado antes de reiniciar por una recaída. Con él también cuenta
+   el primer tramo, el que va desde ese día hasta el primer consumo: sin él, la primera recaída dejaba la racha en 0. */
+function rachaMasLarga(eventos, dia0, hoy, inicioConocido){
   const consumos=eventos.filter(e=>e.type==="relapse").map(e=>diaDe(e.ts)).sort();
+  if(inicioConocido&&consumos.length&&inicioConocido<consumos[0]) consumos.unshift(inicioConocido);
   let mejor=diasDesde(dia0,hoy);
   for(let i=1;i<consumos.length;i++){
     mejor=Math.max(mejor,diasDesde(consumos[i-1],consumos[i]));
@@ -135,13 +138,16 @@ function semanaReduccion(eventos, meta, hoy){
   return { actual, anterior, meta:Number(meta)||0, dentroDeMeta:actual<=(Number(meta)||0), mejora:anterior-actual };
 }
 
-/* Calendario de los últimos N días: por día, si hubo consumo, cuántas ganas, horas de sueño y si está antes del Día 0. */
-function calendario(eventos, dia0, dias, hoy){
+/* Calendario de los últimos N días: por día, si hubo consumo, cuántas ganas, horas de sueño y si está antes del Día 0.
+   inicioConocido (opcional): el Día 0 más antiguo, guardado antes de reiniciar por una recaída. Con él, los días limpios
+   anteriores a la recaída siguen contando y no quedan como "antes del Día 0". */
+function calendario(eventos, dia0, dias, hoy, inicioConocido){
+  const inicio=inicioConocido&&dia0&&inicioConocido<dia0?inicioConocido:dia0;
   const fin=hoy?new Date(hoy+"T12:00:00"):new Date(); fin.setHours(12,0,0,0);
   const out=[];
   for(let i=dias-1;i>=0;i--){
     const d=new Date(fin); d.setDate(fin.getDate()-i); const k=fechaTexto(d);
-    out.push({k, dia:d.getDate(), consumo:false, ganas:0, sueno:null, antes:!!dia0&&k<dia0});
+    out.push({k, dia:d.getDate(), consumo:false, ganas:0, sueno:null, antes:!!inicio&&k<inicio});
   }
   const idx={}; out.forEach(x=>idx[x.k]=x);
   eventos.forEach(e=>{ const x=idx[diaDe(e.ts)]; if(!x) return;
@@ -149,7 +155,7 @@ function calendario(eventos, dia0, dias, hoy){
     if(e.type==="crave") x.ganas++;
     if(e.type==="checkin"&&typeof e.sueno==="number") x.sueno=e.sueno; });
   /* El Día 0 es el día del último consumo: no cuenta como limpio (igual que el contador de Hoy) */
-  const limpios=out.filter(x=>!x.consumo&&!x.antes&&x.k!==dia0).length;
+  const limpios=out.filter(x=>!x.consumo&&!x.antes&&x.k!==dia0&&x.k!==inicio).length;
   return { dias:out, limpios, consumos:out.filter(x=>x.consumo).length, ganas:out.reduce((a,x)=>a+x.ganas,0) };
 }
 

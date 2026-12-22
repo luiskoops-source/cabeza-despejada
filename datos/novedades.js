@@ -2,6 +2,13 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-22-racha", titulo:"Tu racha más larga ya no se pierde con una recaída", cambios:[
+    "Había un error: después de la primera recaída, \"racha más larga\" volvía a 0 aunque llevaras muchos días. Ahora cuenta también ese primer tramo. Si te pasó, tu número vuelve solo.",
+    "El calendario de Registro y Esta semana también conservan los días limpios anteriores a una recaída.",
+    "En el calendario de Registro, con los colores navideños, \"con ganas\" y \"consumo\" se veían del mismo rojo; ahora \"con ganas\" es dorado.",
+    "En Mis razones, la × para quitar una es más grande y la app avisa cuando la quita.",
+    "Al restaurar una copia, el mensaje aclara que trae todo lo guardado y no solo los registros."
+  ]},
   {id:"2026-12-21-brindis-razones", titulo:"El brindis de Año Nuevo, más claro, y aviso al agregar una razón", cambios:[
     "La tarjeta de Año Nuevo decía \"Brinda con lo que quieras tomar\", que se podía entender mal; ahora dice \"Brinda con jugo, bebida o agua\".",
     "En Mis razones, al agregar una aparece \"Razón agregada\"; si el campo está vacío, la app lo dice.",

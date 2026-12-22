@@ -129,7 +129,7 @@ function renderHoy(){
   /* Sin sueldo no hay horas que mostrar: la etiqueta explica qué falta en vez de dejar un guion suelto */
   $("savedHoursL").textContent=horas==null?"horas de trabajo: agrega tu sueldo abajo (opcional)":"de trabajo que no se perdieron";
   /* Racha más larga y cuántas veces volvió a empezar */
-  const mejor=C.rachaMasLarga(S.events,S.day0);
+  const mejor=C.rachaMasLarga(S.events,S.day0,undefined,S.inicio);
   $("bestStreak").textContent=mejor;
   $("resets").textContent=S.events.filter(e=>e.type==="relapse").length;
   renderReasons();
@@ -584,7 +584,7 @@ function restaurarCopia(texto){
   pendiente=r;
   const cuando=r.creado?" del "+fechaHora(r.creado):"";
   const n=(r.datos.events||[]).length;
-  mensaje("copiaMsg",`Copia${cuando} con ${n} registro${n===1?"":"s"}. Esto reemplaza lo que hay en este teléfono.`,"");
+  mensaje("copiaMsg",`Copia${cuando} con ${n} registro${n===1?"":"s"} de ganas, sueño o consumo, y todo lo demás que tenías guardado. Esto reemplaza lo que hay en este teléfono.`,"");
   const b=document.createElement("button"); b.className="primary"; b.textContent="Sí, restaurar"; b.style.marginLeft="8px";
   b.onclick=aplicarRestauracion;
   $("copiaMsg").appendChild(b);
@@ -768,9 +768,9 @@ function renderSenales(){
 
 /* ---------- Calendario del mes ---------- */
 function renderCal(){
-  const r=C.calendario(S.events,S.day0,30);
-  const hoy=todayStr();
-  $("cal").innerHTML=r.dias.map(d=>`<div class="${d.consumo?"no":d.antes?"antes":d.k===S.day0?"cero":d.ganas?"ganas":"ok"} ${d.k===hoy?"hoy":""}" title="${d.k}${d.k===S.day0?" · Día 0":""}${d.ganas?" · "+d.ganas+" ganas":""}${d.sueno!=null?" · durmió "+esc(d.sueno)+" h":""}">${d.dia}</div>`).join("");
+  const r=C.calendario(S.events,S.day0,30,undefined,S.inicio);
+  const hoy=todayStr(), esCero=k=>k===S.day0||k===S.inicio; /* el Día 0 de ahora y el primero que tuvo */
+  $("cal").innerHTML=r.dias.map(d=>`<div class="${d.consumo?"no":d.antes?"antes":esCero(d.k)?"cero":d.ganas?"ganas":"ok"} ${d.k===hoy?"hoy":""}" title="${d.k}${esCero(d.k)?" · Día 0":""}${d.ganas?" · "+d.ganas+" ganas":""}${d.sueno!=null?" · durmió "+esc(d.sueno)+" h":""}">${d.dia}</div>`).join("");
   $("calText").textContent=`${r.limpios} ${r.limpios===1?"día limpio":"días limpios"} de los últimos 30 · ${r.ganas} ganas anotadas · ${r.consumos} ${r.consumos===1?"consumo":"consumos"}.`;
 }
 
@@ -836,7 +836,7 @@ $("buscarOut").addEventListener("click",e=>{
 });
 
 /* ---------- Diagnóstico para reportar problemas (sin datos personales) ---------- */
-const VERSION_APP="2026.12.21.2";
+const VERSION_APP="2026.12.22";
 $("copiarDiag").onclick=()=>copyText(`Cabeza Despejada ${VERSION_APP} · ${navigator.userAgent} · pantalla ${window.innerWidth}x${window.innerHeight} · modo ${document.documentElement.getAttribute("data-theme")||"auto"} · instalada: ${window.matchMedia("(display-mode: standalone)").matches?"sí":"no"}`);
 
 /* ---------- Compartir ---------- */
@@ -887,7 +887,7 @@ function renderSust(){
 
 /* ---------- Resumen de la semana ---------- */
 function renderSemana(){
-  const r=C.resumenSemana(S.events,S.spendWeek,undefined,S.day0);
+  const r=C.resumenSemana(S.events,S.spendWeek,undefined,S.inicio&&S.inicio<S.day0?S.inicio:S.day0); /* desde el primer Día 0: una recaída no borra los otros días de la semana */
   $("wkClean").textContent=r.diasLimpios+"/7";
   $("wkWaves").textContent=r.olas;
   $("wkSleep").textContent=r.suenoProm==null?"—":r.suenoProm+" h";
@@ -1208,10 +1208,10 @@ function renderCraveCalma(){
 }
 
 function renderReasons(){
-  const html=S.reasons.map((r,i)=>`<li><span>${esc(r)}</span><button data-del="${i}" aria-label="Quitar">×</button></li>`).join("");
+  const html=S.reasons.map((r,i)=>`<li><span>${esc(r)}</span><button data-del="${i}" aria-label="Quitar razón: ${esc(r)}">×</button></li>`).join("");
   $("reasons").innerHTML=html;
   $("craveReasons").innerHTML=S.reasons.map(r=>`<li><span>${esc(r)}</span></li>`).join("");
-  $("reasons").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ S.reasons.splice(Number(b.dataset.del),1); save(); renderReasons(); });
+  $("reasons").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ S.reasons.splice(Number(b.dataset.del),1); save(); renderReasons(); toast("Razón quitada"); });
 }
 $("addReason").onclick=()=>{ const v=$("newReason").value.trim(); if(!v){ toast("Escribe una razón"); return; } S.reasons.push(v); $("newReason").value=""; save(); renderReasons(); toast("Razón agregada"); };
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }

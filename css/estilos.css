@@ -138,7 +138,7 @@ ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .reasons li{list-style:none;display:flex;gap:8px;align-items:flex-start;padding:10px 12px;background:var(--surface2);border-radius:10px}
 .reasons{padding:0}
 .reasons li span{flex:1;min-width:0}
-.reasons li button{padding:2px 8px;font-size:.8rem;border:0;background:transparent;color:var(--muted);box-shadow:none}
+.reasons li button{min-width:40px;min-height:40px;margin:-8px -8px -8px 0;padding:0;font-size:1.1rem;border:0;background:transparent;color:var(--muted);box-shadow:none}
 .contact{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:var(--surface2);border-radius:12px}
 .contact b{font-family:var(--mono);font-size:1.3rem}
 .study{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
@@ -296,7 +296,7 @@ details summary{cursor:pointer;font-weight:600}
 /* Calendario mensual */
 .cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
 .cal div{aspect-ratio:1;border-radius:8px;background:var(--surface2);display:grid;place-items:center;font-family:var(--mono);font-size:.68rem;color:var(--muted);position:relative}
-.cal div.ok{background:var(--good);color:#fff}.cal div.ganas{background:var(--warm);color:var(--warm-ink)}.cal div.no{background:var(--bad);color:#fff}
+.cal div.ok{background:var(--good);color:#fff}.cal div.ganas{background:var(--ganas,var(--warm));color:var(--ganas-ink,var(--warm-ink))}.cal div.no{background:var(--bad);color:#fff}
 /* Días anteriores al Día 0: se distinguen por el borde punteado, no por estar apagados (así el número se lee igual) */
 .cal div.antes{background:transparent;border:1.5px dashed var(--line)}
 .cal div.hoy{outline:2px solid var(--accent);outline-offset:1px}
@@ -304,7 +304,7 @@ details summary{cursor:pointer;font-weight:600}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cal div.ok,:root:not([data-theme="light"]) .cal div.no{color:var(--bg)} }
 :root[data-theme="dark"] .cal div.ok,:root[data-theme="dark"] .cal div.no{color:var(--bg)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--surface2);vertical-align:middle;margin-right:4px}
-.dot.ok{background:var(--good)}.dot.ganas{background:var(--warm)}.dot.no{background:var(--bad)}.dot.antes{background:transparent;border:1.5px dashed var(--line)}
+.dot.ok{background:var(--good)}.dot.ganas{background:var(--ganas,var(--warm))}.dot.no{background:var(--bad)}.dot.antes{background:transparent;border:1.5px dashed var(--line)}
 /* Antes de salir */
 .salir{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--surface2);border-radius:10px}
 .salir input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent)}
@@ -710,6 +710,7 @@ details.aparte>.stack{margin-top:10px}
   --hero1:#a3231b; --hero2:#1f6a35; --hero-ink:#fffaf0;
   --boton:#fffaf3; --boton-borde:#e0c48a; --boton-sombra:#d9b56a;
   --oro:#c9962b;
+  --ganas:#b8801a; --ganas-ink:#241500; /* "con ganas" en el calendario: dorado, para no confundirse con el rojo de "consumo" */
 }
 @media (prefers-color-scheme: dark){ :root[data-fiestas]:not([data-theme="light"]){
   --bg:#16100f; --surface:#221917; --surface2:#30231f; --line:#4a3530;
@@ -717,14 +718,14 @@ details.aparte>.stack{margin-top:10px}
   --warm:#ef7a6c; --warm-soft:#45201c; --warm-ink:#2a0b07; --warm-sombra:#a3443a; --warm-texto:#f4a094;
   --hero1:#6e1a14; --hero2:#173d22; --hero-ink:#f4eee1;
   --boton:#33261f; --boton-borde:#6b5530; --boton-sombra:#0c0a07;
-  --oro:#e6bf5c }}
+  --oro:#e6bf5c; --ganas:#e6bf5c; --ganas-ink:#2a1a0c }}
 :root[data-fiestas][data-theme="dark"]{
   --bg:#16100f; --surface:#221917; --surface2:#30231f; --line:#4a3530;
   --accent:#7fcf8f; --accent-ink:#0b2412; --accent-soft:#1c3a24; --accent-sombra:#4f9a5f;
   --warm:#ef7a6c; --warm-soft:#45201c; --warm-ink:#2a0b07; --warm-sombra:#a3443a; --warm-texto:#f4a094;
   --hero1:#6e1a14; --hero2:#173d22; --hero-ink:#f4eee1;
   --boton:#33261f; --boton-borde:#6b5530; --boton-sombra:#0c0a07;
-  --oro:#e6bf5c }
+  --oro:#e6bf5c; --ganas:#e6bf5c; --ganas-ink:#2a1a0c }
 /* Papel de regalo muy suave en el fondo: puntitos rojos, verdes y dorados que no se mueven ni tapan nada */
 :root[data-fiestas] body{
   background-image:
