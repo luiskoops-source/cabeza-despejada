@@ -44,6 +44,12 @@
     ]
   };
   const limpio=t=>t.trim().replace(/\s+/g," ").toLowerCase();
+  /* Si la tarjeta parte con el mismo título de la línea ("Esta semana" en "Esta semana y mi racha"), se esconde el repetido */
+  function esconderRepetido(tarjeta,titulo){
+    const h=tarjeta.querySelector("h2, .eyebrow"); if(!h) return;
+    const a=limpio(h.textContent), b=limpio(titulo);
+    if(a&&(a.startsWith(b)||b.startsWith(a))) h.hidden=true;
+  }
   function plegable(clase,titulo){
     const d=document.createElement("details"), s=document.createElement("summary");
     d.className=clase; s.textContent=titulo; d.append(s);
@@ -53,14 +59,12 @@
   function tema([id,titulo,abierta]){
     const dentro=document.getElementById(id); if(!dentro) return null;
     const ya=dentro.closest("details.fold");
-    if(ya){ ya.classList.replace("fold","tema"); ya.open=false; ya.querySelector("summary").textContent=titulo; return ya; }
+    if(ya){ ya.classList.replace("fold","tema"); ya.open=false; ya.querySelector("summary").textContent=titulo; esconderRepetido(ya.querySelector(".card"),titulo); return ya; }
     const tarjeta=dentro.closest(".card"); if(!tarjeta) return null;
     const d=plegable("tema",titulo);
     d.open=!!(abierta&&abierta()); /* se pregunta antes de mover la tarjeta: después ya no está en la página */
     d.append(tarjeta);
-    /* Si la tarjeta repite el título de la línea, se esconde el repetido */
-    const h=tarjeta.querySelector("h2, .eyebrow");
-    if(h&&limpio(h.textContent)===limpio(titulo)) h.hidden=true;
+    esconderRepetido(tarjeta,titulo);
     /* Si la app esconde la tarjeta (por ejemplo, las fiestas fuera de temporada), se esconde también su línea */
     const igualar=()=>{ d.hidden=tarjeta.hidden; };
     igualar(); new MutationObserver(igualar).observe(tarjeta,{attributes:true,attributeFilter:["hidden"]});

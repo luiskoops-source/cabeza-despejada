@@ -293,6 +293,8 @@ details summary{cursor:pointer;font-weight:600}
 .grupo>.tema{border-top:1.5px solid var(--line)}
 .grupo>.tema>summary{padding-left:24px;font-weight:600;font-size:.97em}
 .tema>.card{border:0;border-top:1.5px solid var(--line);border-radius:0 0 16px 16px;box-shadow:none}
+/* Si el título de la tarjeta está escondido por repetido, lo que sigue le deja espacio al botón de escuchar */
+.tema>.con-leer>.leer+[hidden]+*,.tema #quizQ{padding-right:40px}
 /* Antes de marcar el Día 0: solo la bienvenida y el botón de ganas */
 .sin-empezar #s-hoy>.hero,.sin-empezar #pledgeBtn,.sin-empezar #reiniciarHoy,.sin-empezar #s-hoy>.grupo,.sin-empezar #s-hoy>.tema{display:none}
 

@@ -2,6 +2,10 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-23-altavoz", titulo:"Títulos sin repetir y altavoz en su lugar", cambios:[
+    "Al abrir una línea, el altavoz ya no tapa el final de la primera frase.",
+    "Las tarjetas ya no repiten el título de la línea que las abre."
+  ]},
   {id:"2026-12-23-mas-simple", titulo:"Mucho más simple al abrir", cambios:[
     "Hoy muestra solo lo principal: tu contador, el botón para las ganas, tres herramientas y el compromiso del día. Lo demás está en líneas con un +, que se abren al tocarlas.",
     "Noche, Saber, Registro y Ayuda también vienen ordenadas en pocas líneas. No se quitó nada, y tus datos siguen igual.",
