@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-22-ganas-un-paso", titulo:"El botón de ganas, a mano, y un paso a la vez", cambios:[
+    "En Hoy, \"Tengo ganas de consumir\" y las herramientas para este momento están justo debajo del contador. Antes había que bajar casi dos pantallas.",
+    "En el Modo ganas aparece un solo paso a la vez, en grande, con \"Hecho\" y \"Este no, otro\". La lista completa sigue ahí, plegada.",
+    "En el Modo ganas hay un mensaje listo para copiar y mandarle a alguien de confianza. La app no lo envía ni lo guarda.",
+    "En la tarjeta de Hito alcanzado, el altavoz ya no tapa el botón Gracias."
+  ]},
   {id:"2026-12-22-racha", titulo:"Tu racha más larga ya no se pierde con una recaída", cambios:[
     "Había un error: después de la primera recaída, \"racha más larga\" volvía a 0 aunque llevaras muchos días. Ahora cuenta también ese primer tramo. Si te pasó, tu número vuelve solo.",
     "El calendario de Registro y Esta semana también conservan los días limpios anteriores a una recaída.",

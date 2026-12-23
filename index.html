@@ -174,29 +174,14 @@
     </div>
   </div>
 
-  <!-- Fiestas de fin de año: aparece sola del 20 de noviembre al 6 de enero, con un texto para cada momento
-       (datos/fiestas.js, js/app.js renderFiestas, Calculos.temporadaFiestas). No guarda nada. -->
-  <div class="card fiestas-card" id="fiestasCard" hidden>
-    <p class="eyebrow">Fiestas de fin de año</p>
-    <h2 id="fiestasTitulo"></h2>
-    <p class="small" id="fiestasTexto"></p>
-    <ul class="small" id="fiestasIdeas"></ul>
-    <p class="small muted">Para prepararte, en la app ya tienes:</p>
-    <div class="row">
-      <button class="ghost small" type="button" id="fiestasSalir">Antes de salir (Noche)</button>
-      <button class="ghost small" type="button" id="fiestasLimites">Frases para poner límites</button>
-      <button class="ghost small" type="button" data-respira="478">Respirar 4&#8209;7&#8209;8</button>
-    </div>
-  </div>
-
-  <!-- Mensaje y buena noticia del día: cambian a medianoche (datos/buenas.js, js/app.js renderBuenaDelDia) -->
-  <div class="card buena-dia" id="buenaDia">
-    <p class="eyebrow" id="buenaFecha"></p>
-    <p class="buena-mensaje" id="buenaMensaje"></p>
-    <p class="eyebrow buena-sabias">¿Sabías que?</p>
-    <p class="buena-titulo" id="buenaTitulo"></p>
-    <p class="small" id="buenaTexto"></p>
-    <p class="small muted" id="buenaFuentes"></p>
+  <!-- Lo primero después del contador: el botón de ganas, para no tener que buscarlo bajando la pantalla -->
+  <button class="warm" id="openCrave">Tengo ganas de consumir</button>
+  <!-- Para este momento: las tres herramientas en una fila compacta (estilo en css/estilos.css, .herramientas) -->
+  <div class="herramientas" role="group" aria-labelledby="herramientasTitulo">
+    <p class="eyebrow" id="herramientasTitulo">Para este momento</p>
+    <button class="herramienta" id="openRespira" type="button" data-respira="478"><b>Respirar 4&#8209;7&#8209;8</b><span>ansiedad, ganas, dormir</span></button>
+    <button class="herramienta" id="openRato" type="button"><b>Un rato contigo</b><span>aburrimiento, soledad</span></button>
+    <button class="herramienta" id="openDiscusion" type="button"><b>Después de una discusión</b><span>familia, pareja</span></button>
   </div>
 
   <!-- Volver a empezar: aparece solo los 2 primeros días después de registrar un consumo -->
@@ -232,13 +217,29 @@
   <button class="pledge" id="pledgeBtn"><span id="pledgeTxt">Hoy me comprometo a no consumir</span></button>
   <button class="ghost reiniciar" id="reiniciarHoy">Consumí. Reiniciar mi Día 0</button>
 
-  <button class="warm" id="openCrave">Tengo ganas de consumir</button>
-  <!-- Para este momento: las tres herramientas en una fila compacta (estilo en css/estilos.css, .herramientas) -->
-  <div class="herramientas" role="group" aria-labelledby="herramientasTitulo">
-    <p class="eyebrow" id="herramientasTitulo">Para este momento</p>
-    <button class="herramienta" id="openRespira" type="button" data-respira="478"><b>Respirar 4&#8209;7&#8209;8</b><span>ansiedad, ganas, dormir</span></button>
-    <button class="herramienta" id="openRato" type="button"><b>Un rato contigo</b><span>aburrimiento, soledad</span></button>
-    <button class="herramienta" id="openDiscusion" type="button"><b>Después de una discusión</b><span>familia, pareja</span></button>
+  <!-- Fiestas de fin de año: aparece sola del 20 de noviembre al 6 de enero, con un texto para cada momento
+       (datos/fiestas.js, js/app.js renderFiestas, Calculos.temporadaFiestas). No guarda nada. -->
+  <div class="card fiestas-card" id="fiestasCard" hidden>
+    <p class="eyebrow">Fiestas de fin de año</p>
+    <h2 id="fiestasTitulo"></h2>
+    <p class="small" id="fiestasTexto"></p>
+    <ul class="small" id="fiestasIdeas"></ul>
+    <p class="small muted">Para prepararte, en la app ya tienes:</p>
+    <div class="row">
+      <button class="ghost small" type="button" id="fiestasSalir">Antes de salir (Noche)</button>
+      <button class="ghost small" type="button" id="fiestasLimites">Frases para poner límites</button>
+      <button class="ghost small" type="button" data-respira="478">Respirar 4&#8209;7&#8209;8</button>
+    </div>
+  </div>
+
+  <!-- Mensaje y buena noticia del día: cambian a medianoche (datos/buenas.js, js/app.js renderBuenaDelDia) -->
+  <div class="card buena-dia" id="buenaDia">
+    <p class="eyebrow" id="buenaFecha"></p>
+    <p class="buena-mensaje" id="buenaMensaje"></p>
+    <p class="eyebrow buena-sabias">¿Sabías que?</p>
+    <p class="buena-titulo" id="buenaTitulo"></p>
+    <p class="small" id="buenaTexto"></p>
+    <p class="small muted" id="buenaFuentes"></p>
   </div>
 
   <!-- Lo que viene: aparece los primeros 90 días -->
@@ -1149,24 +1150,32 @@
       <button class="ghost" id="closeCrave">Salir</button>
     </div>
     <h1 id="craveTitle">Esto dura menos de lo que parece</h1>
-    <p class="muted">Las ganas suben, llegan a un punto máximo y bajan solas, normalmente en 15 a 30 minutos, hagas lo que hagas. Tu trabajo es solo aguantar la ola, no pelear con ella. Este reloj dura <b><span id="craveMins">15</span> minutos</b> (se cambia en Configuración).</p>
+    <p class="muted">Las ganas suben y bajan solas, normalmente en 15 a 30 minutos. Quédate aquí <b><span id="craveMins">15</span> minutos</b>. No decidas nada antes.</p>
     <div class="timer" id="timer">15:00</div>
     <div class="bar"><i id="barFill"></i></div>
+    <!-- Un paso a la vez: con ganas fuertes cuesta leer una lista larga. Los pasos salen de #craveSteps (js/app.js, mostrarPaso) -->
+    <div class="card" id="pasoCard">
+      <p class="eyebrow">Ahora, solo esto <span class="pill" id="pasoCuenta"></span></p>
+      <p class="paso-texto" id="pasoTexto" role="status" aria-live="polite" tabindex="-1"></p>
+      <div class="row">
+        <button class="primary" type="button" id="pasoListo">Hecho</button>
+        <button class="ghost" type="button" id="pasoSaltar">Este no, otro</button>
+      </div>
+      <details><summary class="small">Ver todos los pasos</summary>
+        <ol class="steps" id="craveSteps">
+          <li>Cambia de lugar: otra pieza, la cocina, el patio. Lejos de donde te dieron las ganas.</li>
+          <li>Toma un vaso de agua y come algo.</li>
+          <li>Si tienes el contacto de quien te vende, bórralo o bloquéalo ahora.</li>
+          <li>Si tienes plata encima, déjala en otra pieza o transfiérela a alguien de confianza.</li>
+          <li>Escríbele a alguien. Más abajo hay un mensaje listo para copiar.</li>
+          <li>Ponte los audífonos: música, una serie, lo que te saque de la cabeza.</li>
+        </ol>
+      </details>
+    </div>
     <!-- El perrito va dentro del círculo: crece y se achica con él, como si respirara contigo -->
     <div class="breath con-perrito" id="breath"><svg viewBox="0 0 512 512" width="100" height="100" aria-hidden="true"><use href="#dibujoSalchicha"/></svg><span id="breathTxt">Inhala</span></div>
     <p class="small muted" style="text-align:center">Respira siguiendo el círculo: 4 segundos adentro, 4 afuera.<br>La ola es el cactus: pincha, pero pasa. Tú abrazas y esperas, como el salchicha.</p>
     <div class="row" style="justify-content:center"><button class="ghost small" type="button" data-respira="478">¿Quieres algo más profundo? Respiración 4&#8209;7&#8209;8</button></div>
-    <div class="card">
-      <p class="eyebrow">Qué hacer ahora, en orden</p>
-      <ol class="steps" id="craveSteps">
-        <li>Si tienes el contacto del proveedor, bórralo ahora. Después sigues.</li>
-        <li>Sal de la pieza donde estás. Cambia de lugar, aunque sea a la cocina.</li>
-        <li>Come algo dulce y toma agua. El bajón de azúcar empeora las ganas.</li>
-        <li>Ponte los audífonos. Teleserie, música, lo que sea que te saque de la cabeza.</li>
-        <li>Si tienes plata encima, déjala en otra pieza o transfiérela a alguien de confianza.</li>
-        <li>Cuando termine el reloj, anota qué pasó en Registro. Eso es lo que te hace fuerte.</li>
-      </ol>
-    </div>
     <!-- Lo que dice la voz: toca la frase que estás escuchando y aparece una respuesta -->
     <div class="card">
       <p class="eyebrow">Lo que dice la voz</p>
@@ -1196,7 +1205,10 @@
     </div>
     <div class="card">
       <p class="eyebrow">Si no puedes solo</p>
-      <div class="contact"><div><div class="eyebrow">SENDA 1412, gratis, anónimo</div><b>1412</b></div><button data-copy="1412">Copiar</button></div>
+      <p class="small">Un mensaje listo para alguien de confianza. Cópialo y pégalo donde le hablas siempre; la app no lo envía ni lo guarda.</p>
+      <p class="fact" id="mensajeTexto">Hola. Estoy pasando un rato difícil y no quiero estar solo con esto. ¿Me hablas un rato? No tienes que resolver nada.</p>
+      <div class="row"><button class="ghost" type="button" id="mensajeCopiar">Copiar mensaje</button></div>
+      <div class="contact aparte"><div><div class="eyebrow">SENDA 1412, gratis, anónimo</div><b>1412</b></div><button data-copy="1412">Copiar</button></div>
     </div>
     <!-- Al superar una ola: el perrito celebra y cuenta las olas superadas -->
     <div class="card celebra" id="craveCelebra" hidden>

@@ -49,6 +49,14 @@ const path = require("path");
   if (!(await pagina.evaluate(() => { const d = JSON.parse(localStorage.getItem("cd.v1")).diasCalma; return d.length === 1 && d[0].cosas.join() === "descanse,corazon"; }))) errores.push("Un día en calma no se guarda bien en cd.v1");
   await pagina.click("#openCrave");
   if (!(await pagina.isVisible("#craveCalmaCard")) || !/descansé y corazón tranquilo/.test(await pagina.textContent("#craveCalma"))) errores.push("El Modo ganas no muestra el día en calma");
+  /* 1e1b. Un paso a la vez: "Hecho" avanza, y al terminar se esconden los botones; al volver a abrir parte del primero */
+  if (!/^1 de 6$/.test(await pagina.textContent("#pasoCuenta"))) errores.push("El Modo ganas no parte en el primer paso");
+  await pagina.click("#pasoListo");
+  if (!/^2 de 6$/.test(await pagina.textContent("#pasoCuenta"))) errores.push("Hecho no pasa al segundo paso");
+  for (let i = 0; i < 5; i++) await pagina.click("#pasoSaltar");
+  if (await pagina.isVisible("#pasoListo") || !/Hiciste un paso/.test(await pagina.textContent("#pasoTexto"))) errores.push("Los pasos no terminan bien");
+  await pagina.click("#closeCrave"); await pagina.click("#openCrave");
+  if (!/^1 de 6$/.test(await pagina.textContent("#pasoCuenta"))) errores.push("Al volver a abrir, los pasos no parten de cero");
   await pagina.click("#closeCrave");
   /* 1e2. Código de pastilla: nada se abre antes de "Sí, abrir" */
   await pagina.evaluate(() => { window.__abiertos = []; window.open = u => { window.__abiertos.push(u); return null; }; });

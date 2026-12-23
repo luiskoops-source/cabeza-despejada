@@ -121,6 +121,9 @@ ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .bar i{display:block;height:100%;background:var(--warm);width:0%;transition:width 1s linear}
 .steps li{padding:8px 10px;background:var(--surface2);border-radius:10px;list-style:none}
 .steps{padding:0}
+/* Modo ganas: el paso de ahora, en grande */
+.paso-texto{font-family:var(--display);font-size:1.25rem;font-weight:700;line-height:1.3;margin:8px 0 12px;min-height:3.9em}
+.paso-texto:focus{outline:none}
 
 /* facts */
 .fact{border-left:4px solid var(--accent);padding-left:12px}
@@ -342,6 +345,8 @@ details summary{cursor:pointer;font-weight:600}
 .con-leer>.eyebrow:first-of-type,.con-leer>h2:first-of-type{padding-right:40px}
 /* Si la tarjeta empieza con una fila que tiene un botón a la derecha, o con un campo, se les deja el mismo espacio para que el parlante no los tape */
 .con-leer>.leer+.row,.con-leer>.leer+.contact{padding-right:40px}
+/* En "Hito alcanzado" la lluvia de corazones va entre el altavoz y la fila: sin esto, el altavoz tapaba "Gracias" */
+.celebra.con-leer>.lluvia+.row{padding-right:40px}
 .con-leer>.leer+input{width:calc(100% - 36px)}
 .leyendo-texto button,.leyendo-texto input,.leyendo-texto select,.leyendo-texto textarea{display:none!important}
 

@@ -1398,6 +1398,8 @@ function openCrave(){
   left=TOTAL; tick(); clearInterval(tInt); tInt=setInterval(()=>{ left=Math.max(0,left-1); tick(); if(left===0){ clearInterval(tInt); $("craveTitle").textContent="Pasaron "+(S.ganasMin||15)+" minutos. Fíjate si bajó."; } },1000);
   let inhale=false; clearInterval(bInt); const breathe=()=>{ inhale=!inhale; $("breath").classList.toggle("in",inhale); $("breathTxt").textContent=inhale?"Inhala":"Exhala"; }; breathe(); bInt=setInterval(breathe,4000);
   craveTurns=[]; $("craveReply").textContent="";
+  empezarPasos();
+  $("crave").scrollTop=0;
   renderCraveAprendi();
   renderCraveCalma();
   pedirPantalla();
@@ -1405,6 +1407,22 @@ function openCrave(){
 function tick(){ const m=String(Math.floor(left/60)).padStart(2,"0"), s=String(left%60).padStart(2,"0"); $("timer").textContent=m+":"+s; $("barFill").style.width=((TOTAL-left)/TOTAL*100)+"%";
   /* La ola se ve bajar: --calma va de 0 a 1 con el reloj, y el CSS pasa el círculo del naranjo al azul de la calma (#crave .breath) */
   $("crave").style.setProperty("--calma",((TOTAL-left)/TOTAL).toFixed(3)); }
+/* Un paso a la vez: muestra solo un paso de la lista #craveSteps. "Hecho" y "Este no, otro" pasan al siguiente.
+   No se guarda nada: cada vez que se abre el Modo ganas, parte del primero */
+const PASOS_GANAS=[...document.querySelectorAll("#craveSteps li")].map(li=>li.textContent);
+let pasoActual=0, pasosHechos=0;
+function empezarPasos(){ pasoActual=0; pasosHechos=0; mostrarPaso(); }
+function mostrarPaso(){
+  const quedan=pasoActual<PASOS_GANAS.length;
+  $("pasoCuenta").textContent=quedan?(pasoActual+1)+" de "+PASOS_GANAS.length:"Listo ✓";
+  $("pasoTexto").textContent=quedan?PASOS_GANAS[pasoActual]
+    :(pasosHechos?(pasosHechos===1?"Hiciste un paso":"Hiciste "+pasosHechos+" pasos")+". Ahora solo queda esperar: respira con el círculo hasta que baje.":"Está bien. Entonces solo quédate aquí y respira con el círculo hasta que baje.");
+  $("pasoListo").hidden=$("pasoSaltar").hidden=!quedan;
+}
+function siguientePaso(hecho){ if(hecho) pasosHechos++; pasoActual++; mostrarPaso(); if(pasoActual>=PASOS_GANAS.length) $("pasoTexto").focus({preventScroll:true}); }
+$("pasoListo").onclick=()=>siguientePaso(true);
+$("pasoSaltar").onclick=()=>siguientePaso(false);
+$("mensajeCopiar").onclick=()=>copyText($("mensajeTexto").textContent);
 /* Lo que dice la voz: cada frase es un botón; al tocarlo se muestra su respuesta debajo */
 function renderVoz(){
   const V=window.VOZ||[];
