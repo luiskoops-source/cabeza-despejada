@@ -96,6 +96,12 @@ const diasSobrio=()=>dia0Exacto()?C.diasDesdeHora(S.day0Hora):daysSince(S.day0);
 /* FACTS viene de datos/hechos.js */
 
 /* ---------- Tabs ---------- */
+/* Lleva la pantalla hasta un elemento. Si está dentro de líneas plegadas (js/simple.js), antes las abre todas */
+function irHasta(el,opciones){
+  for(let d=el.closest("details");d;d=d.parentElement.closest("details")) d.open=true;
+  el.scrollIntoView(opciones);
+}
+window.irHasta=irHasta; /* también la usa js/paseo.js */
 function irA(tab){ const b=document.querySelector(`.tabs [data-tab="${tab}"]`); if(b) b.click(); }
 document.querySelectorAll('.tabs [role="tab"]').forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll('.tabs [role="tab"]').forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
@@ -150,6 +156,7 @@ function renderHoy(){
   renderReduccion();
   /* Bienvenida: se muestra solo hasta que la persona marca su Día 0 */
   $("welcome").hidden=!!S.day0;
+  document.body.classList.toggle("sin-empezar",!S.day0); /* antes de empezar, Hoy muestra solo la bienvenida y el botón de ganas (css) */
   renderTour();
   $("sustName").textContent=sustActual().nombre;
 }
@@ -170,7 +177,7 @@ function renderFiestas(){
   $("fiestasIdeas").innerHTML=t.ideas.map(i=>`<li>${esc(i)}</li>`).join("");
 }
 /* Los botones llevan a lo que ya existe: Antes de salir (en Noche) y las frases para poner límites (en Saber) */
-const irATarjeta=(tab,id)=>{ irA(tab); setTimeout(()=>{ const el=$(id); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },150); };
+const irATarjeta=(tab,id)=>{ irA(tab); setTimeout(()=>{ const el=$(id); if(el) irHasta(el,{behavior:"smooth",block:"start"}); },150); };
 $("fiestasSalir").onclick=()=>irATarjeta("noche","antesSalirCard");
 $("fiestasLimites").onclick=()=>irATarjeta("saber","limitesCard");
 
@@ -308,7 +315,7 @@ function renderLoQueViene(d){
   $("etapaSust").textContent=su&&su.abstinencia?su.nombre+". "+su.abstinencia+" Varía según la persona.":"";
 }
 /* El botón lleva a Saber y baja hasta las comunidades */
-$("verComunidades").onclick=()=>{ irA("saber"); setTimeout(()=>{ const el=$("comunidadesList"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },150); };
+$("verComunidades").onclick=()=>{ irA("saber"); setTimeout(()=>{ const el=$("comunidadesList"); if(el) irHasta(el,{behavior:"smooth",block:"start"}); },150); };
 
 /* ---------- La historia de Mati ---------- */
 /* Muestra el capítulo de hoy y deja releer los anteriores. Los textos viven en datos/historia.js */
@@ -341,7 +348,7 @@ function renderHistoria(){
 /* "Leer el siguiente": pasa al próximo capítulo que ya se abrió y deja la tarjeta arriba, lista para leer */
 $("historiaSiguiente").onclick=()=>{
   S.historia=C.siguienteCapitulo(S.historia); save(); renderHistoria();
-  $("historiaCard").scrollIntoView({behavior:"smooth",block:"start"});
+  irHasta($("historiaCard"),{behavior:"smooth",block:"start"});
 };
 /* Otras historias: a diferencia de Mati, están todas abiertas desde el principio, para leer sin esperar al día siguiente */
 /* Aprender a no recaer (Saber): las tres etapas, plegadas, y las lecciones de las comunidades */
@@ -373,7 +380,7 @@ function renderSiRecaiste(){
 }
 renderSiRecaiste();
 /* Desde "Volver a empezar" en Hoy: abre Saber y baja hasta "Si recaíste" */
-$("volverLeer").onclick=()=>{ irA("saber"); setTimeout(()=>{ $("siRecaisteCard").scrollIntoView({behavior:"smooth",block:"start"}); },150); };
+$("volverLeer").onclick=()=>{ irA("saber"); setTimeout(()=>{ irHasta($("siRecaisteCard"),{behavior:"smooth",block:"start"}); },150); };
 
 /* Familia (Saber) y Por qué las drogas dan paranoia (Ayuda): temas plegados, cada uno con su idea, sus puntos y, si hay, una frase para decir */
 function temaPlegado(x){
@@ -831,12 +838,12 @@ $("buscar").oninput=()=>{
 $("buscarOut").addEventListener("click",e=>{
   const b=e.target.closest("[data-abrir]"); if(!b) return;
   const id=b.dataset.abrir;
-  if(id==="cartaCard"){ irA("registro"); setTimeout(()=>{ $("cartaCard").scrollIntoView({behavior:"smooth",block:"start"}); $("cartaTexto").focus({preventScroll:true}); },80); return; }
+  if(id==="cartaCard"){ irA("registro"); setTimeout(()=>{ irHasta($("cartaCard"),{behavior:"smooth",block:"start"}); $("cartaTexto").focus({preventScroll:true}); },80); return; }
   const el=$(id); if(el) el.click();
 });
 
 /* ---------- Diagnóstico para reportar problemas (sin datos personales) ---------- */
-const VERSION_APP="2026.12.22";
+const VERSION_APP="2026.12.23";
 $("copiarDiag").onclick=()=>copyText(`Cabeza Despejada ${VERSION_APP} · ${navigator.userAgent} · pantalla ${window.innerWidth}x${window.innerHeight} · modo ${document.documentElement.getAttribute("data-theme")||"auto"} · instalada: ${window.matchMedia("(display-mode: standalone)").matches?"sí":"no"}`);
 
 /* ---------- Compartir ---------- */
@@ -1049,7 +1056,7 @@ $("pvCambiar").onclick=()=>{ pvEditando=!pvEditando; renderPlanViernes(); if(!pv
 $("pvAviso").onclick=()=>{
   const campo=$("avisoViernesHora"), plegable=campo.closest("details");
   if(plegable) plegable.open=true;
-  campo.scrollIntoView({behavior:"smooth",block:"center"});
+  irHasta(campo,{behavior:"smooth",block:"center"});
 };
 /* Aviso de los viernes: archivo de calendario o Google Calendar, igual que el recordatorio diario */
 $("avisoViernes").onclick=()=>descargarAviso("avisoViernesHora","avisoViernesMsg","viernes","aviso-viernes.ics");
@@ -1529,15 +1536,15 @@ $("cartaSoltar").onclick=()=>{
 /* Desde "Después de una discusión": cierra esa pantalla y lleva a la carta */
 $("discusionCarta").onclick=()=>{
   $("discusionCerrar").click(); irA("registro");
-  setTimeout(()=>{ $("cartaCard").scrollIntoView({behavior:"smooth",block:"start"}); $("cartaTexto").focus({preventScroll:true}); },80);
+  setTimeout(()=>{ irHasta($("cartaCard"),{behavior:"smooth",block:"start"}); $("cartaTexto").focus({preventScroll:true}); },80);
 };
 
 /* ---------- Atajos de la pestaña Noche ---------- */
 $("nocheCalma").onclick=()=>$("openCalma").click();
 $("nocheGanas").onclick=()=>$("openCrave").click();
-$("nocheAuxilios").onclick=()=>{ irA("ayuda"); setTimeout(()=>{ const el=$("paList"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },50); };
-$("nocheCheckin").onclick=()=>{ irA("hoy"); setTimeout(()=>{ const d=$("checkinForm").closest("details"); if(d) d.open=true; $("checkinForm").closest("details").scrollIntoView({behavior:"smooth",block:"start"}); },50); };
-$("nocheRegistro").onclick=()=>{ irA("registro"); setTimeout(()=>{ $("cInt").scrollIntoView({behavior:"smooth",block:"center"}); },50); };
+$("nocheAuxilios").onclick=()=>{ irA("ayuda"); setTimeout(()=>{ const el=$("paList"); if(el) irHasta(el,{behavior:"smooth",block:"start"}); },50); };
+$("nocheCheckin").onclick=()=>{ irA("hoy"); setTimeout(()=>{ const d=$("checkinForm").closest("details"); if(d) d.open=true; irHasta($("checkinForm").closest("details"),{behavior:"smooth",block:"start"}); },50); };
+$("nocheRegistro").onclick=()=>{ irA("registro"); setTimeout(()=>{ irHasta($("cInt"),{behavior:"smooth",block:"center"}); },50); };
 
 /* ---------- Cuenta tu historia ---------- */
 /* Historias de la gente, revisadas antes de publicarse (datos/cuentan.js). El formulario anónimo se abre afuera de la app.

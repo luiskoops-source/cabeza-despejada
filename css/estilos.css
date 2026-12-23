@@ -267,7 +267,6 @@ details summary{cursor:pointer;font-weight:600}
 .hero-hitos .hito.on{background:#b9db6a;border-color:#b9db6a;color:#172504;box-shadow:0 0 0 3px rgba(185,219,106,.3)}
 .hero-tile{background:rgba(255,255,255,.14);color:var(--hero-ink)}.hero-tile .l{color:rgba(255,255,255,.8)}
 .hero button{box-shadow:none}
-.hero-stats{gap:14px;margin-top:6px;font-size:.82rem;opacity:.95}.hero-stats b{font-size:1rem;margin-right:4px}
 /* Compromiso del día */
 .pledge{width:100%;padding:11px 14px;border-radius:13px;font-family:var(--display);font-size:1rem;border:2px solid var(--accent);background:var(--surface);color:var(--accent);box-shadow:0 3px 0 var(--accent-sombra)}
 .reiniciar{width:100%;font-size:.85rem;padding:6px 10px;border:none;color:var(--muted);text-decoration:underline;box-shadow:none}
@@ -285,6 +284,17 @@ details summary{cursor:pointer;font-weight:600}
 .fold[open]>summary::after{content:"–"}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>.card{border:0;border-top:1.5px solid var(--line);border-radius:0 0 16px 16px;box-shadow:none}
+/* Vista simple (js/simple.js): .grupo junta varios temas bajo una línea; .tema guarda una tarjeta; .suelto es un tema sin grupo */
+.grupo,.tema.suelto{border:1.5px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--sombra)}
+.grupo>summary,.tema>summary{padding:13px 16px;font-weight:700;font-family:var(--display);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+.grupo>summary::-webkit-details-marker,.tema>summary::-webkit-details-marker{display:none}
+.grupo>summary::after,.tema>summary::after{content:"+";color:var(--accent);font-size:1.3rem;font-weight:800;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;line-height:1;flex:none}
+.grupo[open]>summary::after,.tema[open]>summary::after{content:"–"}
+.grupo>.tema{border-top:1.5px solid var(--line)}
+.grupo>.tema>summary{padding-left:24px;font-weight:600;font-size:.97em}
+.tema>.card{border:0;border-top:1.5px solid var(--line);border-radius:0 0 16px 16px;box-shadow:none}
+/* Antes de marcar el Día 0: solo la bienvenida y el botón de ganas */
+.sin-empezar #s-hoy>.hero,.sin-empezar #pledgeBtn,.sin-empezar #reiniciarHoy,.sin-empezar #s-hoy>.grupo,.sin-empezar #s-hoy>.tema{display:none}
 
 /* Primeros auxilios */
 .pa{border:1px solid var(--line);border-radius:12px;padding:12px}

@@ -451,7 +451,7 @@ function pesos(n){ return "$"+Math.round(n).toLocaleString("es-CL"); }
 
 /* Fiestas de fin de año: en qué parte de la temporada estamos, según el día (mes y día locales).
    "previa" del 20 de noviembre al 23 de diciembre, "navidad" el 24 y 25, "entre" del 26 al 30,
-   "anonuevo" el 31 y el 1 de enero, "despues" del 2 al 6 de enero. Fuera de eso, null (no hay temporada). */
+   "anonuevo" el 31 y la madrugada del 1, "primero" el 1 de enero desde las 6:00, "despues" del 2 al 6 de enero. Fuera de eso, null (no hay temporada). */
 function temporadaFiestas(fecha){
   if(!(fecha instanceof Date)||isNaN(fecha)) return null;
   const mes=fecha.getMonth()+1, dia=fecha.getDate();
@@ -463,7 +463,7 @@ function temporadaFiestas(fecha){
     return "anonuevo";
   }
   if(mes===1){
-    if(dia===1) return "anonuevo";
+    if(dia===1) return fecha.getHours()<6?"anonuevo":"primero"; /* de madrugada la noche todavía no termina */
     if(dia<=6) return "despues";
   }
   return null;

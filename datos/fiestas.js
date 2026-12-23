@@ -39,6 +39,11 @@ window.FIESTAS={
       "Si alguien se pone mal, el 131 atiende toda la noche."
     ]
   },
+  primero:{
+    titulo:"Primer día del año",
+    texto:"Hoy no hay que cambiar la vida entera. Si anoche no consumiste, date cuenta: era una noche difícil. Si consumiste, el año no quedó arruinado, y lo que habías avanzado sigue siendo tuyo.",
+    ideas:["Hoy basta con lo simple: agua, algo de comer y descansar.","Si anoche consumiste, en Saber, dentro de \"Dejarlo y no recaer\", está \"Si recaíste\".","Si tienes dolor en el pecho, mucha confusión o te cuesta respirar, llama al 131."]
+  },
   despues:{
     titulo:"Pasaron las fiestas",
     texto:"Como hayan salido, llegaste. Si hubo un tropiezo, no borra lo que avanzaste: mañana sigue contando.",

@@ -183,7 +183,7 @@
   /* ---------- Visita: el compañero (inspirado en el clip de Windows de los 90) ----------
      Asoma por la esquina de abajo, da vueltas persiguiéndose la cola y deja un consejo en un globo.
      Algunos consejos traen un botón que lleva a esa parte de la app. Se va solo si no lo tocas. */
-  const ir=(tab,id)=>{ const b=document.querySelector('.tabs [data-tab="'+tab+'"]'); if(b) b.click(); setTimeout(()=>{ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },60); };
+  const ir=(tab,id)=>{ const b=document.querySelector('.tabs [data-tab="'+tab+'"]'); if(b) b.click(); setTimeout(()=>{ const el=document.getElementById(id); if(el) window.irHasta(el,{behavior:"smooth",block:"start"}); },60); };
   const CONSEJOS=[
     {t:"¿Tomaste agua hoy? El cuerpo lo agradece, y con sed las ganas aprietan más."},
     {t:"Si vienen las ganas, respiramos juntos. Son poco más de un minuto.", boton:"Respirar", hacer:()=>{ const b=document.getElementById("openRespira"); if(b) b.click(); }},

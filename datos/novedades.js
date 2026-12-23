@@ -2,6 +2,14 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-23-mas-simple", titulo:"Mucho más simple al abrir", cambios:[
+    "Hoy muestra solo lo principal: tu contador, el botón para las ganas, tres herramientas y el compromiso del día. Lo demás está en líneas con un +, que se abren al tocarlas.",
+    "Noche, Saber, Registro y Ayuda también vienen ordenadas en pocas líneas. No se quitó nada, y tus datos siguen igual.",
+    "Los teléfonos de ayuda, cuándo llamar al 131 y el Modo calma siguen a la vista, sin abrir nada.",
+    "La primera vez, la app muestra solo la bienvenida y el botón para las ganas.",
+    "La racha más larga, las vueltas a empezar y lo no gastado pasaron del contador a \"Esta semana y mi racha\", dentro de Mi plan y mis ajustes.",
+    "El 1 de enero tiene su propio texto en la tarjeta de las fiestas."
+  ]},
   {id:"2026-12-22-ganas-un-paso", titulo:"El botón de ganas, a mano, y un paso a la vez", cambios:[
     "En Hoy, \"Tengo ganas de consumir\" y las herramientas para este momento están justo debajo del contador. Antes había que bajar casi dos pantallas.",
     "En el Modo ganas aparece un solo paso a la vez, en grande, con \"Hecho\" y \"Este no, otro\". La lista completa sigue ahí, plegada.",

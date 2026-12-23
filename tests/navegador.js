@@ -22,6 +22,23 @@ const path = require("path");
   await pagina.click("#welcomeGo");
   await pagina.waitForTimeout(200);
   if (await pagina.isVisible("#welcome")) errores.push("La bienvenida sigue visible tras marcar el Día 0");
+  /* 1-a. Vista simple: al abrir, lo esencial se ve y lo demás está plegado (js/simple.js) */
+  for (const id of ["openCrave", "openRespira", "pledgeBtn", "days"]) if (!(await pagina.isVisible("#" + id))) errores.push("Vista simple: no se ve #" + id);
+  for (const id of ["buenaDia", "historiaCard", "aprendiCard", "checkinForm"]) if (await pagina.isVisible("#" + id)) errores.push("Vista simple: #" + id + " debería estar plegado");
+  for (const t of ["hoy", "noche", "saber", "registro", "ayuda"]) {
+    await pagina.click(`[data-tab="${t}"]`);
+    const sueltas = await pagina.evaluate(() => [...document.querySelectorAll(".screen.active > .card")].filter(c => c.offsetParent && c.id !== "tour").length);
+    if (sueltas > 3) errores.push(`Vista simple: ${t} muestra ${sueltas} tarjetas abiertas (máximo 3)`);
+  }
+  if (!(await pagina.isVisible('#s-ayuda a[href="tel:1412"]')) || !(await pagina.isVisible('#s-ayuda a[href="tel:131"]')) || !(await pagina.isVisible("#openCalma"))) errores.push("Vista simple: en Ayuda faltan a la vista los teléfonos o el Modo calma");
+  /* Un enlace a una tarjeta plegada la abre */
+  await pagina.evaluate(() => window.irHasta(document.getElementById("limitesCard"), {}));
+  await pagina.click('[data-tab="saber"]');
+  if (!(await pagina.isVisible("#limitesCard"))) errores.push("Vista simple: ir a una tarjeta plegada no la abre");
+  await pagina.click('[data-tab="hoy"]');
+  /* Para lo que sigue, se abren todas las líneas: así cada prueba puede tocar su tarjeta */
+  const abrirTodo = () => pagina.evaluate(() => document.querySelectorAll("details.grupo, details.tema").forEach(d => { d.open = true; }));
+  await abrirTodo();
   /* 1a. Las novedades no interrumpen en Hoy: viven plegadas en Ayuda > Acerca de, como historial de cambios */
   if (await pagina.evaluate(() => !!document.getElementById("novedades"))) errores.push("La tarjeta Qué hay de nuevo volvió a Hoy");
   if ((await pagina.evaluate(() => document.querySelectorAll("#historialCambios h3").length)) < 1) errores.push("El historial de cambios está vacío");

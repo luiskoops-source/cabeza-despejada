@@ -65,18 +65,14 @@
       <button class="primary" id="welcomeGo">Empezar</button>
     </div>
     <p class="small" id="welcomeEdadMsg" role="status"></p>
-    <p class="small muted">Si lo que usas es alcohol o benzodiacepinas todos los días, lee primero su ficha en Saber: dejarlos de golpe puede ser peligroso.</p>
+    <p class="small muted">Si lo que usas es alcohol o benzodiacepinas todos los días, lee primero su ficha en Saber, en "Guía de sustancias": dejarlos de golpe puede ser peligroso.</p>
   </div>
 
   <!-- Primeros pasos: una sola vez, después de marcar el Día 0 -->
   <div class="card" id="tour" hidden>
     <div class="row" style="justify-content:space-between"><p class="eyebrow">Primeros pasos</p><button class="ghost small" id="tourOk">Entendido</button></div>
-    <ul class="small">
-      <li><b>Hoy</b>: tu contador, el compromiso del día y el botón para cuando lleguen las ganas.</li>
-      <li><b>Saber</b>: qué es lo que consumes o te ofrecen, cómo reconocerlo en otros, y qué dice la ciencia este año.</li>
-      <li><b>Registro</b>: anota las ganas aunque no consumas; en una semana vas a ver tu patrón.</li>
-      <li><b>Ayuda</b>: 1412, 131 y primeros auxilios paso a paso. Y tu PIN, si quieres uno.</li>
-    </ul>
+    <p class="small">Cuando lleguen las ganas, toca <b>Tengo ganas de consumir</b>. Eso es lo principal.</p>
+    <p class="small muted">Lo demás está guardado en líneas con un <b>+</b>. Ábrelas solo si las necesitas.</p>
   </div>
 
   <div class="card celebra" id="celebra" hidden>
@@ -167,11 +163,6 @@
       </div>
       <p class="hero-sub" id="redMsg"></p>
     </div>
-    <div class="row hero-stats">
-      <span><b class="num" id="bestStreak">0</b> racha más larga</span>
-      <span><b class="num" id="resets">0</b> vueltas a empezar</span>
-      <span><b class="num" id="heroSaved">$0</b> no gastados</span>
-    </div>
   </div>
 
   <!-- Lo primero después del contador: el botón de ganas, para no tener que buscarlo bajando la pantalla -->
@@ -224,7 +215,7 @@
     <h2 id="fiestasTitulo"></h2>
     <p class="small" id="fiestasTexto"></p>
     <ul class="small" id="fiestasIdeas"></ul>
-    <p class="small muted">Para prepararte, en la app ya tienes:</p>
+    <p class="small muted">En la app también tienes:</p>
     <div class="row">
       <button class="ghost small" type="button" id="fiestasSalir">Antes de salir (Noche)</button>
       <button class="ghost small" type="button" id="fiestasLimites">Frases para poner límites</button>
@@ -302,7 +293,7 @@
   </div>
 
   <!-- Lo de todos los días, plegado -->
-  <details class="fold" open>
+  <details class="fold">
     <summary>Cómo amanecí</summary>
 <div class="card">
     <p class="eyebrow">Cómo amanecí</p>
@@ -401,6 +392,10 @@
       <div class="tile"><div class="v num" id="wkWaves">0</div><div class="l">olas de ganas superadas</div></div>
       <div class="tile"><div class="v num" id="wkSleep">—</div><div class="l">sueño promedio</div></div>
       <div class="tile"><div class="v num" id="wkMoney">$0</div><div class="l">no gastados esta semana</div></div>
+      <!-- Desde siempre, no solo esta semana (antes estaban en el contador de arriba) -->
+      <div class="tile"><div class="v num" id="bestStreak">0</div><div class="l">racha más larga, en días</div></div>
+      <div class="tile"><div class="v num" id="resets">0</div><div class="l">vueltas a empezar</div></div>
+      <div class="tile"><div class="v num" id="heroSaved">$0</div><div class="l">no gastados desde el Día 0</div></div>
     </div>
   </div>
   </details>
@@ -491,7 +486,7 @@
     </details>
   </div>
 
-<div class="card">
+<div class="card" id="reconocerCard">
     <h2>En la fiesta: reconocer qué tomó alguien</h2>
     <p class="small muted">Para cuidar, no para juzgar. Saber qué consumió alguien es lo primero que pregunta el 131 y lo que decide qué hacer si se pone mal. Toca una sustancia y mira las señales en el cuerpo y en la conducta.</p>
     <div class="row" id="senChips"></div>
@@ -504,7 +499,7 @@
     </details>
   </div>
 
-  <div class="card">
+  <div class="card" id="mananaCard">
     <h2>La mañana siguiente</h2>
     <p class="small muted">Lo que viene después de una noche de consumo tiene nombre y tiene salida.</p>
     <ul class="small">
@@ -523,7 +518,6 @@
   <div>
     <p class="eyebrow">Saber más</p>
     <h1><span id="sustName">La sustancia</span>: efectos en el cuerpo y la cabeza</h1>
-    <p class="muted small">Explicaciones en lenguaje simple, basadas en lo que la medicina sabe hoy. La lista crece: cada vez que pides algo nuevo, se guarda aquí.</p>
   </div>
 
   <!-- Buscador general: busca en toda la base de la app -->
@@ -678,7 +672,7 @@
     <p class="small muted">Fuentes para leer más: <a href="https://www.senda.gob.cl" target="_blank" rel="noopener">SENDA</a>, <a href="https://dancesafe.org/drug-information/" target="_blank" rel="noopener">DanceSafe</a>, <a href="https://wiki.tripsit.me" target="_blank" rel="noopener">TripSit</a>, <a href="https://nida.nih.gov/research-topics/commonly-used-drugs-charts" target="_blank" rel="noopener">NIDA</a>.</p>
   </div>
 
-<div class="card">
+<div class="card" id="descubrenCard">
     <p class="eyebrow">Lo que casi todos descubren al dejarlo</p>
     <ul class="small">
       <li><b>Las ganas tienen horario.</b> Suelen llegar a la misma hora y en las mismas situaciones. El Registro te lo muestra.</li>
@@ -689,7 +683,7 @@
     </ul>
   </div>
 
-  <div class="card">
+  <div class="card" id="estudiosCard">
     <h2>Estudios y fuentes serias</h2>
     <p class="small muted">Para cuando quieras leer la evidencia completa. Todas abren fuera de la app.</p>
     <div class="stack">
@@ -745,7 +739,7 @@
   <div>
     <p class="eyebrow">Registro</p>
     <h1>Lo que pasa, cuándo pasa</h1>
-    <p class="muted small">Anotar las ganas, aunque no consumas, es lo que deja ver los patrones. Las barras muestran los últimos 14 días.</p>
+    <p class="muted small">Anotar las ganas, aunque no consumas, es lo que deja ver los patrones.</p>
   </div>
 
   <div class="card">
@@ -954,7 +948,7 @@
     <button class="primary" id="openCalma" style="width:100%">Abrir Modo calma</button>
   </div>
 
-  <div class="card">
+  <div class="card" id="psicosisCard">
     <h2>Psicosis por sustancias: lo que hay que saber</h2>
     <details><summary class="small"><b>Qué es y cómo se siente</b></summary>
       <ul class="small" style="margin-top:8px">
@@ -1023,7 +1017,7 @@
     <div class="row"><button class="danger" id="wipeAll">Borrar todos mis datos</button></div>
   </div>
 
-  <div class="card">
+  <div class="card" id="evidenciaCard">
     <h2>Lo que dice la evidencia sobre pedir ayuda</h2>
     <p class="small">La gente que combina estrategias propias (como esta app) con apoyo profesional o grupos tiene muchas más probabilidades de mantenerse limpia que la que lo hace sola. No es debilidad: es usar todas las herramientas.</p>
   </div>
@@ -1530,6 +1524,8 @@
 <script src="js/respaldo.js"></script>
 <!-- LÓGICA: todo lo que "hace" la app -->
 <script src="js/app.js"></script>
+<!-- Vista simple: pliega las tarjetas para que cada pestaña muestre solo lo esencial -->
+<script src="js/simple.js"></script>
 <!-- RESPIRA: la respiración 4-7-8 (no depende del resto) -->
 <script src="js/respira.js"></script>
 <!-- RATO: Un rato contigo, practicar estar a solas (no depende del resto) -->
