@@ -270,7 +270,7 @@ const path = require("path");
   if (partes !== 4) errores.push("La tarjeta Si acompañas a alguien no tiene sus 4 partes: " + partes);
   /* 6b. Teléfonos de ayuda: cada uno tiene su botón Llamar (131 emergencias, 1412 SENDA, Salud Responde) */
   const tels = await pagina.evaluate(() => [...document.querySelectorAll("a.llamar")].map(a => a.getAttribute("href")));
-  for (const t of ["tel:131", "tel:1412", "tel:6003607777"]) if (!tels.includes(t)) errores.push("Falta el botón Llamar para " + t);
+  for (const t of ["tel:131", "tel:1412", "tel:6003607777", "tel:*4141"]) if (!tels.includes(t)) errores.push("Falta el botón Llamar para " + t);
   /* 6c. Una recaída no borra lo avanzado: el Día 0 vuelve a hoy, pero los días limpios anteriores siguen contando */
   await pagina.evaluate(() => { const d = new Date(); d.setDate(d.getDate() - 10); const s = JSON.parse(localStorage.getItem("cd.v1")); s.day0 = d.toISOString().slice(0, 10); s.events = []; localStorage.setItem("cd.v1", JSON.stringify(s)); });
   await pagina.reload(); await pagina.waitForTimeout(300);

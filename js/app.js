@@ -115,7 +115,7 @@ function renderHoy(){
   const now=new Date();
   const h=now.getHours();
   $("greet").textContent=h<12?"Buenos días":h<20?"Buenas tardes":"Buenas noches";
-  $("today").textContent=now.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("today").textContent=now.toLocaleDateString("es-CL",{weekday:"short",day:"numeric",month:"short"});
   const d=diasSobrio();
   $("days").textContent=d;
   $("daysLabel").textContent=d===1?"día":"días";
@@ -169,6 +169,7 @@ function renderFiestas(){
   $("guirnalda").hidden=!t; $("fiestasCard").hidden=!t;
   /* Colores navideños en toda la app mientras dure la temporada (css/estilos.css, data-fiestas) */
   const raiz=document.documentElement, antes=raiz.hasAttribute("data-fiestas");
+  raiz.toggleAttribute("data-gorros",C.llevaGorro(new Date())); /* gorros en la portada y el logo, del 23 al 25 de diciembre */
   if(t) raiz.setAttribute("data-fiestas",""); else raiz.removeAttribute("data-fiestas");
   if(antes!==!!t) aplicarTema(); /* la barra del sistema toma el fondo navideño, o vuelve al de siempre */
   if(!t) return;
@@ -412,7 +413,7 @@ function renderOtrasHistorias(parrafos){
 /* ---------- Hitos ---------- */
 function renderHitos(d){
   const h=C.hitos(d);
-  $("hitoRow").innerHTML=C.HITOS.map(x=>`<span class="hito ${d>=x?"on":""}" title="${x} ${x===1?"día":"días"}">${x}</span>`).join("");
+  $("hitoRow").innerHTML=C.hitosCercanos(d).map(x=>`<span class="hito ${d>=x?"on":""}" title="${x} ${x===1?"día":"días"}">${x}</span>`).join("");
   /* Singular o plural según el número: "1 día", "4 días"; y el hito de 1 día se nombra "el primer hito" */
   const ultimo=h.ultimo?`Último hito: ${h.ultimo} ${h.ultimo===1?"día":"días"}. `:"";
   const faltan=h.faltan===1?"Falta 1 día":`Faltan ${h.faltan} días`;
@@ -1378,7 +1379,7 @@ function copyText(t){ try{ navigator.clipboard.writeText(t).then(()=>toast("Copi
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(b.dataset.copy));
 /* Junto a cada número de ayuda, un botón Llamar que abre el marcador del teléfono */
 document.querySelectorAll("[data-copy]").forEach(b=>{
-  if(!/^\d+$/.test(b.dataset.copy)) return;
+  if(!/^\*?\d+$/.test(b.dataset.copy)) return; /* también *4141, la línea de prevención del suicidio */
   const a=document.createElement("a"); a.href="tel:"+b.dataset.copy; a.className="llamar"; a.textContent="Llamar"; a.setAttribute("aria-label","Llamar al "+b.dataset.copy); /* el lector de pantalla dice a qué número */
   const grupo=document.createElement("div"); grupo.className="botones-contacto";
   b.replaceWith(grupo); grupo.append(a,b);

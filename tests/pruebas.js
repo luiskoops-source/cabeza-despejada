@@ -21,6 +21,13 @@ prueba("después de 90 días no sigue creciendo",()=>assert.strictEqual(C.tamano
 prueba("siempre crece: cada día mide más que el anterior hasta los 90",()=>{ for(let d=1;d<=90;d++) assert.ok(C.tamanoCactus(d)>C.tamanoCactus(d-1),"día "+d); });
 prueba("texto o vacío no rompe",()=>{ assert.strictEqual(C.tamanoCactus("abc"),0.62); assert.strictEqual(C.tamanoCactus(undefined),0.62); });
 
+console.log("llevaGorro");
+prueba("los gorros se ven del 23 al 25 de diciembre",()=>{ for(const d of [23,24,25]) assert.strictEqual(C.llevaGorro(new Date(2026,11,d,12)),true); });
+prueba("el 22 y el 26 de diciembre no hay gorros",()=>{ for(const d of [22,26]) assert.strictEqual(C.llevaGorro(new Date(2026,11,d,12)),false); });
+console.log("hitosCercanos");
+prueba("al partir se ven los cinco primeros hitos",()=>assert.deepStrictEqual(C.hitosCercanos(0),C.HITOS.slice(0,5)));
+prueba("con 33 días se ven 14, 30 y los tres que siguen",()=>assert.deepStrictEqual(C.hitosCercanos(33),[14,30,60,90,180]));
+prueba("con todos los hitos logrados se ven los cinco últimos",()=>assert.deepStrictEqual(C.hitosCercanos(9999),C.HITOS.slice(-5)));
 console.log("temporadaFiestas");
 prueba("el 19 de noviembre todavía no hay fiestas",()=>assert.strictEqual(C.temporadaFiestas(new Date(2026,10,19)),null));
 prueba("el 20 de noviembre parte la previa",()=>assert.strictEqual(C.temporadaFiestas(new Date(2026,10,20)),"previa"));

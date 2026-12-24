@@ -69,6 +69,7 @@ Marcar: apoyo para adicciones / salud mental y bienestar. Aclarar que no es un d
 
 ## Antes de publicar (pendientes)
 
+0. Resolver el tipo de cuenta antes de pagar: Google pide cuenta de organización para algunas apps de salud (https://support.google.com/googleplay/android-developer/answer/10788890). Confirmar con el soporte de Play Console si esta app entra ahí.
 1. Crear la cuenta de desarrollador personal (pago único de 25 USD) y elegir el nombre de desarrollador que se mostrará en la tienda.
 2. Prueba cerrada: al menos 12 personas inscritas durante 14 días seguidos antes de pedir acceso a producción.
 3. Empaquetar la app web para Android (Bubblewrap o PWABuilder) y publicar el archivo de verificación `assetlinks.json` en `https://luiskoops-source.github.io/.well-known/assetlinks.json` (necesita un repositorio `luiskoops-source.github.io` y la huella del certificado que entrega la Play Console).

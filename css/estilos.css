@@ -743,14 +743,31 @@ details.aparte>.stack{margin-top:10px}
   --hero1:#6e1a14; --hero2:#173d22; --hero-ink:#f4eee1;
   --boton:#33261f; --boton-borde:#6b5530; --boton-sombra:#0c0a07;
   --oro:#e6bf5c; --ganas:#e6bf5c; --ganas-ink:#2a1a0c }
-/* Papel de regalo muy suave en el fondo: puntitos rojos, verdes y dorados que no se mueven ni tapan nada */
-:root[data-fiestas] body{
-  background-image:
-    radial-gradient(circle at 20px 24px,color-mix(in srgb,var(--warm) 22%,transparent) 0 2.5px,transparent 3px),
-    radial-gradient(circle at 74px 60px,color-mix(in srgb,var(--accent) 22%,transparent) 0 2.5px,transparent 3px),
-    radial-gradient(circle at 46px 98px,color-mix(in srgb,var(--oro) 35%,transparent) 0 2px,transparent 2.5px);
-  background-size:110px 120px; background-attachment:fixed }
 /* Detalles dorados: la pestaña activa lleva una rayita dorada y las tarjetas un borde un poco más cálido */
 :root[data-fiestas] .tabs{border-top:2px solid var(--oro)}
 :root[data-fiestas] .tabs button[aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--oro)}
 :root[data-fiestas] .hero{box-shadow:var(--sombra-hero),inset 0 0 0 2px color-mix(in srgb,var(--oro) 55%,transparent)}
+
+/* ---------- Más simple (diciembre 2026) ---------- */
+/* Gorros de Navidad: escondidos, salvo cuando js/app.js pone data-gorros en <html> (del 23 al 25 de diciembre) */
+.gorro{display:none}
+:root[data-gorros] .gorro{display:inline}
+/* El botón de escuchar sigue en su lugar, pero sin caja: acompaña y no compite con el texto */
+.leer{background:transparent;border-color:transparent;opacity:.7}
+/* Las líneas plegadas quedan más juntas entre sí: se leen como una lista */
+.screen{gap:16px}
+.screen>details+details{margin-top:-6px}
+/* Teléfonos: arriba para qué es, abajo el número con sus botones en la misma fila */
+.contact{gap:6px 8px;padding:10px 12px}
+.contact>div:first-child:has(>b){display:contents}
+.contact>div:first-child>.eyebrow{flex:1 1 100%}
+.contact>div:first-child>b{flex:1 1 auto;white-space:nowrap}
+/* El aviso corto cabe en una sola línea y no tapa tanto */
+.toast{width:max-content}
+.con-leer>.leer+.contact{padding-right:12px}
+.con-leer>.leer+.contact .eyebrow{padding-right:28px}
+.hero-hitos{margin-bottom:4px}
+/* Los botones de una misma decisión llenan su fila, sin huecos a la derecha */
+.row:has(>#nocheCalma)>button{flex:1 1 auto}
+.row:has(>#addCrave){gap:8px}
+.row:has(>#addCrave)>button{flex:1 1 auto;padding-inline:8px}

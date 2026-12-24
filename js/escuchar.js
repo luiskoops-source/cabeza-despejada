@@ -42,6 +42,7 @@
   /* Un botón por tarjeta. Solo las tarjetas de primer nivel, para no leer lo mismo dos veces. */
   document.querySelectorAll(".card").forEach(card=>{
     if(card.parentElement.closest(".card")) return;
+    if(!card.querySelector("p,h2,li,.contact")) return; /* sin texto que leer (el buscador), no hace falta el botón */
     const b=document.createElement("button");
     b.className="leer"; b.type="button"; b.textContent="🔊"; b.setAttribute("aria-label","Escuchar esta parte");
     b.onclick=e=>{ e.stopPropagation(); leer(card,b); };
