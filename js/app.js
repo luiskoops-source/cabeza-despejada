@@ -114,7 +114,7 @@ document.querySelectorAll('.tabs [role="tab"]').forEach(b=>b.addEventListener("c
 function renderHoy(){
   const now=new Date();
   const h=now.getHours();
-  $("greet").textContent=h<12?"Buenos días":h<20?"Buenas tardes":"Buenas noches";
+  $("greet").textContent=h<6?"Buenas noches":h<12?"Buenos días":h<20?"Buenas tardes":"Buenas noches";
   $("today").textContent=now.toLocaleDateString("es-CL",{weekday:"short",day:"numeric",month:"short"});
   const d=diasSobrio();
   $("days").textContent=d;
@@ -844,7 +844,7 @@ $("buscarOut").addEventListener("click",e=>{
 });
 
 /* ---------- Diagnóstico para reportar problemas (sin datos personales) ---------- */
-const VERSION_APP="2026.12.23";
+const VERSION_APP="2026.12.24";
 $("copiarDiag").onclick=()=>copyText(`Cabeza Despejada ${VERSION_APP} · ${navigator.userAgent} · pantalla ${window.innerWidth}x${window.innerHeight} · modo ${document.documentElement.getAttribute("data-theme")||"auto"} · instalada: ${window.matchMedia("(display-mode: standalone)").matches?"sí":"no"}`);
 
 /* ---------- Compartir ---------- */

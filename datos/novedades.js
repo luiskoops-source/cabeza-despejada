@@ -2,6 +2,10 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-24-palabras", titulo:"Palabras más cuidadas y saludo de madrugada", cambios:[
+    "En Primeros pasos y en la historia de Mati cambiamos palabras que podían leerse con doble sentido.",
+    "De madrugada, Hoy saluda con \"Buenas noches\" y no con \"Buenos días\"."
+  ]},
   {id:"2026-12-23-hitos", titulo:"Tus hitos, siempre completos", cambios:[
     "En Hoy vuelven a verse todos los hitos. Lo que ya lograste no se esconde."
   ]},
@@ -12,7 +16,7 @@ window.NOVEDADES=[
   ]},
   {id:"2026-12-23-gorros", titulo:"Gorros de Navidad y pantallas más livianas", cambios:[
     "Hasta el 25 de diciembre, el salchicha y el cactus llevan gorro de Navidad en la portada y en el logo de Hoy.",
-    "Hoy ocupa menos: la fecha va junto al logo, y las líneas quedan más juntas.",
+    "Hoy ocupa menos: la fecha va junto al logo, y los apartados quedan más juntos.",
     "En los teléfonos de ayuda, el número y sus botones van en la misma fila. La línea de prevención del suicidio, *4141, ahora también tiene el botón Llamar.",
     "Se quitaron los puntitos del fondo navideño, que pasaban por detrás de los textos."
   ]},
@@ -20,12 +24,12 @@ window.NOVEDADES=[
     "En la historia de Mati y en \"Cuentan\" se cambiaron palabras que podían leerse con doble sentido."
   ]},
   {id:"2026-12-23-altavoz", titulo:"Títulos sin repetir y altavoz en su lugar", cambios:[
-    "Al abrir una línea, el altavoz ya no tapa el final de la primera frase.",
-    "Las tarjetas ya no repiten el título de la línea que las abre."
+    "Al abrir un apartado, el altavoz ya no tapa el final de la primera frase.",
+    "Las tarjetas ya no repiten el título del apartado que las abre."
   ]},
   {id:"2026-12-23-mas-simple", titulo:"Mucho más simple al abrir", cambios:[
-    "Hoy muestra solo lo principal: tu contador, el botón para las ganas, tres herramientas y el compromiso del día. Lo demás está en líneas con un +, que se abren al tocarlas.",
-    "Noche, Saber, Registro y Ayuda también vienen ordenadas en pocas líneas. No se quitó nada, y tus datos siguen igual.",
+    "Hoy muestra solo lo principal: tu contador, el botón para las ganas, tres herramientas y el compromiso del día. Lo demás está en apartados con un +, que se abren al tocarlos.",
+    "Noche, Saber, Registro y Ayuda también vienen ordenadas en pocos apartados. No se quitó nada, y tus datos siguen igual.",
     "Los teléfonos de ayuda, cuándo llamar al 131 y el Modo calma siguen a la vista, sin abrir nada.",
     "La primera vez, la app muestra solo la bienvenida y el botón para las ganas.",
     "La racha más larga, las vueltas a empezar y lo no gastado pasaron del contador a \"Esta semana y mi racha\", dentro de Mi plan y mis ajustes.",
