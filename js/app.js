@@ -413,7 +413,7 @@ function renderOtrasHistorias(parrafos){
 /* ---------- Hitos ---------- */
 function renderHitos(d){
   const h=C.hitos(d);
-  $("hitoRow").innerHTML=C.hitosCercanos(d).map(x=>`<span class="hito ${d>=x?"on":""}" title="${x} ${x===1?"día":"días"}">${x}</span>`).join("");
+  $("hitoRow").innerHTML=C.HITOS.map(x=>`<span class="hito ${d>=x?"on":""}" title="${x} ${x===1?"día":"días"}">${x}</span>`).join("");
   /* Singular o plural según el número: "1 día", "4 días"; y el hito de 1 día se nombra "el primer hito" */
   const ultimo=h.ultimo?`Último hito: ${h.ultimo} ${h.ultimo===1?"día":"días"}. `:"";
   const faltan=h.faltan===1?"Falta 1 día":`Faltan ${h.faltan} días`;

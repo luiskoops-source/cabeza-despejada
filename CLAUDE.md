@@ -13,6 +13,7 @@ Cabeza Despejada es una app anónima de apoyo para dejar o reducir el consumo de
 - Nunca pongas en el código datos personales del dueño (nombres de familiares, montos reales, episodios). Las razones personales se cargan desde la app, no desde el código.
 
 ## Reglas de diseño (revisar en cada cambio de pantalla)
+- El progreso de la persona (días, hitos, historial) nunca se esconde ni se recorta para simplificar una pantalla.
 - Menos es más (decisión del dueño, diciembre 2026): al abrir, cada pestaña muestra solo lo esencial. Lo demás va plegado con `js/simple.js` (lista `MAPA`). Una tarjeta nueva se suma a un grupo de `MAPA`, nunca suelta en pantalla. Siempre a la vista: el botón de ganas, los teléfonos, cuándo llamar al 131 y el Modo calma.
 - Todo lo que la persona escribe o elige muestra que quedó guardado (un "Guardado", un "Listo ✓" o un resumen). Si se guarda solo, se dice.
 - Cada tarjeta tiene un solo propósito claro. Lo opcional va aparte (separado con una línea) y dice que es opcional; nunca parece un paso que falta.

@@ -2,6 +2,9 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-23-hitos", titulo:"Tus hitos, siempre completos", cambios:[
+    "En Hoy vuelven a verse todos los hitos. Lo que ya lograste no se esconde."
+  ]},
   {id:"2026-12-23-respeto", titulo:"Más cuidado con quien está leyendo", cambios:[
     "Las historias de artistas ahora se llaman \"Casos reales\": son personas, y varias murieron.",
     "La app dice \"días sin consumir\" en el contador de avances, el calendario y el dinero.",
@@ -9,7 +12,7 @@ window.NOVEDADES=[
   ]},
   {id:"2026-12-23-gorros", titulo:"Gorros de Navidad y pantallas más livianas", cambios:[
     "Hasta el 25 de diciembre, el salchicha y el cactus llevan gorro de Navidad en la portada y en el logo de Hoy.",
-    "Hoy ocupa menos: la fecha va junto al logo, se ven cinco hitos (los últimos logrados y los que siguen) y las líneas quedan más juntas.",
+    "Hoy ocupa menos: la fecha va junto al logo, y las líneas quedan más juntas.",
     "En los teléfonos de ayuda, el número y sus botones van en la misma fila. La línea de prevención del suicidio, *4141, ahora también tiene el botón Llamar.",
     "Se quitaron los puntitos del fondo navideño, que pasaban por detrás de los textos."
   ]},
