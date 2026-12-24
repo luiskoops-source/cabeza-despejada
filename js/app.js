@@ -264,7 +264,7 @@ const VOLVER=[
   {id:"contacto",t:"Borrar o bloquear el contacto",por:"Alejar la señal es lo que más ayuda los días siguientes."},
   {id:"hablar",t:"Hablar con alguien o llamar al 1412",por:"Es gratis y anónimo. Contarlo le quita fuerza a la culpa. Si aparecen ideas de hacerte daño, el *4141 atiende a toda hora."},
   {id:"separar",t:"Si hiciste algo que te avergüenza, separar lo que hiciste de quién eres",por:"La vergüenza a solas empuja a volver a consumir. Mira el hecho y qué puedes reparar, sin convertirlo en una sentencia sobre ti."},
-  {id:"bajon",t:"Si sientes que nunca vas a salir, recordar que es el bajón",por:"Después de días sin dormir, la cabeza queda sin lo que necesita para sentirse bien y todo se ve definitivo. No es la verdad sobre ti. Si antes estuviste limpio, eso sigue siendo tuyo."},
+  {id:"bajon",t:"Si sientes que nunca vas a salir, recordar que es el bajón",por:"Después de días sin dormir, la cabeza queda sin lo que necesita para sentirse bien y todo se ve definitivo. No es la verdad sobre ti. Si antes estuviste un tiempo sin consumir, eso sigue siendo tuyo."},
   {id:"anotar",t:"Anotar en Registro qué pasó antes",por:"No para culparte: para reconocer la señal la próxima vez."}
 ];
 function renderVolver(d){
@@ -779,7 +779,7 @@ function renderCal(){
   const r=C.calendario(S.events,S.day0,30,undefined,S.inicio);
   const hoy=todayStr(), esCero=k=>k===S.day0||k===S.inicio; /* el Día 0 de ahora y el primero que tuvo */
   $("cal").innerHTML=r.dias.map(d=>`<div class="${d.consumo?"no":d.antes?"antes":esCero(d.k)?"cero":d.ganas?"ganas":"ok"} ${d.k===hoy?"hoy":""}" title="${d.k}${esCero(d.k)?" · Día 0":""}${d.ganas?" · "+d.ganas+" ganas":""}${d.sueno!=null?" · durmió "+esc(d.sueno)+" h":""}">${d.dia}</div>`).join("");
-  $("calText").textContent=`${r.limpios} ${r.limpios===1?"día limpio":"días limpios"} de los últimos 30 · ${r.ganas} ganas anotadas · ${r.consumos} ${r.consumos===1?"consumo":"consumos"}.`;
+  $("calText").textContent=`${r.limpios} ${r.limpios===1?"día sin consumir":"días sin consumir"} de los últimos 30 · ${r.ganas} ganas anotadas · ${r.consumos} ${r.consumos===1?"consumo":"consumos"}.`;
 }
 
 /* ---------- Antes de salir ---------- */

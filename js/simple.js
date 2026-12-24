@@ -25,7 +25,7 @@
       ["sustList","Guía de sustancias"],
       {grupo:"Dejarlo y no recaer",temas:[["siRecaisteCard","Si recaíste"],["noRecaerCard","Aprender a no recaer"],["descubrenCard","Lo que casi todos descubren al dejarlo"],["comunidadesList","Comunidades y servicios activos"]]},
       {grupo:"Familia",temas:[["familiaCard","Familia: lo que nadie te explica"],["limitesCard","Poner límites con la familia"]]},
-      {grupo:"Historias de otras personas",temas:[["cuentanCard","Cuenta tu historia"],["forosCard","Lo que cuentan en los foros"],["artistasCard","Datos freak: artistas y sustancias"]]},
+      {grupo:"Historias de otras personas",temas:[["cuentanCard","Cuenta tu historia"],["forosCard","Lo que cuentan en los foros"],["artistasCard","Artistas y sustancias: casos reales"]]},
       {grupo:"Aprender en un minuto",temas:[["rapidoCard","En 15 segundos"],["dailyFact","Dato de hoy"],["quizQ","Pregunta del día"],["matiCard","Mati por dentro"],["aiCard","Explícame algo nuevo"]]},
       {grupo:"Biblioteca y estudios",temas:[["factList","Mi biblioteca"],["actualidadList","Lo que está pasando ahora"],["estudiosCard","Estudios y fuentes serias"]]}
     ],

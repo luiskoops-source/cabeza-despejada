@@ -87,7 +87,7 @@
      Si un artista ya sale en "No eres el único" (como Elton John), no se cuenta dos veces */
   const NO_ERES=window.NO_ERES_EL_UNICO||[];
   const yaCuenta=n=>NO_ERES.some(d=>d.t.startsWith(n));
-  const ARTISTAS_CORTOS=((window.ARTISTAS&&window.ARTISTAS.casos)||[]).filter(c=>c.s&&!yaCuenta(c.n)).map(c=>({t:c.s,f:c.f?c.f.n:"",tema:"Dato freak"}));
+  const ARTISTAS_CORTOS=((window.ARTISTAS&&window.ARTISTAS.casos)||[]).filter(c=>c.s&&!yaCuenta(c.n)).map(c=>({t:c.s,f:c.f?c.f.n:"",tema:"Un caso real"}));
   const DATOS=NO_ERES.concat(ARTISTAS_CORTOS);
   /* Nunca se repiten (pedido del dueño, 3-dic-2026): el teléfono recuerda qué datos ya mostraron (por su texto, en cd.datosVistos).
      Cuando ya salieron todos, Kay y Floy no cuentan datos (solo consejos) hasta que lleguen datos nuevos con una actualización.
@@ -109,7 +109,7 @@
   }
   /* El globo que muestra el dato: título, texto y fuente chiquita. Se llena con textContent (nunca HTML) */
   function llenarDato(globo,d){
-    /* El título dice quién lo cuenta y de qué se trata: "No eres el único" o "Dato freak" (artistas) */
+    /* El título dice quién lo cuenta y de qué se trata: "No eres el único" o "Un caso real" (artistas) */
     const b=globo.querySelector("b"); if(b&&b.dataset.quien) b.textContent=b.dataset.quien+" · "+(d.tema||"No eres el único");
     globo.querySelector("p").textContent=d.t;
     globo.querySelector("small").textContent=d.f?"Fuente: "+d.f:"";

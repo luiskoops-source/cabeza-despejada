@@ -91,7 +91,7 @@
       panel.innerHTML=`<h3>${esc(s.nombre)}, por un rato</h3><p class="small muted">${esc(s.tipo)}</p><p>${esc(s.efecto)}</p>
         <div class="mati-precio"><p class="small muted">Eso dura poco. Lo que viene después dura más.</p><button class="primary" type="button" id="matiVerCobra">Ver lo que cobra</button></div>${avisoHtml}`;
       $("matiVerCobra").addEventListener("click",()=>irA("cobra"));
-      globo(g==="depresor"?"Todo se siente lento y suave...":g==="estimulante"?"¡Me siento increíble! Por ahora.":g==="disociativo"?"Me siento lejos de mí...":g==="cannabis"?"Todo me da risa... o me da susto.":"No sé qué me tomé.");
+      globo(g==="depresor"?"Todo se siente lento. Me cuesta reaccionar.":g==="estimulante"?"Todo va muy rápido. Me cuesta parar.":g==="disociativo"?"Me siento lejos de mí...":g==="cannabis"?"Me siento raro. No sé si estoy bien.":"No sé qué me tomé.");
       estado("Por un rato");
     } else if(paso==="cobra"){
       const items=s.danos.map((d,i)=>({i,p:partir(d),z:zonasDe(d)}));
