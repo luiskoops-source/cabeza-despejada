@@ -2,6 +2,9 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-23-palabras-cuidadas", titulo:"Palabras más cuidadas en las historias", cambios:[
+    "En la historia de Mati y en \"Cuentan\" se cambiaron palabras que podían leerse con doble sentido."
+  ]},
   {id:"2026-12-23-altavoz", titulo:"Títulos sin repetir y altavoz en su lugar", cambios:[
     "Al abrir una línea, el altavoz ya no tapa el final de la primera frase.",
     "Las tarjetas ya no repiten el título de la línea que las abre."
