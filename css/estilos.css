@@ -771,3 +771,6 @@ details.aparte>.stack{margin-top:10px}
 .row:has(>#nocheCalma)>button{flex:1 1 auto}
 .row:has(>#addCrave){gap:8px}
 .row:has(>#addCrave)>button{flex:1 1 auto;padding-inline:8px}
+
+/* Lo que escribe la persona: si pega un enlace o una palabra muy larga, se corta en vez de empujar la pantalla hacia el lado */
+#reasons,#craveReasons,#aprendiLista,#craveAprendi,#calmaLista,#craveCalma,#planNowText,#pvLista,#cartasLista,#log{overflow-wrap:anywhere}

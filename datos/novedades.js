@@ -2,6 +2,10 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-25-palabras-largas", titulo:"Los textos largos ya no mueven la pantalla", cambios:[
+    "Si pegas un enlace o escribes una palabra muy larga en tus razones, notas o cartas, ahora se acomoda en varias filas. Antes empujaba la pantalla hacia el lado.",
+    "En el Modo calma, \"5-4-3-2-1\" ya no se parte en dos."
+  ]},
   {id:"2026-12-24-palabras", titulo:"Palabras más cuidadas y saludo de madrugada", cambios:[
     "En Primeros pasos y en la historia de Mati cambiamos palabras que podían leerse con doble sentido.",
     "De madrugada, Hoy saluda con \"Buenas noches\" y no con \"Buenos días\"."
