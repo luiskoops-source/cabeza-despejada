@@ -62,6 +62,12 @@ const path = require("path");
   if ((await pagina.evaluate(() => new Set([...document.querySelectorAll("[id]")].map(e => e.id)).size - document.querySelectorAll("[id]").length)) !== 0) errores.push("Hay id repetidos en la página");
   if (await pagina.evaluate(() => { const d = +document.getElementById("days").textContent; return (d >= 90 ? "3" : d >= 30 ? "2" : d >= 7 ? "1" : undefined) !== document.getElementById("heroCactus").dataset.flor; })) errores.push("La flor del cactus no corresponde a los días");
   if (await pagina.evaluate(() => [...document.querySelectorAll("use[href^='#ic-']")].some(u => !document.querySelector(u.getAttribute("href"))))) errores.push("Falta un ícono en index.html");
+  /* 1a++. Barra de arriba: escondida al inicio, aparece al bajar y abre el Modo ganas */
+  if (await pagina.isVisible("#barraGanas")) errores.push("La barra de arriba se ve sin haber bajado");
+  await pagina.evaluate(() => window.scrollTo(0, 400)); await pagina.waitForTimeout(500);
+  if (!(await pagina.isVisible("#barraGanas"))) errores.push("La barra de arriba no aparece al bajar");
+  else { await pagina.click("#barraGanas"); if (!(await pagina.isVisible("#crave"))) errores.push("Tengo ganas, en la barra de arriba, no abre el Modo ganas"); await pagina.click("#closeCrave"); }
+  await pagina.evaluate(() => window.scrollTo(0, 0)); await pagina.waitForTimeout(400);
   /* 1a. Las novedades no interrumpen en Hoy: viven plegadas en Ayuda > Acerca de, como historial de cambios */
   if (await pagina.evaluate(() => !!document.getElementById("novedades"))) errores.push("La tarjeta Qué hay de nuevo volvió a Hoy");
   if ((await pagina.evaluate(() => document.querySelectorAll("#historialCambios h3").length)) < 1) errores.push("El historial de cambios está vacío");

@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-25-listas", titulo:"El botón de ganas te acompaña", cambios:[
+    "Al bajar en cualquier pestaña, arriba queda siempre a mano \"Tengo ganas\". En Hoy también se ven tus días.",
+    "Los apartados van juntos en una sola lista, más liviana, y se abren con una flecha.",
+    "La barra de abajo marca mejor en qué pestaña estás."
+  ]},
   {id:"2026-12-25-cactus-en-hoy", titulo:"Tu cactus ahora vive en Hoy", cambios:[
     "El cactus crece con tus días junto al contador. Si lo tocas, el salchicha lo abraza y el cactus te dice algo.",
     "Una barra muestra cuánto llevas hacia el próximo hito, y abajo dice cuándo cambia tu cactus.",

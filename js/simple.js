@@ -95,13 +95,28 @@
   }
   for(const pantalla in MAPA){
     const s=document.getElementById(pantalla); if(!s) continue;
+    /* Todas las líneas de una pestaña van juntas en una sola lista, con separadores finos */
+    const lista=document.createElement("div"); lista.className="lista"; s.append(lista);
     MAPA[pantalla].forEach(x=>{
-      if(Array.isArray(x)){ const t=tema(x); if(t){ t.classList.add("suelto"); ponerDibujo(t,x[1]); s.append(t); } return; }
+      if(Array.isArray(x)){ const t=tema(x); if(t){ t.classList.add("suelto"); ponerDibujo(t,x[1]); lista.append(t); } return; }
       const g=plegable("grupo",x.grupo);
       x.temas.map(tema).filter(Boolean).forEach(t=>g.append(t));
       ponerDibujo(g,x.grupo);
-      s.append(g);
+      lista.append(g);
       if(x.grupo==="Leer algo hoy") marcarNuevo(g);
     });
   }
+  /* Barra de arriba: se muestra cuando el título de la pestaña ya quedó atrás. inert la saca del teclado y del lector mientras no se ve */
+  const barra=document.getElementById("barraTitulo"), texto=document.getElementById("barraTexto");
+  function mirarBarra(){
+    const pestana=document.querySelector('.tabs [aria-selected="true"]'), dias=document.getElementById("days"), palabra=document.getElementById("daysLabel");
+    const ver=window.scrollY>140;
+    barra.classList.toggle("ver",ver); barra.inert=!ver;
+    if(!ver||!pestana) return;
+    texto.textContent=pestana.dataset.tab==="hoy"?`${dias.textContent} ${palabra.textContent}`:pestana.textContent.trim();
+  }
+  document.getElementById("barraGanas").onclick=()=>document.getElementById("openCrave").click();
+  window.addEventListener("scroll",mirarBarra,{passive:true});
+  document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.addEventListener("click",()=>setTimeout(mirarBarra,0)));
+  mirarBarra();
 })();

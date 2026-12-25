@@ -64,6 +64,8 @@
   <p class="portada-frase">El cactus pincha. La paciencia abraza.</p>
 </div>
 <!-- ESTRUCTURA: cada <section class="screen"> es una pestaña. La barra de abajo (<nav class="tabs">) las muestra u oculta. -->
+<!-- Barra de arriba: aparece al bajar, dice dónde estás y deja el botón de ganas siempre a mano (js/simple.js) -->
+<div class="barra-titulo" id="barraTitulo" inert><div><b id="barraTexto">Hoy</b><button class="warm" id="barraGanas" type="button">Tengo ganas</button></div></div>
 <main class="wrap">
 
 <!-- HOY -->
@@ -205,7 +207,7 @@
   <div class="card" id="tour" hidden>
     <div class="row" style="justify-content:space-between"><p class="eyebrow">Primeros pasos</p><button class="ghost small" id="tourOk">Entendido</button></div>
     <p class="small">Cuando lleguen las ganas, toca <b>Tengo ganas de consumir</b>. Eso es lo principal.</p>
-    <p class="small muted">Lo demás está guardado en apartados con un <b>+</b>. Ábrelos solo si los necesitas.</p>
+    <p class="small muted">Lo demás está guardado en apartados con una <b>flecha</b>. Ábrelos solo si los necesitas.</p>
   </div>
   <!-- Para este momento: las tres herramientas en una fila compacta (estilo en css/estilos.css, .herramientas) -->
   <div class="herramientas" role="group" aria-labelledby="herramientasTitulo">

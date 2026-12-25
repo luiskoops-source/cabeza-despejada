@@ -3,8 +3,11 @@
 Quien abre esta app puede estar con ganas, con miedo o sin dormir. El diseño existe para una cosa: que encuentre ayuda sin esfuerzo y no falle al tocar.
 
 ## Qué guías usamos
-- **Base: Material Design 3 (Google).** La app se instala en Android y se publicará en Google Play. De ahí salen los pasos de 4 px, los tamaños de letra y el toque mínimo de 48 px.
-- **Orden de la información: Human Interface Guidelines (Apple).** Lo más importante arriba, lo relacionado junto y lo demás plegado.
+Google y Apple juntos, cada uno en lo suyo (decisión del dueño):
+
+- **De Material Design 3 (Google):** los pasos de 4 px, los tamaños de letra, el toque mínimo de 48 px, la pastilla detrás del ícono activo y el velo al tocar.
+- **De Human Interface Guidelines (Apple):** las listas agrupadas con separador que parte en el texto, la flecha para abrir, las barras traslúcidas, el título que aparece arriba al bajar y el orden de la información.
+- **Si se contradicen,** gana la opción más fácil de tocar y de leer.
 - **No mezclamos más sistemas.** Fluent, Carbon, Atlassian y Ant Design están pensados sobre todo para programas de trabajo y tablas de datos.
 
 La identidad es propia: fondo crema, sombra corta tipo sticker, Kay, Floy y el cactus. Las guías ordenan medidas; no cambian colores, dibujos ni textos.

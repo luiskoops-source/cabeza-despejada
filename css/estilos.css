@@ -296,18 +296,19 @@ details summary{cursor:pointer;font-weight:600}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>.card{border:0;border-top:1.5px solid var(--line);border-radius:0 0 var(--esq-16) var(--esq-16);box-shadow:none}
 /* Vista simple (js/simple.js): .grupo junta varios temas bajo una línea; .tema guarda una tarjeta; .suelto es un tema sin grupo */
-.grupo,.tema.suelto{border:1.5px solid var(--line);border-radius:var(--esq-16);background:var(--surface);box-shadow:var(--sombra)}
+.grupo,.tema.suelto{background:var(--surface)}
 .grupo>summary,.tema>summary{padding:var(--esp-12) var(--esp-16);font-weight:700;font-family:var(--display);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--esp-12);cursor:pointer}
 .grupo>summary::-webkit-details-marker,.tema>summary::-webkit-details-marker{display:none}
-.grupo>summary::after,.tema>summary::after{content:"+";color:var(--accent);font-size:var(--letra-20);font-weight:800;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;line-height:1;flex:none}
-.grupo[open]>summary::after,.tema[open]>summary::after{content:"–"}
+/* Flecha: apunta abajo cerrada y arriba abierta */
+.grupo>summary::after,.tema>summary::after{content:"";width:9px;height:9px;margin:0 var(--esp-8);border-right:2.2px solid var(--muted);border-bottom:2.2px solid var(--muted);transform:translateY(-3px) rotate(45deg);transition:transform .25s ease;flex:none}
+.grupo[open]>summary::after,.tema[open]>summary::after{transform:translateY(3px) rotate(225deg)}
 .grupo>.tema{border-top:1.5px solid var(--line)}
 .grupo>.tema>summary{padding-left:var(--esp-24);font-weight:600;font-size:.97em}
 .tema>.card{border:0;border-top:1.5px solid var(--line);border-radius:0 0 var(--esq-16) var(--esq-16);box-shadow:none}
 /* Si el título de la tarjeta está escondido por repetido, lo que sigue le deja espacio al botón de escuchar */
 .tema>.con-leer>.leer+[hidden]+*,.tema #quizQ{padding-right:40px}
 /* Antes de marcar el Día 0: solo la bienvenida y el botón de ganas */
-.sin-empezar #s-hoy>.hero,.sin-empezar #pledgeBtn,.sin-empezar #reiniciarHoy,.sin-empezar #s-hoy>.grupo,.sin-empezar #s-hoy>.tema{display:none}
+.sin-empezar #s-hoy>.hero,.sin-empezar #pledgeBtn,.sin-empezar #reiniciarHoy,.sin-empezar #s-hoy>.lista,.sin-empezar .barra-titulo{display:none}
 
 /* Primeros auxilios */
 .pa{border:1px solid var(--line);border-radius:var(--esq-12);padding:var(--esp-12)}
@@ -755,8 +756,6 @@ details.aparte>.stack{margin-top:var(--esp-12)}
   --boton:#33261f; --boton-borde:#6b5530; --boton-sombra:#0c0a07;
   --oro:#e6bf5c; --ganas:#e6bf5c; --ganas-ink:#2a1a0c }
 /* Detalles dorados: la pestaña activa lleva una rayita dorada y las tarjetas un borde un poco más cálido */
-:root[data-fiestas] .tabs{border-top:2px solid var(--oro)}
-:root[data-fiestas] .tabs button[aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--oro)}
 :root[data-fiestas] .hero{box-shadow:var(--sombra-hero),inset 0 0 0 2px color-mix(in srgb,var(--oro) 55%,transparent)}
 
 /* ---------- Más simple (diciembre 2026) ---------- */
@@ -767,7 +766,6 @@ details.aparte>.stack{margin-top:var(--esp-12)}
 .leer{background:transparent;border-color:transparent;opacity:.7}
 /* Las líneas plegadas quedan más juntas entre sí: se leen como una lista */
 .screen{gap:var(--esp-16)}
-.screen>details+details{margin-top:-6px}
 /* Teléfonos: arriba para qué es, abajo el número con sus botones en la misma fila */
 .contact{gap:var(--esp-8) var(--esp-8);padding:var(--esp-12) var(--esp-12)}
 .contact>div:first-child:has(>b){display:contents}
@@ -850,3 +848,41 @@ label:has(>input[type="checkbox"]){display:inline-flex;align-items:center;gap:va
 .hero-num{gap:var(--esp-8)}
 /* Con tres o más cifras, "días" baja una fila para no chocar con el cactus */
 .hero-num.largo{flex-direction:column;gap:0}
+
+/* ---------- Apple y Google juntos (25 de diciembre de 2026, ver DESIGN.md) ---------- */
+/* Apple: lista agrupada. Una sola caja; el separador parte donde empieza el texto, no en el borde */
+.lista{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--esq-16);box-shadow:var(--sombra);overflow:hidden}
+.lista>details{position:relative}
+.lista>details:not([hidden])~details::before{content:"";position:absolute;top:0;left:60px;right:0;height:1px;background:var(--line)}
+.lista summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:var(--esq-12)}
+.grupo>.tema>summary{padding-left:60px;padding-right:var(--esp-12);font-size:var(--letra-15)}
+.grupo>.tema{border-top:0;position:relative}
+.grupo>.tema::before{content:"";position:absolute;top:0;left:60px;right:0;height:1px;background:var(--line)}
+.tema>.card{border-top:1px solid var(--line)}
+.lista .tema>.card{border-radius:0}
+/* Apple: barras traslúcidas. Lo de atrás se adivina, y la barra se siente liviana. Si el teléfono no puede, queda sólida */
+.barra-titulo{position:fixed;left:0;right:0;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(var(--esp-4) + env(safe-area-inset-top,0px)) var(--esp-16) var(--esp-4);transform:translateY(-100%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+.barra-titulo.ver{transform:none;visibility:visible}
+.barra-titulo>div{max-width:688px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--esp-12)}
+.barra-titulo b{font-family:var(--display);font-size:var(--letra-18)}
+.barra-titulo button.warm{width:auto;font-size:var(--letra-15);padding:var(--esp-8) var(--esp-16);border-radius:var(--esq-total);box-shadow:none}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (color:color-mix(in srgb,red,blue)){
+  .barra-titulo,.tabs{background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+}
+@media (prefers-reduced-transparency:reduce){ .barra-titulo,.tabs{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none} }
+html{scroll-padding-top:72px}
+.tabs{border-top-width:1px}
+/* Google: la pestaña activa se marca con una pastilla detrás del ícono, que crece desde el centro */
+.tabs button,.tabs button[aria-selected="true"]{background:transparent}
+.tabs button span.i{position:relative;display:grid;place-items:center;width:60px;height:32px}
+.tabs button span.i::before{content:"";position:absolute;inset:0;border-radius:var(--esq-total);background:var(--accent-soft);transform:scaleX(.4);opacity:0;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .15s}
+.tabs button[aria-selected="true"] span.i::before{transform:none;opacity:1}
+.tabs button span.i .ic{position:relative}
+.tabs button{padding:var(--esp-4) 0;gap:var(--esp-2)}
+.tabs button[aria-selected="true"]{font-weight:700}
+/* Google: lo que se toca responde con un velo del color del texto */
+.lista summary{transition:background-color .15s}
+.lista summary:active,.herramienta:active{opacity:1;background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}
+/* Al abrir, el contenido entra suave en vez de aparecer de golpe */
+@media (prefers-reduced-motion:no-preference){ .lista details[open]>:not(summary){animation:aparece .25s ease-out} }
+@media (prefers-reduced-motion:reduce){ .barra-titulo,.tabs button span.i::before,.lista summary::after{transition:none} }
