@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-25-orden", titulo:"Más fácil de leer y de tocar", cambios:[
+    "Todos los botones, campos y casillas son más grandes. En las casillas también se puede tocar la frase completa.",
+    "Los textos más pequeños crecieron, y los espacios entre las cosas ahora son parejos en toda la app.",
+    "En Ayuda se lee mejor para qué es cada número de teléfono."
+  ]},
   {id:"2026-12-25-palabras-largas", titulo:"Los textos largos ya no mueven la pantalla", cambios:[
     "Si pegas un enlace o escribes una palabra muy larga en tus razones, notas o cartas, ahora se acomoda en varias filas. Antes empujaba la pantalla hacia el lado.",
     "En el Modo calma, \"5-4-3-2-1\" ya no se parte en dos."

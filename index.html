@@ -58,7 +58,7 @@
       </label>
     </div>
     <!-- Por restricciones legales la app es para mayores de 18 años -->
-    <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="welcomeEdad" style="width:auto;margin-top:3px"> Tengo 18 años o más.</label>
+    <label class="small" style="display:flex;gap:var(--esp-8);align-items:center;margin:var(--esp-8) 0"><input type="checkbox" id="welcomeEdad" > Tengo 18 años o más.</label>
     <div class="row">
       <label class="f">Mi último consumo<input type="date" id="welcomeDay0"></label>
       <label class="f">Hora (opcional)<input type="time" id="welcomeHora"></label>
@@ -324,7 +324,7 @@
     </div>
     <details>
       <summary class="small">Cómo se calcula (edítalo con tus números)</summary>
-      <div class="stack" style="margin-top:8px">
+      <div class="stack" style="margin-top:var(--esp-8)">
         <div class="row">
           <label class="f">Gasto por semana cuando consumía (CLP)<input type="number" id="spendWeek" min="0" step="1000"></label>
           <label class="f">Mi sueldo líquido mensual (CLP, opcional)<input type="number" id="salary" min="0" step="10000"></label>
@@ -343,31 +343,31 @@
     <textarea id="planText" aria-label="Mi plan para la hora difícil" placeholder="Ej: a esa hora me ducho, pongo una serie y dejo el celular en la cocina"></textarea>
     <div class="row"><button class="primary" id="savePlan">Guardar plan</button></div>
     <!-- Hora de salida: con esto, Hoy muestra la tarjeta "Tu hora de salida" (ver más arriba, #salidaCard) -->
-    <p class="eyebrow" style="margin-top:14px">Mi hora de salida</p>
+    <p class="eyebrow" style="margin-top:var(--esp-16)">Mi hora de salida</p>
     <p class="small muted">¿A qué hora sales del trabajo o de clases? Desde una hora antes, Hoy te muestra una tarjeta corta para ordenar la vuelta a casa. Los viernes te recuerda que es viernes.</p>
     <div class="row"><input type="time" id="salidaHora" aria-label="Mi hora de salida"><button class="ghost" type="button" id="salidaQuitar">Quitar</button></div>
-    <div class="row small" id="salidaDias" style="gap:10px;margin-top:6px">
-      <label><input type="checkbox" data-dia="1" style="width:auto"> Lu</label>
-      <label><input type="checkbox" data-dia="2" style="width:auto"> Ma</label>
-      <label><input type="checkbox" data-dia="3" style="width:auto"> Mi</label>
-      <label><input type="checkbox" data-dia="4" style="width:auto"> Ju</label>
-      <label><input type="checkbox" data-dia="5" style="width:auto"> Vi</label>
-      <label><input type="checkbox" data-dia="6" style="width:auto"> Sá</label>
-      <label><input type="checkbox" data-dia="0" style="width:auto"> Do</label>
+    <div class="row small" id="salidaDias" style="gap:var(--esp-12);margin-top:var(--esp-8)">
+      <label><input type="checkbox" data-dia="1"> Lu</label>
+      <label><input type="checkbox" data-dia="2"> Ma</label>
+      <label><input type="checkbox" data-dia="3"> Mi</label>
+      <label><input type="checkbox" data-dia="4"> Ju</label>
+      <label><input type="checkbox" data-dia="5"> Vi</label>
+      <label><input type="checkbox" data-dia="6"> Sá</label>
+      <label><input type="checkbox" data-dia="0"> Do</label>
     </div>
     <!-- Muestra que la hora y los días quedaron guardados (los días se guardan solos al marcarlos) -->
     <p class="small muted" id="salidaResumen" role="status"></p>
     <!-- Aviso de los viernes: igual que el recordatorio diario, pero se repite solo los viernes. Lleva a la tarjeta "Mi plan de viernes" (#planViernesCard) -->
-    <p class="eyebrow" style="margin-top:14px">Aviso de los viernes</p>
+    <p class="eyebrow" style="margin-top:var(--esp-16)">Aviso de los viernes</p>
     <p class="small muted">Tu calendario te avisará todos los viernes a esta hora, aunque la app esté cerrada, para que mires tu plan de viernes. El aviso dice solo "Tu plan de viernes".</p>
     <div class="row"><input type="time" id="avisoViernesHora" aria-label="Hora del aviso de los viernes"><button id="avisoViernes" type="button">Agregar a mi calendario</button></div>
-    <div class="row" style="margin-top:8px"><button id="avisoViernesGoogle" type="button">Abrir en Google Calendar</button></div>
+    <div class="row" style="margin-top:var(--esp-8)"><button id="avisoViernesGoogle" type="button">Abrir en Google Calendar</button></div>
     <p class="small" id="avisoViernesMsg" role="status"></p>
     <!-- Recordatorio diario: descarga un archivo de calendario; el calendario del teléfono hace sonar la alarma aunque la app esté cerrada -->
-    <p class="eyebrow" style="margin-top:14px">Recordatorio diario</p>
+    <p class="eyebrow" style="margin-top:var(--esp-16)">Recordatorio diario</p>
     <p class="small muted">Tu calendario te avisará todos los días a esta hora, aunque la app esté cerrada. El aviso dice solo "Un momento para ti", sin nada sobre consumo, porque si tu calendario se sincroniza con tu cuenta, el evento queda guardado ahí.</p>
     <div class="row"><input type="time" id="recHora" aria-label="Hora del recordatorio"><button id="recordatorio" type="button">Agregar a mi calendario</button></div>
-    <div class="row" style="margin-top:8px"><button id="recGoogle" type="button">Abrir en Google Calendar</button></div>
+    <div class="row" style="margin-top:var(--esp-8)"><button id="recGoogle" type="button">Abrir en Google Calendar</button></div>
     <p class="small muted">¿Usas Google Calendar en Android? Usa este segundo botón: ese calendario no abre el archivo del primero.</p>
     <p class="small" id="recMsg" role="status"></p>
   </div>
@@ -419,7 +419,7 @@
       <label class="f">Apariencia<select id="cfgTema"><option value="auto">Como el teléfono</option><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select></label>
       <label class="f">Reloj del Modo ganas (minutos)<input type="number" id="cfgGanas" min="5" max="60"></label>
     </div>
-    <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="cfgSalchicha" style="width:auto"> Que Kay y Floy, los salchichas, aparezcan de visita (paseos y consejos)</label>
+    <label class="small" style="display:flex;gap:var(--esp-8);align-items:center;margin:var(--esp-8) 0"><input type="checkbox" id="cfgSalchicha"> Que Kay y Floy, los salchichas, aparezcan de visita (paseos y consejos)</label>
     <div class="row"><button class="primary" id="saveConfig">Guardar</button></div>
   </div>
   </details>
@@ -477,7 +477,7 @@
       <p class="small">Los medicamentos de farmacia traen un código grabado. Escríbelo tal como se ve y lo buscamos en Drugs.com, un buscador de pastillas de Estados Unidos.</p>
       <p class="small"><b>Ojo:</b> hay pastillas falsificadas que copian el código, la forma y el color, y pueden traer otra cosa, como fentanilo. Si no viene de una farmacia, el resultado dice qué sería <b>si fuera original</b>, no qué es.</p>
       <div class="row"><input id="pastillaCodigo" maxlength="20" autocomplete="off" autocapitalize="characters" aria-label="Código grabado en la pastilla" placeholder="Ej: M 367"><button id="pastillaBuscar" type="button">Buscar</button></div>
-      <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="pastillaTraducir" style="width:auto" checked> Traducir al español (con el traductor de Google)</label>
+      <label class="small" style="display:flex;gap:var(--esp-8);align-items:center;margin:var(--esp-8) 0"><input type="checkbox" id="pastillaTraducir" checked> Traducir al español (con el traductor de Google)</label>
       <!-- El permiso: antes de abrir, se dice qué se envía y a quién -->
       <div id="pastillaPermiso" hidden>
         <p class="small" id="pastillaAviso"></p>
@@ -491,11 +491,11 @@
     <p class="small muted">Para cuidar, no para juzgar. Saber qué consumió alguien es lo primero que pregunta el 131 y lo que decide qué hacer si se pone mal. Toca una sustancia y mira las señales en el cuerpo y en la conducta.</p>
     <div class="row" id="senChips"></div>
     <div id="senOut" hidden></div>
-    <details style="margin-top:6px">
+    <details style="margin-top:var(--esp-8)">
       <summary class="small"><b>Por qué la misma droga le pega distinto a cada persona</b></summary>
-      <p class="small muted" style="margin-top:8px">Con marihuana, una persona es un ser de paz y otra se pone paranoica. Con alcohol, uno se ríe y otro pelea. No es que la sustancia sea distinta: es que cambian estas ocho cosas.</p>
-      <div class="stack" id="factoresList" style="margin-top:8px"></div>
-      <p class="small" style="margin-top:8px"><b>Lo práctico:</b> mira a la persona, no a la sustancia. Las señales de alarma (no despierta, respira lento, dolor en el pecho, calor extremo, convulsiones) son las mismas para todos, consuma lo que consuma.</p>
+      <p class="small muted" style="margin-top:var(--esp-8)">Con marihuana, una persona es un ser de paz y otra se pone paranoica. Con alcohol, uno se ríe y otro pelea. No es que la sustancia sea distinta: es que cambian estas ocho cosas.</p>
+      <div class="stack" id="factoresList" style="margin-top:var(--esp-8)"></div>
+      <p class="small" style="margin-top:var(--esp-8)"><b>Lo práctico:</b> mira a la persona, no a la sustancia. Las señales de alarma (no despierta, respira lento, dolor en el pecho, calor extremo, convulsiones) son las mismas para todos, consuma lo que consuma.</p>
     </details>
   </div>
 
@@ -752,7 +752,7 @@
   <div class="card">
     <p class="eyebrow">Últimos 30 días</p>
     <div class="cal" id="cal"></div>
-    <div class="row small muted" style="gap:14px"><span><i class="dot ok"></i> sin consumo</span><span><i class="dot ganas"></i> con ganas</span><span><i class="dot no"></i> consumo</span><span><i class="dot cero"></i> Día 0</span><span><i class="dot antes"></i> antes del Día 0</span></div>
+    <div class="row small muted" style="gap:var(--esp-16)"><span><i class="dot ok"></i> sin consumo</span><span><i class="dot ganas"></i> con ganas</span><span><i class="dot no"></i> consumo</span><span><i class="dot cero"></i> Día 0</span><span><i class="dot antes"></i> antes del Día 0</span></div>
     <p class="small muted">Los días rojos son púas del cactus. Los demás son días de paciencia, y cada uno cuenta aunque haya púas entre medio.</p>
     <p class="small" id="calText"></p>
   </div>
@@ -827,12 +827,12 @@
     <p class="small muted" id="ultimaCopia"></p>
     <details>
       <summary class="small">¿No te deja elegir el archivo? Pega el texto de la copia</summary>
-      <textarea id="textoCopia" aria-label="Texto de la copia a recuperar" placeholder="Pega aquí el texto de tu copia" style="margin-top:8px"></textarea>
-      <div class="row" style="margin-top:8px"><button id="restaurarTexto">Restaurar desde el texto</button></div>
+      <textarea id="textoCopia" aria-label="Texto de la copia a recuperar" placeholder="Pega aquí el texto de tu copia" style="margin-top:var(--esp-8)"></textarea>
+      <div class="row" style="margin-top:var(--esp-8)"><button id="restaurarTexto">Restaurar desde el texto</button></div>
     </details>
     <p class="small" id="copiaMsg" role="status"></p>
 
-    <h3 style="margin-top:8px">Respaldo automático cifrado</h3>
+    <h3 style="margin-top:var(--esp-8)">Respaldo automático cifrado</h3>
     <div id="nubeProxima">
       <p class="small muted">Próximamente: tu historial se respaldará solo en la nube, cifrado en tu teléfono con un código secreto que solo tú tienes. Nadie más podrá leerlo, ni siquiera quien hizo la app.</p>
     </div>
@@ -873,7 +873,7 @@
   </div>
   <div class="card">
     <div class="contact"><div><div class="eyebrow">SENDA, gratis, anónimo, 24 horas</div><b>1412</b></div><button data-copy="1412">Copiar</button></div>
-    <div class="contact"><div><div class="eyebrow">Chat 1412, también fin de semana, 8 a 20 h</div><a href="https://www.senda.gob.cl" target="_blank" rel="noopener">senda.gob.cl</a></div></div>
+    <div class="contact"><div><div class="eyebrow">Chat 1412, también fin de semana, 8 a 20&nbsp;h</div><a href="https://www.senda.gob.cl" target="_blank" rel="noopener">senda.gob.cl</a></div></div>
     <div class="contact"><div><div class="eyebrow">Si piensas en hacerte daño o en no seguir: Línea de Prevención del Suicidio, gratis, 24 horas</div><b>*4141</b></div><button data-copy="*4141">Copiar</button></div>
     <div class="contact"><div><div class="eyebrow">Emergencia médica (dolor al pecho, no puedes respirar)</div><b>131</b></div><button data-copy="131">Copiar</button></div>
     <div class="contact"><div><div class="eyebrow">Salud Responde, Minsal, 24 horas</div><b>600 360 7777</b></div><button data-copy="6003607777">Copiar</button></div>
@@ -951,7 +951,7 @@
   <div class="card" id="psicosisCard">
     <h2>Psicosis por sustancias: lo que hay que saber</h2>
     <details><summary class="small"><b>Qué es y cómo se siente</b></summary>
-      <ul class="small" style="margin-top:8px">
+      <ul class="small" style="margin-top:var(--esp-8)">
         <li>Es cuando el cerebro, sobrecargado de dopamina y sin descanso, empieza a dar importancia a cosas que no la tienen: ruidos que parecen voces, miradas que parecen amenazas, coincidencias que parecen complots.</li>
         <li>Se siente completamente real. Esa es la trampa: desde adentro no parece un efecto, parece la verdad.</li>
         <li>Lo producen sobre todo la cocaína, la pasta base, las anfetaminas y la metanfetamina, la marihuana potente en personas sensibles, y cualquiera de ellas sumada a dos o tres noches sin dormir.</li>
@@ -959,7 +959,7 @@
       </ul>
     </details>
     <details><summary class="small"><b>Si te pasa a ti</b></summary>
-      <ol class="small" style="margin-top:8px">
+      <ol class="small" style="margin-top:var(--esp-8)">
         <li>Repítete esto, aunque no lo creas del todo: "es la sustancia y la falta de sueño; va a pasar".</li>
         <li>Quédate en un lugar conocido y seguro, con luz suave. No salgas a la calle a "comprobar" nada.</li>
         <li>No tomes nada más: ni más sustancia, ni alcohol para bajar, ni pastillas que no sean tuyas.</li>
@@ -970,7 +970,7 @@
       </ol>
     </details>
     <details><summary class="small"><b>Si le pasa a alguien contigo</b></summary>
-      <ul class="small" style="margin-top:8px">
+      <ul class="small" style="margin-top:var(--esp-8)">
         <li>Habla bajo y lento. No discutas lo que cree ni le digas "no es real": dile que estás ahí y que lo vas a acompañar.</li>
         <li>Menos luz, menos ruido, menos gente, sin pantallas.</li>
         <li>No lo acorrales ni lo sujetes. Deja una salida libre para los dos.</li>
@@ -979,7 +979,7 @@
       </ul>
     </details>
     <details><summary class="small"><b>Cuándo es emergencia</b></summary>
-      <ul class="small" style="margin-top:8px">
+      <ul class="small" style="margin-top:var(--esp-8)">
         <li>Piensa en hacerse daño o en hacérselo a otros.</li>
         <li>Agitación extrema que no baja, o quiere salir a la calle en ese estado.</li>
         <li>Junto con dolor en el pecho, convulsiones, fiebre o dificultad para respirar.</li>
@@ -987,7 +987,7 @@
       </ul>
     </details>
     <details><summary class="small"><b>Después: lo que nadie te dice</b></summary>
-      <ul class="small" style="margin-top:8px">
+      <ul class="small" style="margin-top:var(--esp-8)">
         <li>Cada episodio hace que el siguiente llegue más fácil y más rápido. Se llama sensibilización. Por eso lo que antes requería tres días, después pasa en horas.</li>
         <li>En una parte de las personas, los episodios repetidos terminan en un trastorno psicótico que ya no depende de la sustancia. No es la mayoría, pero no se sabe de antemano quién.</li>
         <li>Si te pasó más de una vez, es una señal importante: pide hora con un médico o psiquiatra. Decírselo no es confesar un delito; es darle la información que necesita para ayudarte. Un psiquiatra oye esto todas las semanas.</li>
@@ -1045,12 +1045,12 @@
     <!-- Historial de cambios: todas las novedades, plegadas (el texto está en datos/novedades.js). Ya no interrumpen en Hoy. -->
     <details>
       <summary class="small">Historial de cambios</summary>
-      <div id="historialCambios" style="margin-top:8px"></div>
+      <div id="historialCambios" style="margin-top:var(--esp-8)"></div>
     </details>
     <details>
       <summary class="small">Política de privacidad</summary>
       <!-- La misma lista que en privacidad.html: si cambias una, cambia la otra -->
-      <ul class="small" style="margin-top:8px">
+      <ul class="small" style="margin-top:var(--esp-8)">
         <li><b>No pedimos datos.</b> No hay registro, nombre, correo ni teléfono.</li>
         <li><b>Todo queda en tu aparato.</b> Lo que anotas se guarda solo en el navegador de tu celular o computador. Nada sale de ahí, salvo en estos casos, que solo ocurren si tú los eliges:
           <ul>
@@ -1265,7 +1265,7 @@
     </div>
     <div class="card">
       <p class="eyebrow">¿Qué sientes ahora?</p>
-      <div class="row" id="discusionSentir" style="gap:8px"></div>
+      <div class="row" id="discusionSentir" style="gap:var(--esp-8)"></div>
       <p class="small" id="discusionRespuesta" role="status" aria-live="polite"></p>
     </div>
     <div class="card">
@@ -1324,7 +1324,7 @@
     <p style="text-align:center" id="ratoFrase" role="status" aria-live="polite"></p>
     <div class="row" style="justify-content:center">
       <button class="primary" id="ratoEmpezar" type="button">Empezar</button>
-      <label class="small" style="display:flex;gap:6px;align-items:center">Minutos
+      <label class="small" style="display:flex;gap:var(--esp-8);align-items:center">Minutos
         <select id="ratoMinutos" style="width:auto"><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="15">15</option></select>
       </label>
     </div>
@@ -1336,7 +1336,7 @@
       <p class="small muted" id="ratoRespuesta" role="status" aria-live="polite"></p>
     </div>
 
-    <div class="stack" style="margin-top:12px">
+    <div class="stack" style="margin-top:var(--esp-12)">
       <details class="acompanar" open>
         <summary><b>Por qué practicar esto</b></summary>
         <ul class="small">
@@ -1362,7 +1362,7 @@
     </div>
     <h1 id="respiraTitulo">Respira conmigo</h1>
     <!-- Cinco ejercicios: 4-7-8, Cortar la tos y tres de la terapia de tos (Olfatea y sopla, Antes de hablar, Bajar los nervios). El título de arriba y este texto cambian según el elegido (js/respira.js) -->
-    <label class="small" style="display:flex;gap:6px;align-items:center">Ejercicio
+    <label class="small" style="display:flex;gap:var(--esp-8);align-items:center">Ejercicio
       <select id="respiraEjercicio" style="width:auto"><option value="478">Respiración 4-7-8</option><option value="tos">Cortar la tos</option><option value="olfatea">Olfatea y sopla</option><option value="hablar">Antes de hablar</option><option value="nervios">Bajar los nervios (5 min)</option><option value="pranayama">Pranayama suave (5 min)</option></select>
     </label>
     <p class="muted" id="respiraIntro">Inhala por la nariz en <b>4</b>, sostén el aire <b>7</b> y bótalo lento por la boca en <b>8</b>. Botar el aire más lento de lo que entra es lo que calma: le avisa al cuerpo que puede bajar la guardia.</p>
@@ -1401,19 +1401,19 @@
     <p class="small" style="text-align:center" id="respiraVuelta" role="status" aria-live="polite">Cuatro vueltas toman poco más de un minuto.</p>
     <div class="row" style="justify-content:center">
       <button class="primary" id="respiraEmpezar" type="button">Empezar</button>
-      <label class="small" style="display:flex;gap:6px;align-items:center">Vueltas
+      <label class="small" style="display:flex;gap:var(--esp-8);align-items:center">Vueltas
         <select id="respiraVueltas" style="width:auto"><option value="4">4</option><option value="8">8</option></select>
       </label>
     </div>
-    <div class="row small" style="justify-content:center;gap:16px;margin-top:6px">
-      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="respiraSonido" style="width:auto"> Sonido suave</label>
-      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="respiraVibrar" style="width:auto"> Vibrar al cambiar</label>
-      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="respiraVoz" style="width:auto"> Guía con voz</label>
+    <div class="row small" style="justify-content:center;gap:0 var(--esp-16)">
+      <label style="display:flex;gap:var(--esp-8);align-items:center"><input type="checkbox" id="respiraSonido"> Sonido suave</label>
+      <label style="display:flex;gap:var(--esp-8);align-items:center"><input type="checkbox" id="respiraVibrar"> Vibrar al cambiar</label>
+      <label style="display:flex;gap:var(--esp-8);align-items:center"><input type="checkbox" id="respiraVoz"> Guía con voz</label>
     </div>
     <!-- Elegir la voz: aparece solo con "Guía con voz" activada (js/respira.js) -->
-    <div class="stack small" id="respiraVozOpciones" style="margin-top:8px" hidden>
-      <div class="row" style="justify-content:center;gap:8px">
-        <label style="display:flex;gap:6px;align-items:center">Voz
+    <div class="stack small" id="respiraVozOpciones" style="margin-top:var(--esp-8)" hidden>
+      <div class="row" style="justify-content:center;gap:var(--esp-8)">
+        <label style="display:flex;gap:var(--esp-8);align-items:center">Voz
           <select id="respiraVozElegida" style="width:auto;max-width:220px"><option value="">Automática (la más natural)</option></select>
         </label>
         <button class="ghost small" id="respiraVozProbar" type="button">Probar</button>
@@ -1422,7 +1422,7 @@
     </div>
     <p class="small muted" style="text-align:center">Con la vibración o la voz puedes hacerlo con los ojos cerrados.</p>
 
-    <div class="stack" style="margin-top:12px">
+    <div class="stack" style="margin-top:var(--esp-12)">
       <details class="acompanar" open>
         <summary><b>Para qué sirve</b></summary>
         <ul class="small">

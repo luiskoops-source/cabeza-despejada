@@ -39,6 +39,22 @@ const path = require("path");
   /* Para lo que sigue, se abren todas las líneas: así cada prueba puede tocar su tarjeta */
   const abrirTodo = () => pagina.evaluate(() => document.querySelectorAll("details.grupo, details.tema").forEach(d => { d.open = true; }));
   await abrirTodo();
+  /* 1a-. Diseño (DESIGN.md): a 360 px nada se sale hacia el lado y lo que se toca mide 48 px. Las pastillas (.chip) se ven de 40 y responden en 48 */
+  await pagina.setViewportSize({ width: 360, height: 780 });
+  for (const t of ["hoy", "noche", "saber", "registro", "ayuda"]) {
+    await pagina.click(`[data-tab="${t}"]`);
+    const r = await pagina.evaluate(() => {
+      const chicos = [...document.querySelectorAll(".screen.active button, .screen.active select, .screen.active summary, .screen.active a.boton, .screen.active a.llamar")].filter(e => {
+        const c = e.getBoundingClientRect(), minimo = e.classList.contains("chip") ? 40 : 48;
+        return e.checkVisibility() && c.width && (c.height < minimo - .5 || c.width < (e.matches(".chip,.logo-boton") ? 40 : 48) - .5) && !e.classList.contains("logo-boton");
+      }).map(e => (e.id || e.className || e.tagName) + " «" + e.textContent.trim().slice(0, 25) + "»");
+      return { chicos: [...new Set(chicos)].slice(0, 8), sobra: document.documentElement.scrollWidth - innerWidth };
+    });
+    if (r.chicos.length) errores.push(`Diseño: en ${t} hay cosas muy pequeñas para tocar: ${r.chicos.join(", ")}`);
+    if (r.sobra > 0) errores.push(`Diseño: ${t} se sale ${r.sobra} px hacia el lado`);
+  }
+  await pagina.setViewportSize({ width: 400, height: 860 });
+  await pagina.click('[data-tab="hoy"]');
   /* 1a. Las novedades no interrumpen en Hoy: viven plegadas en Ayuda > Acerca de, como historial de cambios */
   if (await pagina.evaluate(() => !!document.getElementById("novedades"))) errores.push("La tarjeta Qué hay de nuevo volvió a Hoy");
   if ((await pagina.evaluate(() => document.querySelectorAll("#historialCambios h3").length)) < 1) errores.push("El historial de cambios está vacío");

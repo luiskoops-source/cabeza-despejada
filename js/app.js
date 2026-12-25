@@ -767,7 +767,7 @@ function renderSenales(){
       <div class="row" style="justify-content:space-between"><b>${esc(s.nombre)}</b><span class="small muted">mirar sin preguntar</span></div>
       <div><b class="small">En el cuerpo</b><ul class="small">${s.cuerpo.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
       <div><b class="small">En la conducta</b><ul class="small">${s.conducta.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-      <p class="small" style="border-left:3px solid var(--warm);padding-left:10px"><b>Dos caras:</b> ${esc(s.dosCaras)}</p>
+      <p class="small" style="border-left:3px solid var(--warm);padding-left:var(--esp-12)"><b>Dos caras:</b> ${esc(s.dosCaras)}</p>
       <p class="small em"><b>Pasa a ser emergencia si:</b> ${esc(s.alarma)}</p>
     </div>`;
   });
@@ -869,7 +869,7 @@ function renderActualidad(){
     <div class="row"><span class="pill ${x.tipo==="Alerta"?"bad":x.tipo==="Estudio"?"good":""}">${esc(x.tipo)}</span><span class="small muted">${esc(x.fecha)} · ${esc(x.fuente)}</span></div>
     <h3>${esc(x.titulo)}</h3>
     <p class="small">${esc(x.resumen)}</p>
-    ${x.nota?`<p class="small" style="border-left:3px solid var(--warm);padding-left:10px"><b>Para ti:</b> ${esc(x.nota)}</p>`:""}
+    ${x.nota?`<p class="small" style="border-left:3px solid var(--warm);padding-left:var(--esp-12)"><b>Para ti:</b> ${esc(x.nota)}</p>`:""}
     <a href="${esc(x.enlace)}" target="_blank" rel="noopener">Leer la fuente</a></div>`).join("");
   $("comunidadesRev").textContent=window.COMUNIDADES_REVISADO?"Enlaces revisados el "+new Date(window.COMUNIDADES_REVISADO+"T12:00:00").toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"})+".":"";
   $("comunidadesList").innerHTML=K.map(x=>`<div class="study"><h3>${esc(x.nombre)}</h3><p class="small">${esc(x.que)}</p><a href="${esc(x.enlace)}" target="_blank" rel="noopener">${esc(x.enlace.replace(/^https?:\/\//,""))}</a></div>`).join("");

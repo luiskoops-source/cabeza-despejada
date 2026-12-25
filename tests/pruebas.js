@@ -1,6 +1,7 @@
 /* Pruebas automáticas de los cálculos. Se corren con:  node tests/pruebas.js
    Cada prueba dice "esperaba X y obtuve Y". Si todo coincide, imprime OK. */
 const assert=require("assert");
+require("./diseno.js"); /* medidas de diseño: espacios, letras y esquinas */
 const C=require("../js/calculos.js");
 
 let n=0;
