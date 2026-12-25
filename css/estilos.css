@@ -195,10 +195,10 @@ ul,ol{margin:0;padding-left:var(--esp-20);display:flex;flex-direction:column;gap
 /* El cactus siente el abrazo: sonríe, se inclina un poquito hacia el salchicha y responde con su propio corazón */
 /* La flor del cactus según los hitos (la portada lleva data-flor="1", "2" o "3") */
 .portada-animada .pp-flor,.portada-animada .pp-flor2{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0)}
-.portada[data-flor="1"] .pp-flor{transform:scale(.45)}
-.portada[data-flor="2"] .pp-flor{transform:scale(.75)}
-.portada[data-flor="3"] .pp-flor{transform:scale(1)}
-.portada[data-flor="3"] .pp-flor2{transform:scale(.6)}
+.portada[data-flor="1"] .pp-flor,.hero-cactus[data-flor="1"] .pp-flor{transform:scale(.45)}
+.portada[data-flor="2"] .pp-flor,.hero-cactus[data-flor="2"] .pp-flor{transform:scale(.75)}
+.portada[data-flor="3"] .pp-flor,.hero-cactus[data-flor="3"] .pp-flor{transform:scale(1)}
+.portada[data-flor="3"] .pp-flor2,.hero-cactus[data-flor="3"] .pp-flor2{transform:scale(.6)}
 @media (prefers-reduced-motion:no-preference){ .portada[data-flor] .pp-flor,.portada[data-flor="3"] .pp-flor2{animation:pp-flor 2.4s ease-out both} }
 @keyframes pp-flor{0%,72%{transform:scale(0) rotate(-30deg)}}
 /* El cactus habla: un globo sobre el dibujo */
@@ -735,7 +735,7 @@ details.aparte>.stack{margin-top:var(--esp-12)}
   --bg:#f7ebe1; --surface:#fffaf3; --surface2:#f2dfd3; --line:#e0c4b0;
   --accent:#1f6a35; --accent-ink:#ffffff; --accent-soft:#dcefdf; --accent-sombra:#144a24;
   --warm:#b3261e; --warm-soft:#fadcd6; --warm-ink:#ffffff; --warm-sombra:#7a1712; --warm-texto:#9c231b;
-  --hero1:#a3231b; --hero2:#1f6a35; --hero-ink:#fffaf0;
+  --hero1:#237a3d; --hero2:#124023; --hero-ink:#fffaf0;
   --boton:#fffaf3; --boton-borde:#e0c48a; --boton-sombra:#d9b56a;
   --oro:#c9962b;
   --ganas:#b8801a; --ganas-ink:#241500; /* "con ganas" en el calendario: dorado, para no confundirse con el rojo de "consumo" */
@@ -744,14 +744,14 @@ details.aparte>.stack{margin-top:var(--esp-12)}
   --bg:#16100f; --surface:#221917; --surface2:#30231f; --line:#4a3530;
   --accent:#7fcf8f; --accent-ink:#0b2412; --accent-soft:#1c3a24; --accent-sombra:#4f9a5f;
   --warm:#ef7a6c; --warm-soft:#45201c; --warm-ink:#2a0b07; --warm-sombra:#a3443a; --warm-texto:#f4a094;
-  --hero1:#6e1a14; --hero2:#173d22; --hero-ink:#f4eee1;
+  --hero1:#1d4d2b; --hero2:#0f2918; --hero-ink:#f4eee1;
   --boton:#33261f; --boton-borde:#6b5530; --boton-sombra:#0c0a07;
   --oro:#e6bf5c; --ganas:#e6bf5c; --ganas-ink:#2a1a0c }}
 :root[data-fiestas][data-theme="dark"]{
   --bg:#16100f; --surface:#221917; --surface2:#30231f; --line:#4a3530;
   --accent:#7fcf8f; --accent-ink:#0b2412; --accent-soft:#1c3a24; --accent-sombra:#4f9a5f;
   --warm:#ef7a6c; --warm-soft:#45201c; --warm-ink:#2a0b07; --warm-sombra:#a3443a; --warm-texto:#f4a094;
-  --hero1:#6e1a14; --hero2:#173d22; --hero-ink:#f4eee1;
+  --hero1:#1d4d2b; --hero2:#0f2918; --hero-ink:#f4eee1;
   --boton:#33261f; --boton-borde:#6b5530; --boton-sombra:#0c0a07;
   --oro:#e6bf5c; --ganas:#e6bf5c; --ganas-ink:#2a1a0c }
 /* Detalles dorados: la pestaña activa lleva una rayita dorada y las tarjetas un borde un poco más cálido */
@@ -815,3 +815,38 @@ details>summary{padding-block:var(--esp-12);min-height:var(--toque)}
 label:has(>input[type="checkbox"]){display:inline-flex;align-items:center;gap:var(--esp-8)}
 /* En tablet y computador, más aire a los lados */
 @media (min-width:600px){ .wrap{padding-inline:var(--esp-24)} }
+
+/* ---------- Íconos y tarjeta de los días (25 de diciembre de 2026) ---------- */
+/* Los íconos toman el color del texto que los rodea (currentColor) */
+.ic{width:24px;height:24px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected="true"] .ic{stroke-width:2.4}
+.leer{display:grid;place-items:center;color:var(--muted)}
+.leer .ic{width:20px;height:20px}
+.herramienta .ic{margin-bottom:var(--esp-4)}
+/* Insignia: el dibujo de cada línea, dentro de un cuadrito de color. El texto ocupa el espacio que queda */
+.insignia{width:36px;height:36px;flex:none;border-radius:var(--esq-12);display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.insignia .ic{width:22px;height:22px}
+.insignia.calido{background:var(--warm-soft);color:var(--warm-texto)}
+.insignia.azul{background:var(--calma-soft);color:var(--calma-texto)}
+.grupo>summary>span:not(.insignia):not(.nuevo),.tema>summary>span:not(.insignia){flex:1;min-width:0}
+.nuevo{white-space:nowrap;text-transform:none;letter-spacing:0}
+.grupo>summary,.tema.suelto>summary{padding:var(--esp-12)}
+/* El cactus de la tarjeta de los días: arriba a la derecha, el texto lo rodea */
+.hero{display:block}
+.hero>*+*,.hero .soloDejar>*+*{margin-top:var(--esp-8)}
+.hero-cactus{float:right;width:132px;height:132px;padding:0;margin:0 0 var(--esp-8) var(--esp-8);border:0;border-radius:50%;background:transparent;position:relative;z-index:1}
+.hero-cactus svg{display:block;width:100%;height:100%;border-radius:50%}
+.hero-cactus:active{transform:scale(.96)}
+.hero .hero-cactus+*{margin-top:0}
+.hero .soloDejar,.hero #reduccion{clear:both}
+/* Los diez hitos en dos filas parejas de cinco. El que sigue lleva el borde cortado */
+.hero-hitos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;gap:var(--esp-8)}
+.hero-hitos .hito{width:40px;height:40px;font-size:var(--letra-12)}
+.hero-hitos .hito.sigue{border:2px dashed #b9db6a;color:#fff}
+.hero-avance{height:8px;border-radius:var(--esq-total);background:rgba(255,255,255,.2);overflow:hidden}
+.hero-avance i{display:block;height:100%;border-radius:var(--esq-total);background:#b9db6a;transition:width .6s ease-out}
+@media (prefers-reduced-motion:reduce){ .hero-avance i{transition:none} }
+.hero-live{font-size:var(--letra-14);letter-spacing:0;white-space:nowrap}
+.hero-num{gap:var(--esp-8)}
+/* Con tres o más cifras, "días" baja una fila para no chocar con el cactus */
+.hero-num.largo{flex-direction:column;gap:0}

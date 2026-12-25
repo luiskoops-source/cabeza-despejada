@@ -6,6 +6,8 @@
 (function(){
   if(!("speechSynthesis" in window)) return; /* Si el teléfono no tiene voz, no se muestran los botones */
   const voz=window.speechSynthesis;
+  /* El dibujo del botón sale de la lista de íconos de index.html */
+  const dibujo=n=>`<svg class="ic" aria-hidden="true"><use href="#ic-${n}"/></svg>`;
   let leyendo=null; /* La tarjeta que se está leyendo ahora (o null) */
   /* Elige una voz en español: primero de Chile, después de Latinoamérica y al final cualquiera en español */
   function vozEspanol(){
@@ -22,14 +24,14 @@
     /* Los títulos se ven en MAYÚSCULAS por estilo; se pasan a minúsculas para que la voz no los deletree */
     return t.split("\n").map(x=>x.trim().replace(/\b[A-ZÁÉÍÓÚÑ]{2,}\b/g,w=>w.toLowerCase())).filter(Boolean);
   }
-  /* Otras partes de la app que usan la voz (js/respira.js) la llaman para que el botón 🔊 no quede pegado en ⏹ */
+  /* Otras partes de la app que usan la voz (js/respira.js) la llaman para que el botón de escuchar no quede pegado en "detener" */
   window.detenerLectura=()=>detener();
-  function detener(){ voz.cancel(); if(leyendo){ const b=leyendo.querySelector(":scope > .leer"); if(b){ b.textContent="🔊"; b.setAttribute("aria-label","Escuchar esta parte"); } } leyendo=null; }
+  function detener(){ voz.cancel(); if(leyendo){ const b=leyendo.querySelector(":scope > .leer"); if(b){ b.innerHTML=dibujo("escuchar"); b.setAttribute("aria-label","Escuchar esta parte"); } } leyendo=null; }
   function leer(card,boton){
     if(leyendo===card){ detener(); return; } /* Tocar de nuevo la misma tarjeta la detiene */
     detener();
     const lineas=textoDe(card); if(!lineas.length) return;
-    leyendo=card; boton.textContent="⏹"; boton.setAttribute("aria-label","Detener la lectura");
+    leyendo=card; boton.innerHTML=dibujo("parar"); boton.setAttribute("aria-label","Detener la lectura");
     const v=vozEspanol();
     /* Se lee línea por línea: algunos teléfonos cortan los textos muy largos si van de una sola vez */
     lineas.forEach((l,i)=>{
@@ -44,7 +46,7 @@
     if(card.parentElement.closest(".card")) return;
     if(!card.querySelector("p,h2,li,.contact")) return; /* sin texto que leer (el buscador), no hace falta el botón */
     const b=document.createElement("button");
-    b.className="leer"; b.type="button"; b.textContent="🔊"; b.setAttribute("aria-label","Escuchar esta parte");
+    b.className="leer"; b.type="button"; b.innerHTML=dibujo("escuchar"); b.setAttribute("aria-label","Escuchar esta parte");
     b.onclick=e=>{ e.stopPropagation(); leer(card,b); };
     card.classList.add("con-leer"); card.prepend(b);
   });

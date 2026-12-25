@@ -43,6 +43,18 @@
       {grupo:"Sobre la app",temas:[["evidenciaCard","Lo que dice la evidencia sobre pedir ayuda"],["offlineCard","Funciona sin internet"],["compartir","Compartir la app"],["historialCambios","Acerca de esta app"]]}
     ]
   };
+  /* El dibujo de cada línea principal: [ícono de index.html, color]. Colores: verde (cuidarte), calido (atención) y azul (calma y personas) */
+  const DIBUJOS={
+    "Mi plan de viernes":["bandera","verde"],"Fiestas de fin de año":["estrella","calido"],"Leer algo hoy":["saber","calido"],"Anotar mi día":["lapiz","verde"],"Mi plan y mis ajustes":["ajustes","azul"],
+    "Antes de salir":["puerta","verde"],"¿Qué me ofrecieron?":["pregunta","calido"],"En la fiesta: reconocer qué tomó alguien":["ojo","azul"],"La mañana siguiente":["amanecer","calido"],
+    "Guía de sustancias":["matraz","calido"],"Dejarlo y no recaer":["brote","verde"],"Familia":["casa","azul"],"Historias de otras personas":["cita","calido"],"Aprender en un minuto":["rayo","verde"],"Biblioteca y estudios":["libros","azul"],
+    "Ver cómo voy":["grafico","verde"],"Historial":["reloj","azul"],"Una carta que no se envía":["sobre","calido"],"Tu respaldo":["nube","verde"],
+    "Si alguien está mal: qué hacer, paso a paso":["maletin","calido"],"Si acompañas a alguien":["personas","azul"],"Entender la paranoia y la psicosis":["cabeza","azul"],"Tu privacidad y PIN":["candado","verde"],"Sobre la app":["info","verde"]
+  };
+  function ponerDibujo(d,titulo){
+    const x=DIBUJOS[titulo]; if(!x) return;
+    d.querySelector("summary").insertAdjacentHTML("afterbegin",`<span class="insignia ${x[1]}" aria-hidden="true"><svg class="ic"><use href="#ic-${x[0]}"/></svg></span>`);
+  }
   const limpio=t=>t.trim().replace(/\s+/g," ").toLowerCase();
   /* Si la tarjeta parte con el mismo título de la línea ("Esta semana" en "Esta semana y mi racha"), se esconde el repetido */
   function esconderRepetido(tarjeta,titulo){
@@ -52,14 +64,14 @@
   }
   function plegable(clase,titulo){
     const d=document.createElement("details"), s=document.createElement("summary");
-    d.className=clase; s.textContent=titulo; d.append(s);
+    d.className=clase; s.innerHTML="<span></span>"; s.firstChild.textContent=titulo; d.append(s);
     return d;
   }
   /* Devuelve la tarjeta metida en su plegable. Las que ya eran plegables (.fold) se reutilizan tal cual. */
   function tema([id,titulo,abierta]){
     const dentro=document.getElementById(id); if(!dentro) return null;
     const ya=dentro.closest("details.fold");
-    if(ya){ ya.classList.replace("fold","tema"); ya.open=false; ya.querySelector("summary").textContent=titulo; esconderRepetido(ya.querySelector(".card"),titulo); return ya; }
+    if(ya){ ya.classList.replace("fold","tema"); ya.open=false; ya.querySelector("summary").innerHTML="<span></span>"; ya.querySelector("summary span").textContent=titulo; esconderRepetido(ya.querySelector(".card"),titulo); return ya; }
     const tarjeta=dentro.closest(".card"); if(!tarjeta) return null;
     const d=plegable("tema",titulo);
     d.open=!!(abierta&&abierta()); /* se pregunta antes de mover la tarjeta: después ya no está en la página */
@@ -70,13 +82,26 @@
     igualar(); new MutationObserver(igualar).observe(tarjeta,{attributes:true,attributeFilter:["hidden"]});
     return d;
   }
+  /* "Nuevo hoy": cada día hay un mensaje y un capítulo distintos. La marca se va al abrir la línea y vuelve al día siguiente.
+     No cuenta los días que no se abrió ni avisa por fuera de la app. Se recuerda solo en este teléfono (cd.leidoHoy) */
+  function marcarNuevo(g){
+    const hoy=()=>new Date().toDateString();
+    const marca=document.createElement("span"); marca.className="pill good nuevo"; marca.textContent="Nuevo hoy";
+    g.querySelector("summary").append(marca);
+    const revisar=()=>{ let leido=null; try{ leido=localStorage.getItem("cd.leidoHoy"); }catch(e){} marca.hidden=leido===hoy(); };
+    g.addEventListener("toggle",()=>{ if(!g.open) return; try{ localStorage.setItem("cd.leidoHoy",hoy()); }catch(e){} marca.hidden=true; });
+    document.addEventListener("visibilitychange",()=>{ if(!document.hidden) revisar(); });
+    revisar();
+  }
   for(const pantalla in MAPA){
     const s=document.getElementById(pantalla); if(!s) continue;
     MAPA[pantalla].forEach(x=>{
-      if(Array.isArray(x)){ const t=tema(x); if(t){ t.classList.add("suelto"); s.append(t); } return; }
+      if(Array.isArray(x)){ const t=tema(x); if(t){ t.classList.add("suelto"); ponerDibujo(t,x[1]); s.append(t); } return; }
       const g=plegable("grupo",x.grupo);
       x.temas.map(tema).filter(Boolean).forEach(t=>g.append(t));
+      ponerDibujo(g,x.grupo);
       s.append(g);
+      if(x.grupo==="Leer algo hoy") marcarNuevo(g);
     });
   }
 })();

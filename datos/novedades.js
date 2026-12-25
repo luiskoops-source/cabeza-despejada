@@ -2,6 +2,12 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-25-cactus-en-hoy", titulo:"Tu cactus ahora vive en Hoy", cambios:[
+    "El cactus crece con tus días junto al contador. Si lo tocas, el salchicha lo abraza y el cactus te dice algo.",
+    "Una barra muestra cuánto llevas hacia el próximo hito, y abajo dice cuándo cambia tu cactus.",
+    "Toda la app tiene íconos nuevos, hechos para ella.",
+    "\"Leer algo hoy\" avisa cuando hay algo nuevo. La marca se va al abrirlo."
+  ]},
   {id:"2026-12-25-orden", titulo:"Más fácil de leer y de tocar", cambios:[
     "Todos los botones, campos y casillas son más grandes. En las casillas también se puede tocar la frase completa.",
     "Los textos más pequeños crecieron, y los espacios entre las cosas ahora son parejos en toda la app.",

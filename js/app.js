@@ -117,7 +117,7 @@ function renderHoy(){
   $("greet").textContent=h<6?"Buenas noches":h<12?"Buenos días":h<20?"Buenas tardes":"Buenas noches";
   $("today").textContent=now.toLocaleDateString("es-CL",{weekday:"short",day:"numeric",month:"short"});
   const d=diasSobrio();
-  $("days").textContent=d;
+  $("days").textContent=d; $("days").parentElement.classList.toggle("largo",d>=100);
   $("daysLabel").textContent=d===1?"día":"días";
   $("sinceText").textContent=S.day0?("Día 0: "+new Date(S.day0+"T12:00:00").toLocaleDateString("es-CL",{day:"numeric",month:"long"})+(dia0Exacto()?" a las "+new Date(S.day0Hora).toTimeString().slice(0,5):"")+(S.craveWins?" · "+S.craveWins+(S.craveWins===1?" ola de ganas superada":" olas de ganas superadas"):"")):"Marca la fecha de tu último consumo para empezar a contar.";
   $("day0").value=S.day0||"";
@@ -411,9 +411,16 @@ function renderOtrasHistorias(parrafos){
 }
 
 /* ---------- Hitos ---------- */
+let ajustarCactus=()=>{}; /* se llena al arrancar, cuando el dibujo ya está en Hoy */
 function renderHitos(d){
+  ajustarCactus();
   const h=C.hitos(d);
-  $("hitoRow").innerHTML=C.HITOS.map(x=>`<span class="hito ${d>=x?"on":""}" title="${x} ${x===1?"día":"días"}">${x}</span>`).join("");
+  /* Barra: cuánto avanzaste desde el último hito hacia el siguiente. Y qué le pasa al cactus después */
+  const previo=[0,...C.HITOS].filter(x=>x<=d).pop(), siguiente=C.HITOS.find(x=>x>d);
+  $("heroAvance").hidden=!siguiente;
+  if(siguiente) $("heroAvance").firstElementChild.style.width=Math.round((d-previo)/(siguiente-previo)*100)+"%";
+  $("cactusText").textContent=d<7?"A los 7 días, a tu cactus le sale un brote.":d<30?"A los 30 días se abre la flor de tu cactus.":d<90?"A los 90 días, tu cactus florece entero.":"Tu cactus está florecido entero.";
+  $("hitoRow").innerHTML=C.HITOS.map(x=>`<span class="hito ${d>=x?"on":x===siguiente?"sigue":""}" title="${x} ${x===1?"día":"días"}">${x}</span>`).join("");
   /* Singular o plural según el número: "1 día", "4 días"; y el hito de 1 día se nombra "el primer hito" */
   const ultimo=h.ultimo?`Último hito: ${h.ultimo} ${h.ultimo===1?"día":"días"}. `:"";
   const faltan=h.faltan===1?"Falta 1 día":`Faltan ${h.faltan} días`;
@@ -1620,8 +1627,29 @@ try{ const t=C.tamanoCactus(daysSince(S.inicio||S.day0)), crece=`translate(231 3
   $("cactusCrece").setAttribute("transform",crece); $("corazonCrece").setAttribute("transform",crece); /* su corazón baja o sube con él */
   /* Los brazos se acortan con el cactus para que terminen justo en su borde: el borde está en 231 + 36 × tamaño, el hombro en 160 */
   $("brazosCrecen").setAttribute("transform",`translate(160 0) scale(${(71+36*t)/106} 1) translate(-160 0)`); }catch(e){}
+const FRASES_CACTUS=["Gracias por no soltarme.","Sigo aquí contigo.","Aunque pinche, me quedo.","Un día más, juntos.","Tu paciencia también me cura.","Me gusta cuando vuelves."];
+/* Hoy: el mismo dibujo de la portada, con el cactus del tamaño que llevas, vive en la tarjeta de los días.
+   Se copia (cloneNode) para no repetir el dibujo en index.html; a la copia se le quitan los id, que no pueden estar dos veces. */
+try{
+  const boton=$("heroCactus"), dibujo=document.querySelector(".portada-animada").cloneNode(true);
+  dibujo.querySelectorAll("[id]").forEach(x=>{ if(x.id==="ccPA"){ x.remove(); return; } x.dataset.parte=x.id; x.removeAttribute("id"); });
+  dibujo.querySelector("rect").outerHTML='<circle cx="256" cy="256" r="290" fill="#F4EEE1"/>'; dibujo.setAttribute("viewBox","-34 -34 580 580"); /* con aire alrededor: el cactus grande cabe con su flor */ /* un sol crema detrás, en vez del cuadrado */
+  dibujo.removeAttribute("width"); dibujo.removeAttribute("height");
+  boton.append(dibujo);
+  /* Tamaño y flor según los días de ahora: se llama cada vez que se dibuja Hoy, por si cambió el Día 0 o empezó otro día */
+  ajustarCactus=()=>{
+    const t=C.tamanoCactus(daysSince(S.inicio||S.day0)), dias=S.day0?diasSobrio():0, flor=dias>=90?3:dias>=30?2:dias>=7?1:0;
+    const crece=`translate(231 342) scale(${t}) translate(-231 -342)`, mover={cactusCrece:crece,corazonCrece:crece,brazosCrecen:`translate(160 0) scale(${(71+36*t)/106} 1) translate(-160 0)`};
+    boton.querySelectorAll("[data-parte]").forEach(x=>{ if(mover[x.dataset.parte]) x.setAttribute("transform",mover[x.dataset.parte]); });
+    if(flor) boton.dataset.flor=flor; else delete boton.dataset.flor;
+  };
+  ajustarCactus();
+  let turno=Math.floor(Math.random()*FRASES_CACTUS.length);
+  /* Al tocarlo se abrazan de nuevo (se vuelve a poner el dibujo, y así la animación parte de cero) y el cactus dice algo */
+  boton.onclick=()=>{ boton.replaceChildren(boton.firstElementChild.cloneNode(true)); toast(FRASES_CACTUS[turno++%FRASES_CACTUS.length]); };
+}catch(e){}
 /* Portada: a veces (una de cada tres veces que se abre la app) el cactus dice algo, y la portada dura un poco más para leerlo */
-try{ if(Math.random()<0.34){ const F=["Gracias por no soltarme.","Sigo aquí contigo.","Aunque pinche, me quedo.","Un día más, juntos.","Tu paciencia también me cura.","Me gusta cuando vuelves."]; $("portadaGlobo").textContent=F[Math.floor(Math.random()*F.length)]; $("portadaGlobo").hidden=false; document.querySelector(".portada").classList.add("habla"); } }catch(e){}
+try{ if(Math.random()<0.34){ const F=FRASES_CACTUS; $("portadaGlobo").textContent=F[Math.floor(Math.random()*F.length)]; $("portadaGlobo").hidden=false; document.querySelector(".portada").classList.add("habla"); } }catch(e){}
 /* El atajo se abre cuando terminó de cargar toda la página: la respiración vive en js/respira.js, que carga después de este archivo */
 if(!S.pin){ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",abrirAtajo); else abrirAtajo(); }
 /* Si la app está abierta en dos lugares (la app instalada y una pestaña), cada copia

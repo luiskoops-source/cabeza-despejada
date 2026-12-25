@@ -55,6 +55,13 @@ const path = require("path");
   }
   await pagina.setViewportSize({ width: 400, height: 860 });
   await pagina.click('[data-tab="hoy"]');
+  /* 1a+. El cactus de Hoy: está, responde al tocarlo y cambia de flor si cambian los días sin cerrar la app */
+  if (!(await pagina.isVisible("#heroCactus svg"))) errores.push("El cactus no aparece en la tarjeta de los días");
+  await pagina.click("#heroCactus"); await pagina.waitForTimeout(100);
+  if (!(await pagina.evaluate(() => document.querySelector(".toast").classList.contains("show")))) errores.push("Al tocar el cactus no dice nada");
+  if ((await pagina.evaluate(() => new Set([...document.querySelectorAll("[id]")].map(e => e.id)).size - document.querySelectorAll("[id]").length)) !== 0) errores.push("Hay id repetidos en la página");
+  if (await pagina.evaluate(() => { const d = +document.getElementById("days").textContent; return (d >= 90 ? "3" : d >= 30 ? "2" : d >= 7 ? "1" : undefined) !== document.getElementById("heroCactus").dataset.flor; })) errores.push("La flor del cactus no corresponde a los días");
+  if (await pagina.evaluate(() => [...document.querySelectorAll("use[href^='#ic-']")].some(u => !document.querySelector(u.getAttribute("href"))))) errores.push("Falta un ícono en index.html");
   /* 1a. Las novedades no interrumpen en Hoy: viven plegadas en Ayuda > Acerca de, como historial de cambios */
   if (await pagina.evaluate(() => !!document.getElementById("novedades"))) errores.push("La tarjeta Qué hay de nuevo volvió a Hoy");
   if ((await pagina.evaluate(() => document.querySelectorAll("#historialCambios h3").length)) < 1) errores.push("El historial de cambios está vacío");
