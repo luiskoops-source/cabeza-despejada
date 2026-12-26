@@ -803,6 +803,8 @@ details>summary{padding-block:var(--esp-12);min-height:var(--toque)}
 .chip::after{content:"";position:absolute;inset:-4px 0}
 /* Escuchar: el parlante se ve igual y ahora se toca más fácil */
 .leer{top:0;right:var(--esp-4);width:var(--toque);height:var(--toque)}
+/* Donde el área del parlante toca el borde de un botón, gana el botón: es lo que la persona vino a buscar */
+#nocheCalma,#discusion .chip{position:relative;z-index:2}
 /* Teléfonos: para qué es cada número, en letra normal y no en mayúsculas seguidas, que cuestan más de leer */
 .contact .eyebrow{font-size:var(--letra-14);letter-spacing:0;text-transform:none;line-height:1.4;text-wrap:balance}
 /* El aviso rojo de "Qué no hacer" y lo que sigue no van pegados */
