@@ -22,6 +22,7 @@ Cabeza Despejada es una app anónima de apoyo para dejar o reducir el consumo de
 - Un botón dice lo que hace. No hay botones que lleven a otra cosa sin explicar por qué están ahí.
 - Nada tapa un botón: Kay y Floy, avisos y pantallas completas no se pisan (revisar z-index y momentoTranquilo en js/paseo.js).
 - Probar a 360 px de ancho, en modo claro y oscuro: sin cortes raros, sin scroll horizontal, con contraste suficiente.
+- Escuchar usa una voz natural ya grabada (decisión del dueño, 27 de diciembre de 2026). Si cambia o se agrega un texto que se lee, hay que grabarlo: `node scripts/textos-voz.js` y después `python3 scripts/grabar-voz.py` (las instrucciones para instalar la voz están arriba en ese archivo). Solo graba lo nuevo. Mientras no esté grabado, lo lee la voz del teléfono. Nunca se graba nada escrito por una persona. Los textos que se escuchan salen de una voz artificial: nunca decir que es una persona.
 - Cada cambio visible se anota en datos/novedades.js y sube el número de CACHE en sw.js.
 
 ## Mantenimiento nocturno

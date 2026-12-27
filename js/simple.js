@@ -7,10 +7,12 @@
   /* Cada tarjeta se escribe como [id, título]: el id puede ser el de la tarjeta o el de cualquier cosa que tenga adentro.
      Lo tercero es opcional: una función que dice si la línea parte abierta.
      {grupo, temas} junta varias tarjetas bajo una sola línea. */
+  /* Desde el 26 de diciembre la línea de las fiestas se llama "Año Nuevo" */
+  const LINEA_FIESTAS=Calculos.textoAnoNuevo(new Date())?"Año Nuevo":"Fiestas de fin de año";
   const MAPA={
     "s-hoy":[
       ["planViernesCard","Mi plan de viernes",()=>document.getElementById("pvLista").children.length>0], /* si ya hay plan, parte abierto */
-      ["fiestasCard","Fiestas de fin de año"],
+      ["fiestasCard",LINEA_FIESTAS],
       {grupo:"Leer algo hoy",temas:[["buenaDia","Mensaje y buena noticia del día"],["historiaCard","La historia de Mati"],["loQueViene","Lo que viene en estos días"],["soloLine","No estás solo en esto"]]},
       {grupo:"Anotar mi día",temas:[["checkinForm","Cómo amanecí"],["aprendiCard","Lo que aprendí"],["calmaCard","Un día en calma"]]},
       {grupo:"Mi plan y mis ajustes",temas:[["planText","Mi plan, hora de salida y avisos"],["reasons","Mis razones"],["wkClean","Esta semana y mi racha"],["saved","Mi dinero"],["day0","Ajustar mi Día 0 y configuración"]]}
@@ -45,7 +47,7 @@
   };
   /* El dibujo de cada línea principal: [ícono de index.html, color]. Colores: verde (cuidarte), calido (atención) y azul (calma y personas) */
   const DIBUJOS={
-    "Mi plan de viernes":["bandera","verde"],"Fiestas de fin de año":["estrella","calido"],"Leer algo hoy":["saber","calido"],"Anotar mi día":["lapiz","verde"],"Mi plan y mis ajustes":["ajustes","azul"],
+    "Mi plan de viernes":["bandera","verde"],"Fiestas de fin de año":["estrella","calido"],"Año Nuevo":["fuegos","calido"],"Leer algo hoy":["saber","calido"],"Anotar mi día":["lapiz","verde"],"Mi plan y mis ajustes":["ajustes","azul"],
     "Antes de salir":["puerta","verde"],"¿Qué me ofrecieron?":["pregunta","calido"],"En la fiesta: reconocer qué tomó alguien":["ojo","azul"],"La mañana siguiente":["amanecer","calido"],
     "Guía de sustancias":["matraz","calido"],"Dejarlo y no recaer":["brote","verde"],"Familia":["casa","azul"],"Historias de otras personas":["cita","calido"],"Aprender en un minuto":["rayo","verde"],"Biblioteca y estudios":["libros","azul"],
     "Ver cómo voy":["grafico","verde"],"Historial":["reloj","azul"],"Una carta que no se envía":["sobre","calido"],"Tu respaldo":["nube","verde"],

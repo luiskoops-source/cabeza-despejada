@@ -22,6 +22,12 @@ prueba("después de 90 días no sigue creciendo",()=>assert.strictEqual(C.tamano
 prueba("siempre crece: cada día mide más que el anterior hasta los 90",()=>{ for(let d=1;d<=90;d++) assert.ok(C.tamanoCactus(d)>C.tamanoCactus(d-1),"día "+d); });
 prueba("texto o vacío no rompe",()=>{ assert.strictEqual(C.tamanoCactus("abc"),0.62); assert.strictEqual(C.tamanoCactus(undefined),0.62); });
 
+console.log("textoAnoNuevo");
+prueba("el 25 de diciembre todavía no cuenta",()=>assert.strictEqual(C.textoAnoNuevo(new Date(2026,11,25)),""));
+prueba("el 27 de diciembre faltan 5 días",()=>assert.strictEqual(C.textoAnoNuevo(new Date(2026,11,27,23)),"Faltan 5 días para 2027"));
+prueba("el 31 dice mañana",()=>assert.strictEqual(C.textoAnoNuevo(new Date(2026,11,31)),"Mañana empieza 2027"));
+prueba("el 1 y el 6 de enero",()=>{ assert.strictEqual(C.textoAnoNuevo(new Date(2027,0,1)),"Feliz 2027"); assert.strictEqual(C.textoAnoNuevo(new Date(2027,0,6)),"2027 recién empieza"); });
+prueba("el 7 de enero ya no se muestra",()=>assert.strictEqual(C.textoAnoNuevo(new Date(2027,0,7)),""));
 console.log("temporadaFiestas");
 prueba("el 19 de noviembre todavía no hay fiestas",()=>assert.strictEqual(C.temporadaFiestas(new Date(2026,10,19)),null));
 prueba("el 20 de noviembre parte la previa",()=>assert.strictEqual(C.temporadaFiestas(new Date(2026,10,20)),"previa"));

@@ -76,6 +76,7 @@
     hombrosArriba:"Hombros arriba", hombrosCaen:"Déjalos caer", aprietaManos:"Aprieta las manos", abreManos:"Ábrelas", mandibula:"Mandíbula floja", cuenta:"Suelta, y cuenta",
     pranaA:"Nariz alterna", pranaB:"Ahora, la abeja", pranaC:"Para cerrar, entra en cuatro y sale en seis",
     izqInhala:"Inhala por la izquierda", derSuelta:"Cambia, y suelta por la derecha", derInhala:"Inhala por la derecha", izqSuelta:"Cambia, y suelta por la izquierda", zumba:"Zumba, como abeja" };
+  window.FRASES_RESPIRA=Object.values(HABLA); /* la lista de frases para grabar (scripts/textos-voz.js) */
   let pref={ vueltas:4, vibrar:true, voz:false, vozNombre:"", ejercicio:"478", sonido:true };
   try{ pref=Object.assign(pref,JSON.parse(localStorage.getItem(PREF)||"{}")); }catch(e){}
   if(!EJERCICIOS[pref.ejercicio]) pref.ejercicio="478";
@@ -111,17 +112,21 @@
     const vs=vocesEspanol(); if(!vs.length) return null;
     return vs.find(v=>v.name===pref.vozNombre) || vs.slice().sort((a,b)=>puntaje(b)-puntaje(a))[0];
   }
+  window.vozMasNatural=vozElegida; /* js/escuchar.js usa la misma cuando algo no está grabado */
   /* Llena la lista de voces para que la persona pruebe y elija la que le guste */
   function llenarVoces(){
     const sel=$("respiraVozElegida"); if(!sel) return;
     const vs=vocesEspanol().sort((a,b)=>puntaje(b)-puntaje(a));
-    sel.innerHTML='<option value="">Automática (la más natural)</option>'+vs.map(v=>'<option value="'+v.name.replace(/"/g,"&quot;")+'">'+v.name.replace(/</g,"&lt;")+'</option>').join("");
+    sel.innerHTML='<option value="">Voz de la app (recomendada)</option>'+vs.map(v=>'<option value="'+v.name.replace(/"/g,"&quot;")+'">'+v.name.replace(/</g,"&lt;")+'</option>').join("");
     sel.value=vs.some(v=>v.name===pref.vozNombre)?pref.vozNombre:"";
   }
 
   /* La voz dice cada fase: lenta, un poco más grave y no tan fuerte, para que acompañe y no mande */
   function decir(t, aunqueApagada){
-    if((!pref.voz&&!aunqueApagada)||!("speechSynthesis" in window)) return;
+    if(!pref.voz&&!aunqueApagada) return;
+    /* Primero la voz grabada de la app. Si la persona eligió una del teléfono, o la frase no está, sigue la del teléfono */
+    if(!pref.vozNombre&&window.decirGrabado&&window.decirGrabado(t)) return;
+    if(!("speechSynthesis" in window)) return;
     if(window.detenerLectura) window.detenerLectura(); /* si se estaba leyendo una tarjeta, se detiene bien (js/escuchar.js) */
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(t);
@@ -201,6 +206,7 @@
   }
   function detener(){
     clearInterval(reloj); reloj=null; callarSonido();
+    if(window.detenerLectura) window.detenerLectura(); /* calla la voz grabada y la del teléfono */
     try{ speechSynthesis.cancel(); }catch(e){}
     try{ pantallaEncendida&&pantallaEncendida.release(); }catch(e){} pantallaEncendida=null;
     $("respiraEmpezar").textContent="Empezar";
@@ -221,6 +227,7 @@
 
   /* Si el botón pide un ejercicio (data-respira="478"), se abre en ese: un botón que dice 4-7-8 no abre la tos */
   function abrir(e){
+    if(window.prepararVoz) window.prepararVoz([HABLA.inhala]);
     const pedido=e&&e.currentTarget&&e.currentTarget.dataset?e.currentTarget.dataset.respira:"";
     if(pedido&&EJERCICIOS[pedido]&&pedido!==pref.ejercicio){ pref.ejercicio=pedido; guardar(); }
     $("respiraVueltas").value=String(pref.vueltas); mostrarEjercicio();

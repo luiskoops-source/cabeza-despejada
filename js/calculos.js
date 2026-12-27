@@ -449,6 +449,16 @@ function resumenCalma(cosas, catalogo){
 /* Formato pesos chilenos. */
 function pesos(n){ return "$"+Math.round(n).toLocaleString("es-CL"); }
 
+/* Año Nuevo: la cuenta que se muestra en Hoy desde el 26 de diciembre hasta el 6 de enero. Fuera de esas fechas, vacío.
+   Cuenta días del calendario (el 27 de diciembre faltan 5 para el 1 de enero). */
+function textoAnoNuevo(fecha){
+  if(!(fecha instanceof Date)||isNaN(fecha)) return "";
+  const mes=fecha.getMonth()+1, dia=fecha.getDate(), ano=fecha.getFullYear();
+  if(mes===12&&dia>=26){ const faltan=32-dia; return faltan===1?"Mañana empieza "+(ano+1):"Faltan "+faltan+" días para "+(ano+1); }
+  if(mes===1&&dia<=6) return dia===1?"Feliz "+ano:ano+" recién empieza";
+  return "";
+}
+
 /* Fiestas de fin de año: en qué parte de la temporada estamos, según el día (mes y día locales).
    "previa" del 20 de noviembre al 23 de diciembre, "navidad" el 24 y 25, "entre" del 26 al 30,
    "anonuevo" el 31 y la madrugada del 1, "primero" el 1 de enero desde las 6:00, "despues" del 2 al 6 de enero. Fuera de eso, null (no hay temporada). */
@@ -469,7 +479,7 @@ function temporadaFiestas(fecha){
   return null;
 }
 
-const Calculos={ fechaTexto, diaDe, diaPico, diasDesde, diasDesdeHora, dineroAhorrado, horasTrabajo, rachaMasLarga, suenoVsGanas, horaPico, resumenSemana, hitos, semanaReduccion, calendario, limpiosAcumulados, avanzarHistoria, siguienteCapitulo, historiaDelDia, enlaceCodigoPastilla, recordatorioICS, enlaceGoogleCalendar, proximoDiaSemana, horaRecordatorio, fase478, faseTos, faseOlfatea, faseHablar, faseNervios, duracionNervios, fasePranayama, duracionPranayama, duracionHablar, tamanoCactus, esMadrugada, minutosRato, momentoSalida, momentoViernes, mananaSabado, novedadesPendientes, consumosTrasDiscusion, resumenCalma, temporadaFiestas, HITOS, pesos };
+const Calculos={ textoAnoNuevo, fechaTexto, diaDe, diaPico, diasDesde, diasDesdeHora, dineroAhorrado, horasTrabajo, rachaMasLarga, suenoVsGanas, horaPico, resumenSemana, hitos, semanaReduccion, calendario, limpiosAcumulados, avanzarHistoria, siguienteCapitulo, historiaDelDia, enlaceCodigoPastilla, recordatorioICS, enlaceGoogleCalendar, proximoDiaSemana, horaRecordatorio, fase478, faseTos, faseOlfatea, faseHablar, faseNervios, duracionNervios, fasePranayama, duracionPranayama, duracionHablar, tamanoCactus, esMadrugada, minutosRato, momentoSalida, momentoViernes, mananaSabado, novedadesPendientes, consumosTrasDiscusion, resumenCalma, temporadaFiestas, HITOS, pesos };
 if(typeof module!=="undefined"&&module.exports) module.exports=Calculos;
 else raiz.Calculos=Calculos;
 })(typeof window!=="undefined"?window:globalThis);

@@ -22,8 +22,8 @@ window.FIESTAS={
     ]
   },
   entre:{
-    titulo:"Entre fiestas",
-    texto:"Los días entre Navidad y Año Nuevo suelen ser largos y sin rutina. La rutina chica sostiene más de lo que parece.",
+    titulo:"Se acerca el Año Nuevo",
+    texto:"Los últimos días del año suelen ser largos y sin rutina. La rutina chica sostiene más de lo que parece.",
     ideas:[
       "Ponle hora a dormir y a comer, aunque no haya trabajo.",
       "Arma desde ya tu plan para el 31: dónde, con quién y hasta qué hora.",

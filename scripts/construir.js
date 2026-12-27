@@ -26,4 +26,5 @@ html=html.replace(/<!doctype html>\s*<html[^>]*>\s*<head>[\s\S]*?<\/head>\s*<bod
 
 fs.mkdirSync(path.join(raiz,"dist"),{recursive:true});
 fs.writeFileSync(path.join(raiz,"dist/cabeza-despejada.html"),html);
+/* La carpeta voz/ va aparte, al lado: son muchas grabaciones para meterlas dentro del archivo. Sin ella, lee la voz del teléfono */
 console.log("Listo: dist/cabeza-despejada.html ("+Math.round(html.length/1024)+" KB)");

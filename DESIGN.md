@@ -32,8 +32,8 @@ Los números muy grandes (contador de días, reloj) y los dibujos animados tiene
 6. Lo relacionado va más cerca entre sí que de lo demás.
 7. El color nunca es la única señal: siempre hay texto, forma o borde.
 
-8. Los íconos salen de la lista `ic-` de `index.html` (24 px, trazo redondo). Nada de emojis ni signos de texto como ícono.
-9. Cada línea principal lleva una insignia: verde para cuidarse, azul para calma y personas, cálida para lo que pide atención o destaca.
+8. Los íconos salen de la lista `ic-` de `index.html` (24 px, trazo redondo, dos tonos: la parte cerrada lleva la clase `tono`). Nada de emojis ni signos de texto como ícono.
+9. Cada línea principal lleva una insignia de color lleno con el dibujo claro encima: verde para cuidarse, azul para calma y personas, cálida para lo que pide atención o destaca.
 10. El cactus de Hoy es el centro de la app: crece con los días y nunca se achica por una recaída. Sí cambia su flor, que sigue la cuenta actual.
 
 ## Anchos

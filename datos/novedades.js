@@ -2,6 +2,15 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-27-voz-natural", titulo:"Escuchar ahora suena natural", cambios:[
+    "El botón de escuchar lee con una voz grabada, tranquila y cercana, en vez de la voz del teléfono. Es una voz hecha por computador.",
+    "La respiración guiada usa la misma voz.",
+    "Lo que ya escuchaste una vez queda guardado para oírlo sin internet. Si algo todavía no está grabado, lo lee la voz del teléfono."
+  ]},
+  {id:"2026-12-27-ano-nuevo", titulo:"La app se prepara para el Año Nuevo", cambios:[
+    "Se guardaron los colores de Navidad. Hasta el 6 de enero hay fuegos artificiales suaves, una cuenta de los días que faltan y la tarjeta de tus días es una noche con estrellas.",
+    "Los íconos se redibujaron con más detalle y color."
+  ]},
   {id:"2026-12-27-sin-gorros", titulo:"Sin gorros de Navidad", cambios:[
     "El salchicha y el cactus vuelven a verse como siempre, en la portada y en el logo."
   ]},

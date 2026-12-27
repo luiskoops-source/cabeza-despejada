@@ -372,7 +372,7 @@ details summary{cursor:pointer;font-weight:600}
 /* En "Hito alcanzado" la lluvia de corazones va entre el altavoz y la fila: sin esto, el altavoz tapaba "Gracias" */
 .celebra.con-leer>.lluvia+.row{padding-right:40px}
 .con-leer>.leer+input{width:calc(100% - 36px)}
-.leyendo-texto button,.leyendo-texto input,.leyendo-texto select,.leyendo-texto textarea{display:none!important}
+.leyendo-texto button,.leyendo-texto a.llamar,.leyendo-texto a.boton,.leyendo-texto input,.leyendo-texto select,.leyendo-texto textarea{display:none!important}
 
 /* Botones Llamar y Copiar junto a cada número de ayuda */
 .botones-contacto{display:flex;gap:var(--esp-8);flex:none}
@@ -727,12 +727,12 @@ details.aparte>.stack{margin-top:var(--esp-12)}
 .fiestas-card .eyebrow{color:var(--fiesta)}
 .fiestas-card h2{margin:0}
 
-/* ---------- Colores navideños (del 20 de noviembre al 6 de enero) ----------
+/* ---------- Colores navideños (del 20 de noviembre al 25 de diciembre) ----------
    js/app.js renderFiestas pone data-fiestas en <html> durante la temporada, y estas reglas cambian la paleta de toda la app:
    rojo navidad para el botón de ganas y las alertas cálidas, verde pino como acento, bordes dorados en los botones
    y la tarjeta grande de arriba en degradado de rojo a verde. Las pantallas de calma siguen en azul (sus reglas son más específicas).
    Pasada la temporada, data-fiestas se quita y vuelve sola la paleta de siempre. */
-:root[data-fiestas]{
+:root[data-fiestas="navidad"]{
   --bg:#f7ebe1; --surface:#fffaf3; --surface2:#f2dfd3; --line:#e0c4b0;
   --accent:#1f6a35; --accent-ink:#ffffff; --accent-soft:#dcefdf; --accent-sombra:#144a24;
   --warm:#b3261e; --warm-soft:#fadcd6; --warm-ink:#ffffff; --warm-sombra:#7a1712; --warm-texto:#9c231b;
@@ -741,14 +741,14 @@ details.aparte>.stack{margin-top:var(--esp-12)}
   --oro:#c9962b;
   --ganas:#b8801a; --ganas-ink:#241500; /* "con ganas" en el calendario: dorado, para no confundirse con el rojo de "consumo" */
 }
-@media (prefers-color-scheme: dark){ :root[data-fiestas]:not([data-theme="light"]){
+@media (prefers-color-scheme: dark){ :root[data-fiestas="navidad"]:not([data-theme="light"]){
   --bg:#16100f; --surface:#221917; --surface2:#30231f; --line:#4a3530;
   --accent:#7fcf8f; --accent-ink:#0b2412; --accent-soft:#1c3a24; --accent-sombra:#4f9a5f;
   --warm:#ef7a6c; --warm-soft:#45201c; --warm-ink:#2a0b07; --warm-sombra:#a3443a; --warm-texto:#f4a094;
   --hero1:#1d4d2b; --hero2:#0f2918; --hero-ink:#f4eee1;
   --boton:#33261f; --boton-borde:#6b5530; --boton-sombra:#0c0a07;
   --oro:#e6bf5c; --ganas:#e6bf5c; --ganas-ink:#2a1a0c }}
-:root[data-fiestas][data-theme="dark"]{
+:root[data-fiestas="navidad"][data-theme="dark"]{
   --bg:#16100f; --surface:#221917; --surface2:#30231f; --line:#4a3530;
   --accent:#7fcf8f; --accent-ink:#0b2412; --accent-soft:#1c3a24; --accent-sombra:#4f9a5f;
   --warm:#ef7a6c; --warm-soft:#45201c; --warm-ink:#2a0b07; --warm-sombra:#a3443a; --warm-texto:#f4a094;
@@ -756,7 +756,26 @@ details.aparte>.stack{margin-top:var(--esp-12)}
   --boton:#33261f; --boton-borde:#6b5530; --boton-sombra:#0c0a07;
   --oro:#e6bf5c; --ganas:#e6bf5c; --ganas-ink:#2a1a0c }
 /* Detalles dorados: la pestaña activa lleva una rayita dorada y las tarjetas un borde un poco más cálido */
-:root[data-fiestas] .hero{box-shadow:var(--sombra-hero),inset 0 0 0 2px color-mix(in srgb,var(--oro) 55%,transparent)}
+:root[data-fiestas="navidad"] .hero{box-shadow:var(--sombra-hero),inset 0 0 0 2px color-mix(in srgb,var(--oro) 55%,transparent)}
+
+/* ---------- Año Nuevo (del 26 de diciembre al 6 de enero) ----------
+   Los colores de siempre, con la tarjeta de los días convertida en una noche azul con estrellas y detalles dorados */
+:root[data-fiestas="ano-nuevo"]{--hero1:#2a3f7a; --hero2:#121c3d; --hero-ink:#fffaf0; --oro:#b07a12}
+@media (prefers-color-scheme: dark){ :root[data-fiestas="ano-nuevo"]:not([data-theme="light"]){--hero1:#26386c; --hero2:#0e1630; --oro:#f0c75e} }
+:root[data-fiestas="ano-nuevo"][data-theme="dark"]{--hero1:#26386c; --hero2:#0e1630; --oro:#f0c75e}
+[data-fiestas="ano-nuevo"] .hero{position:relative;isolation:isolate}
+[data-fiestas="ano-nuevo"] .hero::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:radial-gradient(circle at 18px 22px,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 92px 64px,#f6d98a 0 1.4px,transparent 2px),radial-gradient(circle at 58px 104px,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 128px 12px,#fff 0 1px,transparent 1.6px);background-size:140px 128px;opacity:.4}
+[data-fiestas="ano-nuevo"] .hero-avance i{background:#f3cf6d}
+[data-fiestas="ano-nuevo"] .hero-hitos .hito.sigue{border-color:#f3cf6d}
+[data-fiestas="ano-nuevo"] .fiestas-card{--fiesta:var(--oro)}
+[data-fiestas="ano-nuevo"] .guirnalda{height:48px;margin:-6px 0 0;background:none}
+[data-fiestas="ano-nuevo"] .guirnalda::before,[data-fiestas="ano-nuevo"] .guirnalda::after{content:none}
+.guirnalda svg{display:block;width:100%;height:100%}
+.destello{fill:none;stroke-width:2.2;stroke-linecap:round}
+.destello.oro{stroke:var(--oro)} .destello.azul{stroke:#4a78c4} .destello.rosa{stroke:#d9728a}
+@media (prefers-reduced-motion:no-preference){ .destello{animation:destello 4.5s ease-out infinite} }
+@keyframes destello{0%{transform:scale(.25);opacity:0}22%{opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:.15}}
+.cuenta-ano{margin:0;text-align:center;font-family:var(--display);font-weight:700;font-size:var(--letra-18);color:var(--oro)}
 
 /* ---------- Más simple (diciembre 2026) ---------- */
 /* El botón de escuchar sigue en su lugar, pero sin caja: acompaña y no compite con el texto */
@@ -820,11 +839,15 @@ label:has(>input[type="checkbox"]){display:inline-flex;align-items:center;gap:va
 .leer{display:grid;place-items:center;color:var(--muted)}
 .leer .ic{width:20px;height:20px}
 .herramienta .ic{margin-bottom:var(--esp-4)}
-/* Insignia: el dibujo de cada línea, dentro de un cuadrito de color. El texto ocupa el espacio que queda */
-.insignia{width:36px;height:36px;flex:none;border-radius:var(--esq-12);display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
-.insignia .ic{width:22px;height:22px}
-.insignia.calido{background:var(--warm-soft);color:var(--warm-texto)}
-.insignia.azul{background:var(--calma-soft);color:var(--calma-texto)}
+/* Dos tonos: el trazo va entero y la parte cerrada (clase "tono" en index.html) lleva el mismo color, suave */
+.ic{--tono:.2}
+.tono{fill:currentColor;fill-opacity:var(--tono,.2)}
+.tabs button[aria-selected="true"] .ic{--tono:.42}
+/* Insignia: el dibujo de cada línea, claro sobre un cuadrito de color lleno con luz desde arriba. El texto ocupa el espacio que queda */
+.insignia{--tinte:var(--accent);width:36px;height:36px;flex:none;border-radius:var(--esq-12);display:grid;place-items:center;color:var(--accent-ink);background:linear-gradient(170deg,color-mix(in srgb,var(--tinte) 84%,#fff),var(--tinte) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 1px 2px rgba(31,28,23,.22)}
+.insignia .ic{width:22px;height:22px;--tono:.3}
+.insignia.calido{--tinte:var(--warm);color:var(--warm-ink)}
+.insignia.azul{--tinte:#2f6795;color:#fff}
 .grupo>summary>span:not(.insignia):not(.nuevo),.tema>summary>span:not(.insignia){flex:1;min-width:0}
 .nuevo{white-space:nowrap;text-transform:none;letter-spacing:0}
 .grupo>summary,.tema.suelto>summary{padding:var(--esp-12)}

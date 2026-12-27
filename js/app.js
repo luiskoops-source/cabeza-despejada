@@ -162,16 +162,27 @@ function renderHoy(){
 }
 
 /* ---------- Fiestas de fin de año ---------- */
-/* Del 20 de noviembre al 6 de enero: la guirnalda de luces arriba de Hoy y la tarjeta con el texto del momento
+/* Del 20 de noviembre al 6 de enero: el adorno arriba de Hoy y la tarjeta con el texto del momento
    (previa, Navidad, entre fiestas, Año Nuevo o después). Fuera de esas fechas, todo queda escondido */
+/* Siete destellos de distinto tamaño. Cada uno es una rueda de doce trazos que se abre y se apaga de a poco */
+function fuegosArtificiales(){
+  const destello=(x,y,r,color,espera)=>{
+    let d=""; for(let i=0;i<12;i++){ const a=i*Math.PI/6, u=Math.cos(a), v=Math.sin(a), f=i%2?.78:1; d+=`M${(u*r*.38).toFixed(1)} ${(v*r*.38).toFixed(1)}L${(u*r*f).toFixed(1)} ${(v*r*f).toFixed(1)}`; }
+    return `<g transform="translate(${x} ${y})"><path class="destello ${color}" style="animation-delay:-${espera}s" d="${d}"/></g>`;
+  };
+  return `<svg viewBox="0 0 328 48" preserveAspectRatio="xMidYMid meet">${destello(22,28,13,"azul",.4)}${destello(66,17,9,"oro",1.9)}${destello(112,29,16,"rosa",2.6)}${destello(166,19,17,"oro",0)}${destello(218,31,12,"azul",1.3)}${destello(262,17,14,"rosa",3.1)}${destello(306,29,12,"oro",2.2)}</svg>`;
+}
 function renderFiestas(){
   const parte=C.temporadaFiestas(new Date()), F=window.FIESTAS||{}, t=parte?F[parte]:null;
   $("guirnalda").hidden=!t; $("fiestasCard").hidden=!t;
-  /* Colores navideños en toda la app mientras dure la temporada (css/estilos.css, data-fiestas) */
-  const raiz=document.documentElement, antes=raiz.hasAttribute("data-fiestas");
-  if(t) raiz.setAttribute("data-fiestas",""); else raiz.removeAttribute("data-fiestas");
-  if(antes!==!!t) aplicarTema(); /* la barra del sistema toma el fondo navideño, o vuelve al de siempre */
+  /* Hasta el 25 de diciembre, colores de Navidad; del 26 al 6 de enero, noche azul y dorado de Año Nuevo (css/estilos.css, data-fiestas) */
+  const raiz=document.documentElement, antes=raiz.getAttribute("data-fiestas"), ahora=!t?null:parte==="previa"||parte==="navidad"?"navidad":"ano-nuevo";
+  if(ahora) raiz.setAttribute("data-fiestas",ahora); else raiz.removeAttribute("data-fiestas");
+  if(antes!==ahora){ aplicarTema(); /* la barra del sistema toma el fondo de la temporada, o vuelve al de siempre */
+    $("guirnalda").innerHTML=ahora==="ano-nuevo"?fuegosArtificiales():""; }
+  const cuenta=C.textoAnoNuevo(new Date()); $("cuentaAno").textContent=cuenta; $("cuentaAno").hidden=!cuenta;
   if(!t) return;
+  $("fiestasEtiqueta").textContent=ahora==="ano-nuevo"?"Año Nuevo":"Fiestas de fin de año";
   $("fiestasTitulo").textContent=t.titulo;
   $("fiestasTexto").textContent=t.texto;
   $("fiestasIdeas").innerHTML=t.ideas.map(i=>`<li>${esc(i)}</li>`).join("");
@@ -481,7 +492,7 @@ function aplicarTema(){
   if(S.tema==="claro") r.setAttribute("data-theme","light"); else if(S.tema==="oscuro") r.setAttribute("data-theme","dark"); else r.removeAttribute("data-theme");
   /* La barra del sistema (arriba, en el celular) toma el color del fondo del tema que quedó activo */
   const oscuro=S.tema==="oscuro"||(S.tema!=="claro"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
-  const fiestas=r.hasAttribute("data-fiestas"); /* en las fiestas, el fondo navideño (css/estilos.css) */
+  const fiestas=r.getAttribute("data-fiestas")==="navidad"; /* en Navidad cambia también el fondo (css/estilos.css) */
   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ m.content=oscuro?(fiestas?"#16100f":"#15120e"):(fiestas?"#f7ebe1":"#f3ecdc"); });
 }
 $("cfgTema").onchange=()=>{ S.tema=$("cfgTema").value; save(); aplicarTema(); };
