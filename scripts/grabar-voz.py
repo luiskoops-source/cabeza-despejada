@@ -27,11 +27,11 @@ def n(x): return num2words(int(x), lang='es')
 FONOS = [(r'\*\s?4141', 'asterisco, cuarenta y uno, cuarenta y uno'), (r'600 360 7777', 'seiscientos, trescientos sesenta, setenta y siete, setenta y siete'),
          (r'\b1412\b', 'catorce doce'), (r'\b1455\b', 'catorce cincuenta y cinco'), (r'\b131\b', 'uno, tres, uno'), (r'\b133\b', 'uno, tres, tres'), (r'\b149\b', 'uno, cuatro, nueve')]
 SIGLAS = {'mdma': 'eme de eme a', 'lsd': 'ele ese de', 'ghb': 'ge hache be', 'gbl': 'ge be ele', 'thc': 'te hache ce', 'cbd': 'ce be de', '2c-b': 'dos ce be', '2cb': 'dos ce be', 'vih': 've i hache',
-          'k2': 'ca dos', 'sms': 'ese eme ese', 'pdf': 'pe de efe', 'uc': 'u ce', 'ia': 'i a', 'pcp': 'pe ce pe', 'oms': 'o eme ese', 'unodc': 'unodec', 'eeuu': 'estados unidos', 'ee.uu.': 'estados unidos', 'dj': 'di yei', 'whatsapp': 'guásap', 'reddit': 'rédit'}
+          'k2': 'ca dos', 'sms': 'ese eme ese', 'pdf': 'pe de efe', 'uc': 'u ce', 'ia': 'i a', 'pcp': 'pe ce pe', 'oms': 'Organización Mundial de la Salud', 'pubmed': 'pab med', 'unodc': 'unodec', 'eeuu': 'estados unidos', 'ee.uu.': 'estados unidos', 'dj': 'di yei', 'whatsapp': 'guásap', 'reddit': 'rédit'}
 def hablado(t):
     t = t.replace('\u2011', '-').replace('’', "'")
     for a, b in FONOS: t = re.sub(a, b, t)
-    t = re.sub(r'https?://\S+|\b[\w-]+\.(com|org|cl|gob|net)\S*', 'el enlace que aparece aquí', t)
+    t = re.sub(r'https?://\S+|\b(?:[\w-]+\.)+(?:com|org|cl|gob|net|gov)\b\S*', 'el enlace que aparece aquí', t)
     t = re.sub(r"[\"'“”«»*☾]", '', t)
     for a, b in SIGLAS.items(): t = re.sub(r'(?<!\w)' + re.escape(a) + r'(?!\w)', b, t, flags=re.I)
     t = re.sub(r'\b(\d{1,2}):(\d{2})\b', lambda m: n(m[1]) + ('' if m[2] == '00' else ' ' + n(m[2])), t)
