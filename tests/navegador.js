@@ -284,7 +284,8 @@ const path = require("path");
   if (await pagina.evaluate(() => !!document.querySelector(".paseo"))) errores.push("El salchicha que corre no se va solo");
   await pagina.evaluate(() => window.paseoSalchicha("yoga")); await pagina.waitForTimeout(300);
   if (!/Perro boca abajo/.test(await pagina.evaluate(() => (document.querySelector(".paseo.yoga .yoga-globo") || {}).textContent || ""))) errores.push("Falta el salchicha haciendo yoga");
-  for (let i = 0; i < 3; i++) await pagina.click(".paseo.yoga", { force: true });
+  /* Los tres toques van seguidos dentro de la página: el salchicha se va solo a los 7 segundos, y en un computador lento la prueba llegaba tarde */
+  await pagina.evaluate(() => { const s = document.querySelector(".paseo.yoga"); for (let i = 0; s && i < 3; i++) s.click(); });
   if ((await pagina.evaluate(() => document.querySelectorAll(".paseo-corazon").length)) < 3) errores.push("Tocar varias veces al salchicha no suelta varios corazones");
   await pagina.waitForFunction(() => !document.querySelector(".paseo"), null, { timeout: 12000 });
   /* 6-d. El Modo calma y la respiración son azules, y la barra del sistema toma ese color mientras están abiertos */

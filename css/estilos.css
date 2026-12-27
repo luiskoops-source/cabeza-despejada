@@ -835,6 +835,8 @@ label:has(>input[type="checkbox"]){display:inline-flex;align-items:center;gap:va
 .hero{display:block}
 .hero>*+*,.hero .soloDejar>*+*{margin-top:var(--esp-8)}
 .hero-cactus{float:right;width:132px;height:132px;padding:0;margin:0 0 var(--esp-8) var(--esp-8);border:0;border-radius:50%;background:transparent;position:relative;z-index:1}
+/* En teléfonos muy angostos (320 px), un poco más chico para que el reloj no lo toque */
+@media (max-width:350px){ .hero-cactus{width:104px;height:104px} }
 .hero-cactus svg{display:block;width:100%;height:100%;border-radius:50%}
 .hero-cactus:active{transform:scale(.96)}
 .hero .hero-cactus+*{margin-top:0}
