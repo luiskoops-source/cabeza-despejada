@@ -169,7 +169,6 @@ function renderFiestas(){
   $("guirnalda").hidden=!t; $("fiestasCard").hidden=!t;
   /* Colores navideños en toda la app mientras dure la temporada (css/estilos.css, data-fiestas) */
   const raiz=document.documentElement, antes=raiz.hasAttribute("data-fiestas");
-  raiz.toggleAttribute("data-gorros",C.llevaGorro(new Date())); /* gorros en la portada y el logo, del 23 al 25 de diciembre */
   if(t) raiz.setAttribute("data-fiestas",""); else raiz.removeAttribute("data-fiestas");
   if(antes!==!!t) aplicarTema(); /* la barra del sistema toma el fondo navideño, o vuelve al de siempre */
   if(!t) return;

@@ -4,7 +4,7 @@ const fs=require("fs");
 const path=require("path");
 const css=fs.readFileSync(path.join(__dirname,"..","css","estilos.css"),"utf8").replace(/\/\*[\s\S]*?\*\//g,"");
 /* Dibujos y animaciones: tienen medidas propias, no entran en la revisión */
-const DIBUJOS=/portada|paseo|yoga|polvo|\.compa\b|mini-cactus|guirnalda|lluvia|curita|respira-pareja|perro-respira|mati-globo|mati-estado|\.gorro|\.chart|\.dot|\.cal div|mark/;
+const DIBUJOS=/portada|paseo|yoga|polvo|\.compa\b|mini-cactus|guirnalda|lluvia|curita|respira-pareja|perro-respira|mati-globo|mati-estado|\.chart|\.dot|\.cal div|mark/;
 const fallas=[];
 for(const [,selector,cuerpo] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)){
   if(DIBUJOS.test(selector)) continue;

@@ -2,6 +2,9 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-27-sin-gorros", titulo:"Sin gorros de Navidad", cambios:[
+    "El salchicha y el cactus vuelven a verse como siempre, en la portada y en el logo."
+  ]},
   {id:"2026-12-27-cactus-angosto", titulo:"El contador se lee bien en teléfonos angostos", cambios:[
     "En pantallas muy angostas, el cactus es un poco más chico y ya no toca las horas, los minutos y los segundos."
   ]},
