@@ -147,6 +147,12 @@ const path = require("path");
   /* 5c. Escuchar: hay botones de parlante si el navegador tiene voz */
   const conVoz = await pagina.evaluate(() => "speechSynthesis" in window);
   if (conVoz) { const nb = await pagina.evaluate(() => document.querySelectorAll(".leer").length); if (nb < 5) errores.push("Faltan botones de Escuchar: " + nb); }
+  /* 5d. Al salir de una pantalla completa, la voz deja de leer (js/escuchar.js) */
+  if (conVoz) {
+    await pagina.click('[data-tab="hoy"]'); await pagina.click("#openCrave"); await pagina.click("#pasoCard > .leer");
+    await pagina.click("#closeCrave"); await pagina.waitForTimeout(100);
+    if ((await pagina.getAttribute("#pasoCard > .leer", "aria-label")) !== "Escuchar esta parte") errores.push("La voz sigue leyendo después de salir del Modo ganas");
+  }
   /* 6. Sin scroll horizontal en celular */
   const ancho = await pagina.evaluate(() => document.documentElement.scrollWidth);
   if (ancho > 400) errores.push("La página se desborda a lo ancho: " + ancho + "px");

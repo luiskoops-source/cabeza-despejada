@@ -775,7 +775,7 @@ details.aparte>.stack{margin-top:var(--esp-12)}
 .destello.oro{stroke:var(--oro)} .destello.azul{stroke:#4a78c4} .destello.rosa{stroke:#d9728a}
 @media (prefers-reduced-motion:no-preference){ .destello{animation:destello 4.5s ease-out infinite} }
 @keyframes destello{0%{transform:scale(.25);opacity:0}22%{opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:.15}}
-.cuenta-ano{margin:0;text-align:center;font-family:var(--display);font-weight:700;font-size:var(--letra-18);color:var(--oro)}
+.cuenta-ano{margin:0;text-align:center;font-family:var(--display);font-weight:700;font-size:var(--letra-18);color:color-mix(in srgb,var(--oro) 68%,var(--fg))} /* dorado con algo del color del texto, para que se lea bien */
 
 /* ---------- Más simple (diciembre 2026) ---------- */
 /* El botón de escuchar sigue en su lugar, pero sin caja: acompaña y no compite con el texto */

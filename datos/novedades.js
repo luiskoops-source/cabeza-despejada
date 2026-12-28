@@ -2,6 +2,10 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-28-voz-se-detiene", titulo:"La voz se detiene cuando sales", cambios:[
+    "Si estabas escuchando algo en el Modo ganas, el Modo calma u otra pantalla completa, al tocar Salir la voz se calla. Antes seguía leyendo.",
+    "La cuenta de los días para el Año Nuevo se lee mejor en modo claro."
+  ]},
   {id:"2026-12-27-voz-natural", titulo:"Escuchar ahora suena natural", cambios:[
     "El botón de escuchar lee con una voz grabada, tranquila y cercana, en vez de la voz del teléfono. Es una voz hecha por computador.",
     "La respiración guiada usa la misma voz.",

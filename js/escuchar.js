@@ -141,5 +141,8 @@
   /* Al cambiar de pestaña o cerrar la app, se calla */
   document.querySelectorAll('.tabs [role="tab"]').forEach(t=>t.addEventListener("click",detener));
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) detener(); });
+  /* También al abrir o cerrar una pantalla completa (Modo ganas, Modo calma...): lo que se leía ya no está a la vista */
+  const alCambiar=new MutationObserver(()=>{ if(leyendo) detener(); });
+  document.querySelectorAll(".crave").forEach(p=>alCambiar.observe(p,{attributes:true,attributeFilter:["hidden"]}));
   if(voz) voz.getVoices(); /* Pide la lista de voces de antemano: en Android llega con un pequeño atraso */
 })();
