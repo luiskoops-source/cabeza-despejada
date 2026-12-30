@@ -45,7 +45,8 @@ const path = require("path");
     await pagina.click(`[data-tab="${t}"]`);
     const r = await pagina.evaluate(() => {
       const chicos = [...document.querySelectorAll(".screen.active button, .screen.active select, .screen.active summary, .screen.active a.boton, .screen.active a.llamar")].filter(e => {
-        const c = e.getBoundingClientRect(), minimo = e.classList.contains("chip") ? 40 : 48;
+        /* offsetWidth y offsetHeight dan la medida real aunque la tarjeta todavía esté creciendo por su animación (como la de un hito) */
+        const c = { width: e.offsetWidth, height: e.offsetHeight }, minimo = e.classList.contains("chip") ? 40 : 48;
         return e.checkVisibility() && c.width && (c.height < minimo - .5 || c.width < (e.matches(".chip,.logo-boton") ? 40 : 48) - .5) && !e.classList.contains("logo-boton");
       }).map(e => (e.id || e.className || e.tagName) + " «" + e.textContent.trim().slice(0, 25) + "»");
       return { chicos: [...new Set(chicos)].slice(0, 8), sobra: document.documentElement.scrollWidth - innerWidth };
