@@ -14,7 +14,9 @@ const path = require("path");
   /* 1. Primera vez: bienvenida visible */
   if (!(await pagina.isVisible("#welcome"))) errores.push("La bienvenida no aparece la primera vez");
   await pagina.selectOption("#welcomeSust", "cocaina");
-  await pagina.fill("#welcomeDay0", "2026-10-01");
+  /* El Día 0 de ejemplo es siempre 20 días atrás: con una fecha fija, la prueba cambiaba sola al cumplirse un hito o pasar los 90 días */
+  const dia0 = new Date(); dia0.setDate(dia0.getDate() - 20);
+  await pagina.fill("#welcomeDay0", dia0.toLocaleDateString("sv-SE"));
   /* 1-. Sin confirmar la edad no se puede empezar */
   await pagina.click("#welcomeGo"); await pagina.waitForTimeout(100);
   if (!(await pagina.isVisible("#welcome"))) errores.push("Se pudo empezar sin confirmar que es mayor de 18");
