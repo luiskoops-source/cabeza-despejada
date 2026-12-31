@@ -459,6 +459,23 @@ function textoAnoNuevo(fecha){
   return "";
 }
 
+/* Cuenta regresiva del 31 de diciembre: cuánto falta para las 00:00 en Chile (zona America/Santiago), esté donde esté el teléfono.
+   Devuelve {horas, minutos, segundos, ano} mientras en Chile sea 31 de diciembre; cualquier otro día, null.
+   Mira el reloj de Chile y resta: así no hay que saber cuántas horas de diferencia hay con otros países. */
+function cuentaAnoNuevoChile(fecha){
+  if(!(fecha instanceof Date)||isNaN(fecha)) return null;
+  let p={};
+  try{
+    new Intl.DateTimeFormat("en-US",{timeZone:"America/Santiago",hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"})
+      .formatToParts(fecha).forEach(x=>{ p[x.type]=Number(x.value); });
+  }catch(e){ /* un teléfono muy antiguo sin zonas horarias: se usa su propio reloj */
+    p={year:fecha.getFullYear(),month:fecha.getMonth()+1,day:fecha.getDate(),hour:fecha.getHours(),minute:fecha.getMinutes(),second:fecha.getSeconds()};
+  }
+  if(p.month!==12||p.day!==31) return null;
+  const faltan=86400-(p.hour*3600+p.minute*60+p.second);
+  return { horas:Math.floor(faltan/3600), minutos:Math.floor(faltan%3600/60), segundos:faltan%60, ano:p.year+1 };
+}
+
 /* Fiestas de fin de año: en qué parte de la temporada estamos, según el día (mes y día locales).
    "previa" del 20 de noviembre al 23 de diciembre, "navidad" el 24 y 25, "entre" del 26 al 30,
    "anonuevo" el 31 y la madrugada del 1, "primero" el 1 de enero desde las 6:00, "despues" del 2 al 6 de enero. Fuera de eso, null (no hay temporada). */
@@ -479,7 +496,7 @@ function temporadaFiestas(fecha){
   return null;
 }
 
-const Calculos={ textoAnoNuevo, fechaTexto, diaDe, diaPico, diasDesde, diasDesdeHora, dineroAhorrado, horasTrabajo, rachaMasLarga, suenoVsGanas, horaPico, resumenSemana, hitos, semanaReduccion, calendario, limpiosAcumulados, avanzarHistoria, siguienteCapitulo, historiaDelDia, enlaceCodigoPastilla, recordatorioICS, enlaceGoogleCalendar, proximoDiaSemana, horaRecordatorio, fase478, faseTos, faseOlfatea, faseHablar, faseNervios, duracionNervios, fasePranayama, duracionPranayama, duracionHablar, tamanoCactus, esMadrugada, minutosRato, momentoSalida, momentoViernes, mananaSabado, novedadesPendientes, consumosTrasDiscusion, resumenCalma, temporadaFiestas, HITOS, pesos };
+const Calculos={ textoAnoNuevo, cuentaAnoNuevoChile, fechaTexto, diaDe, diaPico, diasDesde, diasDesdeHora, dineroAhorrado, horasTrabajo, rachaMasLarga, suenoVsGanas, horaPico, resumenSemana, hitos, semanaReduccion, calendario, limpiosAcumulados, avanzarHistoria, siguienteCapitulo, historiaDelDia, enlaceCodigoPastilla, recordatorioICS, enlaceGoogleCalendar, proximoDiaSemana, horaRecordatorio, fase478, faseTos, faseOlfatea, faseHablar, faseNervios, duracionNervios, fasePranayama, duracionPranayama, duracionHablar, tamanoCactus, esMadrugada, minutosRato, momentoSalida, momentoViernes, mananaSabado, novedadesPendientes, consumosTrasDiscusion, resumenCalma, temporadaFiestas, HITOS, pesos };
 if(typeof module!=="undefined"&&module.exports) module.exports=Calculos;
 else raiz.Calculos=Calculos;
 })(typeof window!=="undefined"?window:globalThis);

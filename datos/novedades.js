@@ -2,6 +2,10 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2026-12-31-cuenta-regresiva", titulo:"Cuenta regresiva para el Año Nuevo", cambios:[
+    "El 31 de diciembre, arriba de Hoy hay un reloj que baja segundo a segundo hasta las 00:00 de Chile. A medianoche cambia solo a \"Feliz 2027\".",
+    "Esa noche, la línea \"Año Nuevo\" parte abierta, con el plan para la noche a la vista."
+  ]},
   {id:"2026-12-28-voz-se-detiene", titulo:"La voz se detiene cuando sales", cambios:[
     "Si estabas escuchando algo en el Modo ganas, el Modo calma u otra pantalla completa, al tocar Salir la voz se calla. Antes seguía leyendo.",
     "La cuenta de los días para el Año Nuevo se lee mejor en modo claro."

@@ -28,6 +28,14 @@ prueba("el 27 de diciembre faltan 5 días",()=>assert.strictEqual(C.textoAnoNuev
 prueba("el 31 dice mañana",()=>assert.strictEqual(C.textoAnoNuevo(new Date(2026,11,31)),"Mañana empieza 2027"));
 prueba("el 1 y el 6 de enero",()=>{ assert.strictEqual(C.textoAnoNuevo(new Date(2027,0,1)),"Feliz 2027"); assert.strictEqual(C.textoAnoNuevo(new Date(2027,0,6)),"2027 recién empieza"); });
 prueba("el 7 de enero ya no se muestra",()=>assert.strictEqual(C.textoAnoNuevo(new Date(2027,0,7)),""));
+console.log("cuentaAnoNuevoChile");
+/* En verano Chile va 3 horas detrás de la hora universal (UTC): las 00:00 del 1 de enero en Chile son las 03:00 UTC */
+prueba("el 31 a las 17:45 de Chile faltan 6 h 15 min",()=>assert.deepStrictEqual(C.cuentaAnoNuevoChile(new Date(Date.UTC(2026,11,31,20,45,0))),{horas:6,minutos:15,segundos:0,ano:2027}));
+prueba("un segundo antes de la medianoche de Chile falta 1 segundo",()=>assert.deepStrictEqual(C.cuentaAnoNuevoChile(new Date(Date.UTC(2027,0,1,2,59,59))),{horas:0,minutos:0,segundos:1,ano:2027}));
+prueba("a las 00:00 de Chile ya no hay cuenta",()=>assert.strictEqual(C.cuentaAnoNuevoChile(new Date(Date.UTC(2027,0,1,3,0,0))),null));
+prueba("el 30 de diciembre en Chile todavía no hay cuenta",()=>assert.strictEqual(C.cuentaAnoNuevoChile(new Date(Date.UTC(2026,11,31,2,59,59))),null));
+prueba("la cuenta parte a las 00:00 del 31 en Chile, con 24 horas",()=>assert.deepStrictEqual(C.cuentaAnoNuevoChile(new Date(Date.UTC(2026,11,31,3,0,0))),{horas:24,minutos:0,segundos:0,ano:2027}));
+prueba("una fecha inválida no rompe la cuenta",()=>{ assert.strictEqual(C.cuentaAnoNuevoChile(new Date("x")),null); assert.strictEqual(C.cuentaAnoNuevoChile("2026-12-31"),null); });
 console.log("temporadaFiestas");
 prueba("el 19 de noviembre todavía no hay fiestas",()=>assert.strictEqual(C.temporadaFiestas(new Date(2026,10,19)),null));
 prueba("el 20 de noviembre parte la previa",()=>assert.strictEqual(C.temporadaFiestas(new Date(2026,10,20)),"previa"));

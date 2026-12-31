@@ -181,11 +181,27 @@ function renderFiestas(){
   if(antes!==ahora){ aplicarTema(); /* la barra del sistema toma el fondo de la temporada, o vuelve al de siempre */
     $("guirnalda").innerHTML=ahora==="ano-nuevo"?fuegosArtificiales():""; }
   const cuenta=C.textoAnoNuevo(new Date()); $("cuentaAno").textContent=cuenta; $("cuentaAno").hidden=!cuenta;
+  relojAnoNuevo();
   if(!t) return;
   $("fiestasEtiqueta").textContent=ahora==="ano-nuevo"?"Año Nuevo":"Fiestas de fin de año";
   $("fiestasTitulo").textContent=t.titulo;
   $("fiestasTexto").textContent=t.texto;
   $("fiestasIdeas").innerHTML=t.ideas.map(i=>`<li>${esc(i)}</li>`).join("");
+}
+/* El 31 de diciembre, la frase de arriba de Hoy es un reloj que baja hasta las 00:00 de Chile (Calculos.cuentaAnoNuevoChile).
+   Se actualiza cada segundo. Cuando llega a cero se apaga solo y vuelve la frase de siempre ("Feliz 2027"). No guarda nada. */
+let tAnoNuevo=null;
+const dosCifras=n=>String(n).padStart(2,"0");
+function relojAnoNuevo(){
+  const c=C.cuentaAnoNuevoChile(new Date());
+  if(!c){ /* no es 31 en Chile, o ya pasó la medianoche */
+    if(tAnoNuevo){ clearInterval(tAnoNuevo); tAnoNuevo=null; renderFiestas(); } /* recién llegó a cero: se pone la frase del día */
+    return;
+  }
+  /* Los números usan cifras del mismo ancho (clase cuenta-num) para que la frase no baile al cambiar */
+  $("cuentaAno").innerHTML=`Faltan <span class="cuenta-num">${c.horas} h ${dosCifras(c.minutos)} min ${dosCifras(c.segundos)} s</span> para ${c.ano} <span class="cuenta-zona">Hora de Chile</span>`;
+  $("cuentaAno").hidden=false;
+  if(!tAnoNuevo) tAnoNuevo=setInterval(relojAnoNuevo,1000);
 }
 /* Los botones llevan a lo que ya existe: Antes de salir (en Noche) y las frases para poner límites (en Saber) */
 const irATarjeta=(tab,id)=>{ irA(tab); setTimeout(()=>{ const el=$(id); if(el) irHasta(el,{behavior:"smooth",block:"start"}); },150); };

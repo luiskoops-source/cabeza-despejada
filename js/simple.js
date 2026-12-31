@@ -12,7 +12,7 @@
   const MAPA={
     "s-hoy":[
       ["planViernesCard","Mi plan de viernes",()=>document.getElementById("pvLista").children.length>0], /* si ya hay plan, parte abierto */
-      ["fiestasCard",LINEA_FIESTAS],
+      ["fiestasCard",LINEA_FIESTAS,()=>Calculos.temporadaFiestas(new Date())==="anonuevo"], /* la noche del 31 parte abierta: el plan queda a la vista */
       {grupo:"Leer algo hoy",temas:[["buenaDia","Mensaje y buena noticia del día"],["historiaCard","La historia de Mati"],["loQueViene","Lo que viene en estos días"],["soloLine","No estás solo en esto"]]},
       {grupo:"Anotar mi día",temas:[["checkinForm","Cómo amanecí"],["aprendiCard","Lo que aprendí"],["calmaCard","Un día en calma"]]},
       {grupo:"Mi plan y mis ajustes",temas:[["planText","Mi plan, hora de salida y avisos"],["reasons","Mis razones"],["wkClean","Esta semana y mi racha"],["saved","Mi dinero"],["day0","Ajustar mi Día 0 y configuración"]]}

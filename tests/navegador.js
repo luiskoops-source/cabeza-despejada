@@ -381,6 +381,7 @@ const path = require("path");
   };
   await conFecha("2026-12-24T12:00:00", "navidad");
   await conFecha("2026-12-27T12:00:00", "ano-nuevo");
+  await conFecha("2026-12-31T12:00:00", "ano-nuevo"); /* el 31 la cuenta es el reloj hasta la medianoche de Chile, y también se ve */
   await conFecha("2027-01-07T12:00:00", null);
   await conFecha("2026-07-15T12:00:00", null);
   await navegador.close();
