@@ -589,6 +589,15 @@ a.llamar{background:var(--accent);color:var(--accent-ink);border-radius:var(--es
   --accent:#8cbbe2; --accent-ink:#0b1a28; --accent-soft:#1c3349; --accent-sombra:#5b89b0; --aire:#cfe3f2; --halo:rgba(140,187,226,.11); --boton:#24364c; --boton-borde:#344b66; --boton-sombra:#060b11 }
 /* Un degradado muy leve, como cielo de mañana: más claro arriba */
 #calma,#respira,#rato,#discusion{background:linear-gradient(180deg,var(--surface) 0%,var(--bg) 45%)}
+/* Solo quiero dormir: azul de noche siempre, también con el tema claro. Una pantalla blanca despierta; esta acompaña a cerrar los ojos */
+#dormir,:root[data-theme="dark"] #dormir{
+  --bg:#0b121c; --surface:#131d2a; --surface2:#1a2636; --fg:#d9e1ea; --muted:#a2b2c3; --line:#2b3b4f;
+  --accent:#8db6da; --accent-ink:#0d1a27; --accent-soft:#1e3246; --accent-sombra:#5c86ab; --bad:#ec9c93;
+  --sombra:none; --boton:#1c2b3d; --boton-borde:#344b66; --boton-sombra:#060b11;
+  color:var(--fg); color-scheme:dark; background:var(--bg)}
+#dormir .paso-texto{min-height:0}
+#dormirAlarma{border-color:var(--bad)}
+#dormirAlarma>.eyebrow{color:var(--bad)}
 /* El círculo de la calma: borde más fino y un halo que crece con la inhalación, más lento y blando que el del Modo ganas */
 #calma .breath{margin:var(--esp-32) auto;color:var(--warm-texto);border-width:2px;box-shadow:0 0 0 0 var(--halo);transition:transform 4s ease-in-out,box-shadow 4s ease-in-out}
 #calma .breath.in{box-shadow:0 0 0 22px var(--halo)}
@@ -637,7 +646,7 @@ a.llamar{background:var(--accent);color:var(--accent-ink);border-radius:var(--es
 @media (prefers-reduced-motion:no-preference){
   .screen.active{animation:aparece .28s ease-out}
   .crave:not([hidden]){animation:aparece-suave .35s ease-out}
-  #calma:not([hidden]){animation-duration:.6s}
+  #calma:not([hidden]),#dormir:not([hidden]){animation-duration:.6s}
 }
 @keyframes aparece{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes aparece-suave{from{opacity:0}to{opacity:1}}

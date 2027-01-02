@@ -243,7 +243,10 @@
     <details id="volverTodos"><summary class="small">Ver todos los cuidados para 48 horas</summary><div class="stack" id="volverList"></div></details>
     <!-- Siempre a la vista: las mismas señales de "Cuándo llamar al 131 sin pensarlo" (Ayuda) -->
     <div class="contact"><div><div class="eyebrow">Dolor en el pecho, latidos que no bajan, convulsiones o mucha confusión: llama sin pensarlo</div><b>131</b></div><button data-copy="131">Copiar</button></div>
-    <button class="ghost" id="volverCalma">Me siento paranoico o raro</button>
+    <div class="row">
+      <button class="ghost" type="button" data-dormir>Solo quiero dormir</button>
+      <button class="ghost" id="volverCalma">Me siento paranoico o raro</button>
+    </div>
     <!-- Lo avanzado. Si todavía no hay días que mostrar, no aparece un 0 (js/app.js, renderVolver) -->
     <div class="tiles" id="volverNumeros">
       <div class="tile"><div class="v num" id="volverTotal">0</div><div class="l">días sin consumir desde que usas la app</div></div>
@@ -522,6 +525,7 @@
     <div class="row">
       <button class="primary" id="nocheCalma">Me siento paranoico</button>
       <button id="nocheGanas">Tengo ganas</button>
+      <button type="button" id="openDormir" data-dormir>Solo quiero dormir</button>
       <button type="button" data-respira="478">Respirar 4&#8209;7&#8209;8</button>
       <button id="nocheAuxilios">Alguien está mal</button>
     </div>
@@ -1167,6 +1171,43 @@
   </div>
 </div>
 
+<!-- SOLO QUIERO DORMIR: para quien llega agotado, después de consumir o de varias horas sin dormir.
+     Siempre oscura, también con el tema claro, para no despertar más. Un paso a la vez (js/app.js, DORMIR). No guarda nada.
+     Va antes del Modo calma y de la Respiración a propósito: las dos se abren encima de esta -->
+<div class="crave" id="dormir" role="dialog" aria-modal="true" aria-labelledby="dormirTitulo" hidden>
+  <div class="inner">
+    <div class="row" style="justify-content:space-between">
+      <span class="pill">Descansar</span>
+      <button class="ghost" type="button" id="dormirCerrar">Salir</button>
+    </div>
+    <h1 id="dormirTitulo">Ahora solo hay que descansar</h1>
+    <p class="muted">Lo demás puede esperar. No tienes que entender ni arreglar nada hoy.</p>
+    <div class="card" id="dormirPaso">
+      <p class="eyebrow">Ahora, solo esto <span class="pill" id="dormirCuenta"></span></p>
+      <div id="dormirCaja" role="status" aria-live="polite" tabindex="-1">
+        <p class="paso-texto" id="dormirTexto"></p>
+        <p class="small" id="dormirPor"></p>
+      </div>
+      <button class="ghost" type="button" id="dormirCopiar" hidden>Copiar mensaje</button>
+      <div class="row">
+        <button class="primary" type="button" id="dormirHecho">Hecho</button>
+        <button class="ghost" type="button" id="dormirOtro">Ahora no, otro</button>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" data-respira="478">Respirar 4&#8209;7&#8209;8</button>
+      <button type="button" id="dormirMiedo">Tengo miedo o escucho cosas</button>
+    </div>
+    <!-- Siempre a la vista: las señales con las que no hay que acostarse a esperar -->
+    <div class="card" id="dormirAlarma">
+      <p class="eyebrow">No te acuestes a esperar</p>
+      <p class="small">Si tienes dolor en el pecho, falta de aire, latidos que no bajan, fiebre, convulsiones o mucha confusión, llama al 131.</p>
+      <div class="contact"><div><div class="eyebrow">Emergencia</div><b>131</b></div><button data-copy="131">Copiar</button></div>
+      <div class="contact"><div><div class="eyebrow">Si piensas en hacerte daño, aquí te atienden a toda hora</div><b>*4141</b></div><button data-copy="*4141">Copiar</button></div>
+    </div>
+  </div>
+</div>
+
 <!-- MODO CALMA: para una crisis de paranoia o psicosis en curso -->
 <div class="crave" id="calma" role="dialog" aria-modal="true" aria-labelledby="calmaTitulo" hidden>
   <div class="inner">
@@ -1197,6 +1238,7 @@
         <li>Escríbele a alguien de confianza: "tomé algo, no he dormido, me siento paranoico, ¿me acompañas un rato?".</li>
         <li>Cuando puedas, duerme. Es lo que lo termina.</li>
       </ol>
+      <button type="button" id="calmaDormir">Ya bajó un poco: ir a descansar</button>
     </div>
     <div class="card" style="border-color:var(--bad)">
       <p class="eyebrow" style="color:var(--bad)">Llama al 131 si</p>

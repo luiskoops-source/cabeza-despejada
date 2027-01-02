@@ -37,6 +37,8 @@ const orden=(pantalla,id)=>pantalla==="s-ayuda"||!pantalla||pantalla==="s-noche"
         card.querySelectorAll("details").forEach(d=>{ d.open=true; });
         cerrado.concat(window.textosVoz.textoDe(card)).forEach(t=>o.push([pantalla,id,window.textosVoz.claveVoz(t),t]));
       });
+      /* Solo quiero dormir muestra un paso a la vez: la lista completa sale de js/app.js (DORMIR) */
+      (window.FRASES_DORMIR||[]).forEach(t=>o.push(["s-noche","dormir",window.textosVoz.claveVoz(t),t]));
       (window.FRASES_RESPIRA||[]).forEach(t=>o.push(["s-ayuda","respira",window.textosVoz.claveVoz(t),t]));
       return o;
     },FUERA);

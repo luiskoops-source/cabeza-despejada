@@ -571,9 +571,9 @@ $("porQue").onclick=()=>{
   b.classList.remove("abraza"); void b.offsetWidth; if(abrir) b.classList.add("abraza"); /* reinicia el apretón */
 };
 $("porQueOk").onclick=()=>$("porQue").click();
-/* Pantallas completas (Modo calma, Respiración, Un rato contigo, Después de una discusión, Modo ganas, PIN): mientras una está abierta, la barra del sistema
+/* Pantallas completas (Modo calma, Respiración, Solo quiero dormir, Un rato contigo, Después de una discusión, Modo ganas, PIN): mientras una está abierta, la barra del sistema
    toma su color de fondo, así el azul de la calma llega hasta arriba sin un corte crema. Al cerrarla, vuelve el del tema. */
-const pantallasCompletas=["calma","respira","rato","discusion","crave","lock"].map($).filter(Boolean);
+const pantallasCompletas=["calma","respira","dormir","rato","discusion","crave","lock"].map($).filter(Boolean);
 function colorBarra(){
   const abierta=pantallasCompletas.find(el=>!el.hidden);
   if(!abierta){ aplicarTema(); return; }
@@ -905,6 +905,7 @@ function indice(){
    {t:"Después de una discusión",b:"Para el rato después de una pelea con la familia, la pareja o alguien cercano. Si hubo violencia: 133, 149 y 1455.",abrir:"openDiscusion"},
    {t:"Modo ganas",b:"Cuando tienes ganas de consumir: un reloj para que la ola baje, tus razones y qué hacer mientras.",abrir:"openCrave"},
    {t:"Modo calma",b:"Si te sientes paranoico o raro después de consumir: acompañamiento para bajar.",abrir:"openCalma"},
+   {t:"Solo quiero dormir",b:"Para cuando estás agotado después de consumir, no has dormido o no logras descansar: un paso a la vez, con la pantalla oscura.",abrir:"openDormir"},
    {t:"Una carta que no se envía",b:"Escribir lo que no le dijiste a alguien de tu familia o a una pareja. Queda solo en tu teléfono.",abrir:"cartaCard"}
   ].forEach(h=>it.push(Object.assign({tipo:"Herramienta"},h)));
   return it;
@@ -1546,7 +1547,42 @@ $("openCalma").onclick=()=>{
   addEvent("calma",{});
   pedirPantalla();
 };
-$("closeCalma").onclick=()=>{ soltarPantalla(); $("calma").hidden=true; document.body.style.overflow=""; clearInterval(bIntC); };
+$("closeCalma").onclick=()=>{ soltarPantalla(); $("calma").hidden=true; if(!document.querySelector(".crave:not([hidden])")) document.body.style.overflow=""; clearInterval(bIntC); };
+
+/* ---------- Solo quiero dormir ---------- */
+/* Para quien llega agotado (#dormir en index.html). Un paso a la vez, sin lista ni metas.
+   No anota nada en el historial: la persona viene a descansar, no a registrar. Cada vez que se abre, parte de nuevo.
+   Sin dosis: sobre remedios solo se dice "como te los indicaron". mensaje (opcional): un texto listo para copiar. */
+const DORMIR=[
+  {t:"Toma agua y come algo suave",por:"Después de consumir, el cuerpo queda deshidratado y con el azúcar baja. Con un poco basta."},
+  {t:"No tomes nada más para bajar ni para forzar el sueño",por:"Ni más sustancia, ni alcohol, ni pastillas de más. Juntar alcohol, pastillas para dormir o remedios fuertes para el dolor puede frenar la respiración. Lo que te recetaron, solo como te lo indicaron. Si tienes dudas, Salud Responde: 600 360 7777."},
+  {t:"Avísale a alguien",por:"A alguien de la casa o por mensaje. No tienes que explicar nada más que esto: \"No me siento bien y voy a tratar de dormir. ¿Me vienes a ver o me escribes en un rato?\"",mensaje:"No me siento bien y voy a tratar de dormir. ¿Me vienes a ver o me escribes en un rato?"},
+  {t:"Baja la luz y silencia el teléfono",por:"Déjalo cerca por si necesitas pedir ayuda, pero boca abajo. Si mañana puedes, duerme sin alarma."},
+  {t:"Acuéstate de lado, aunque no tengas sueño",por:"Si el sueño tarda, no lo pelees. Quédate recostado y suelta el aire lento: descansar con los ojos cerrados también ayuda."}
+];
+const DORMIR_FIN={t:"Ya está. Puedes cerrar los ojos.",por:"Por hoy no falta nada más. Lo que sigue se ve después, con la cabeza descansada."};
+window.FRASES_DORMIR=DORMIR.concat(DORMIR_FIN).flatMap(x=>[x.t,x.por]); /* para grabarlas (scripts/textos-voz.js) */
+let dormirFaltan=[]; /* los pasos que quedan, en orden. "Hecho" saca el primero; "Ahora no, otro" lo manda al final */
+function mostrarDormir(){
+  const x=dormirFaltan[0], n=dormirFaltan.length;
+  $("dormirCuenta").textContent=x?(n===1?"Queda 1":"Quedan "+n):"Listo ✓";
+  $("dormirTexto").textContent=(x||DORMIR_FIN).t;
+  $("dormirPor").textContent=(x||DORMIR_FIN).por;
+  $("dormirCopiar").hidden=!(x&&x.mensaje);
+  $("dormirHecho").hidden=!x;
+  $("dormirOtro").hidden=n<2;
+}
+function abrirDormir(){
+  dormirFaltan=DORMIR.slice(); mostrarDormir();
+  $("dormir").hidden=false; document.body.style.overflow="hidden"; $("dormir").scrollTop=0;
+}
+document.querySelectorAll("[data-dormir]").forEach(b=>b.onclick=abrirDormir);
+$("dormirHecho").onclick=()=>{ dormirFaltan.shift(); mostrarDormir(); if(!dormirFaltan.length) $("dormirCaja").focus({preventScroll:true}); };
+$("dormirOtro").onclick=()=>{ dormirFaltan.push(dormirFaltan.shift()); mostrarDormir(); };
+$("dormirCopiar").onclick=()=>{ if(dormirFaltan[0]) copyText(dormirFaltan[0].mensaje); };
+$("dormirMiedo").onclick=()=>$("openCalma").click(); /* el Modo calma se abre encima; al salir, se vuelve a esta pantalla */
+$("calmaDormir").onclick=()=>{ $("closeCalma").click(); abrirDormir(); };
+$("dormirCerrar").onclick=()=>{ $("dormir").hidden=true; if(!document.querySelector(".crave:not([hidden])")) document.body.style.overflow=""; };
 
 /* ---------- Después de una discusión ---------- */
 /* Pantalla para el rato justo después de una pelea con la familia, la pareja o alguien cercano (#discusion en index.html).
@@ -1678,7 +1714,7 @@ function abrirAtajo(){ if(!atajoPendiente) return; const a=atajoPendiente; atajo
 
 /* ---------- Pantallas completas y lectores de pantalla ---------- */
 /* PIN, Modo ganas, Modo calma, Después de una discusión, Un rato contigo y Respiración (las .crave de index.html)
-   son ventanas (role="dialog"). Al abrirse, el foco pasa a su título para que el lector de pantalla lo diga;
+   y Solo quiero dormir son ventanas (role="dialog"). Al abrirse, el foco pasa a su título para que el lector de pantalla lo diga;
    al cerrarse, vuelve al botón desde donde se abrió. Un solo vigilante para todas, sin tocar cada botón */
 document.querySelectorAll(".crave").forEach(pantalla=>{
   let desde=null; /* el botón que la abrió */

@@ -2,6 +2,11 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2027-01-01-solo-quiero-dormir", titulo:"Solo quiero dormir", cambios:[
+    "Hay una pantalla nueva para cuando estás agotado y no logras descansar. Es oscura, muestra un paso a la vez y no guarda ni anota nada.",
+    "Se abre desde Noche, desde \"Volver a empezar\" y al final del Modo calma. Si tienes miedo o escuchas cosas, desde ahí mismo pasas al Modo calma.",
+    "El 131 y el *4141 están a la vista, con las señales con las que no hay que acostarse a esperar."
+  ]},
   {id:"2027-01-01-volver-de-a-uno", titulo:"Después de una recaída, todo más corto y más cerca", cambios:[
     "Al reiniciar el Día 0, la pantalla te lleva directo a \"Volver a empezar\". Ahora muestra un solo cuidado a la vez, con \"Hecho\" y \"Ahora no, otro\". La lista completa sigue ahí, plegada.",
     "El contador vuelve a 0, pero Hoy te recuerda cuántos de los últimos 30 días fueron sin consumir. Los hitos que ya habías alcanzado quedan con borde verde.",

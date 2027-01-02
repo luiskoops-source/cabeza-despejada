@@ -147,6 +147,22 @@ const path = require("path");
   await pagina.click('[data-tab="noche"]'); await pagina.click("#nocheCalma"); await pagina.waitForTimeout(200);
   if (!(await pagina.isVisible("#calma"))) errores.push("El Modo calma no abre desde Noche");
   await pagina.click("#closeCalma");
+  /* 5b-1. Solo quiero dormir: abre desde Noche, va de a un paso, no anota nada, y el Modo calma se abre encima y vuelve aquí */
+  const antesDormir = await pagina.evaluate(() => JSON.parse(localStorage.getItem("cd.v1")).events.length);
+  await pagina.click("#openDormir"); await pagina.waitForTimeout(150);
+  if (!(await pagina.isVisible("#dormir"))) errores.push("Solo quiero dormir no abre desde Noche");
+  if (!(await pagina.isVisible('#dormirAlarma a[href="tel:131"]')) || !(await pagina.isVisible('#dormirAlarma a[href="tel:*4141"]'))) errores.push("Solo quiero dormir no muestra cómo llamar al 131 y al *4141");
+  const paso1 = await pagina.textContent("#dormirTexto");
+  await pagina.click("#dormirOtro");
+  if ((await pagina.textContent("#dormirTexto")) === paso1) errores.push("Solo quiero dormir no cambia de paso con Ahora no, otro");
+  for (let i = 0; i < 5; i++) await pagina.click("#dormirHecho");
+  if (await pagina.isVisible("#dormirHecho") || !/cerrar los ojos/.test(await pagina.textContent("#dormirTexto"))) errores.push("Solo quiero dormir no llega al final: un paso saltado debe volver una sola vez");
+  if ((await pagina.evaluate(() => JSON.parse(localStorage.getItem("cd.v1")).events.length)) !== antesDormir) errores.push("Solo quiero dormir anotó algo en el historial");
+  await pagina.click("#dormirMiedo"); await pagina.waitForTimeout(150);
+  await pagina.click("#closeCalma");
+  if (!(await pagina.isVisible("#dormir")) || (await pagina.evaluate(() => document.body.style.overflow)) !== "hidden") errores.push("Al salir del Modo calma no se vuelve a Solo quiero dormir");
+  await pagina.click("#dormirCerrar");
+  if (await pagina.isVisible("#dormir") || (await pagina.evaluate(() => document.body.style.overflow)) !== "") errores.push("Solo quiero dormir no se cierra");
   /* 5c. Escuchar: hay botones de parlante si el navegador tiene voz */
   const conVoz = await pagina.evaluate(() => "speechSynthesis" in window);
   if (conVoz) { const nb = await pagina.evaluate(() => document.querySelectorAll(".leer").length); if (nb < 5) errores.push("Faltan botones de Escuchar: " + nb); }
