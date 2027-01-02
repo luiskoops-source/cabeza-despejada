@@ -913,3 +913,20 @@ html{scroll-padding-top:72px}
 /* Al abrir, el contenido entra suave en vez de aparecer de golpe */
 @media (prefers-reduced-motion:no-preference){ .lista details[open]>:not(summary){animation:aparece .25s ease-out} }
 @media (prefers-reduced-motion:reduce){ .barra-titulo,.tabs button span.i::before,.lista summary::after{transition:none} }
+
+/* ---------- Después de una recaída ---------- */
+/* Lo que sigue contando: una pastilla suave dentro de la tarjeta de los días, para que no se lea solo el 0 */
+.hero-sigue{clear:both;font-size:var(--letra-15);line-height:1.4;background:rgba(255,255,255,.14);border-radius:var(--esq-12);padding:var(--esp-8) var(--esp-12)}
+.hero-sigue b{font-family:var(--display);font-size:var(--letra-18)}
+/* Hitos de una racha anterior: borde verde entero, sin relleno (lleno = de esta cuenta, punteado = el que viene) */
+.hero-hitos .hito.antes:not(.sigue){border-color:#b9db6a;color:#fff}
+/* La tarjeta Volver a empezar: el cuidado de ahora va en su propia caja, para que sea lo primero que se lee */
+.volver-paso{display:flex;flex-direction:column;gap:var(--esp-12);background:var(--accent-soft);border-radius:var(--esq-12);padding:var(--esp-12)}
+.volver-paso .paso-texto{margin:0 0 var(--esp-4);min-height:0}
+.volver-paso .muted{color:var(--fg)}
+.volver-paso .pill{background:var(--surface)}
+.volver-paso .ghost{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+#volverCuidado:focus{outline:none}
+#volver>details:not(.aparte){margin:calc(-1*var(--esp-4)) 0}
+/* Recién después de un consumo no es momento de celebrar: se guardan los fuegos artificiales y la cuenta de Año Nuevo */
+.volviendo #guirnalda,.volviendo #cuentaAno{display:none}

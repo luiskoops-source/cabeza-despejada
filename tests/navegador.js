@@ -317,6 +317,25 @@ const path = require("path");
   if (!(await pagina.isVisible("#volver"))) errores.push("Tras una recaída no aparece Volver a empezar");
   const total = Number(await pagina.textContent("#volverTotal"));
   if (!(total >= 9)) errores.push("La recaída borró los días limpios anteriores: " + total);
+  /* 6c0. Volver a empezar: la pantalla baja hasta la tarjeta, muestra un cuidado a la vez y lo marcado se guarda en la lista completa */
+  await pagina.waitForTimeout(1200);
+  const arribaVolver = await pagina.evaluate(() => document.getElementById("volver").getBoundingClientRect().top);
+  if (arribaVolver < 0 || arribaVolver > 200) errores.push("Al reiniciar el Día 0, la pantalla no baja hasta Volver a empezar: " + Math.round(arribaVolver));
+  if (await pagina.isVisible("#volverList")) errores.push("La lista completa de cuidados debería partir plegada");
+  const primero = await pagina.textContent("#volverTexto");
+  await pagina.click("#volverOtro");
+  const segundo = await pagina.textContent("#volverTexto");
+  if (primero === segundo) errores.push("\"Ahora no, otro\" no cambia el cuidado");
+  await pagina.click("#volverHecho");
+  if (!/^1 de 8/.test(await pagina.textContent("#volverCount")) || (await pagina.textContent("#volverTexto")) === segundo) errores.push("\"Hecho\" no marca el cuidado ni pasa al siguiente");
+  if ((await pagina.evaluate(() => JSON.parse(localStorage.getItem("cd.v1")).volverOk.length)) !== 1) errores.push("El cuidado marcado no quedó guardado");
+  if (!(await pagina.isVisible('#volver a[href="tel:131"]'))) errores.push("En Volver a empezar falta el 131 a la vista");
+  for (let i = 0; i < 7; i++) await pagina.click("#volverHecho");
+  if (await pagina.isVisible("#volverHecho") || !/Listo/.test(await pagina.textContent("#volverCount"))) errores.push("Con todos los cuidados hechos, la tarjeta no dice Listo");
+  /* 6c00. El 0 no va solo: la tarjeta principal dice cuántos de los últimos 30 días fueron sin consumir y marca los hitos ya logrados */
+  if (!(await pagina.isVisible("#sigueContando")) || !(Number(await pagina.textContent("#sigueContando b")) >= 9)) errores.push("Tras una recaída, la tarjeta principal no muestra lo que sigue contando");
+  if (!(await pagina.evaluate(() => document.querySelectorAll("#hitoRow .antes").length >= 2))) errores.push("Los hitos de la racha anterior no quedan marcados");
+  if (await pagina.evaluate(() => getComputedStyle(document.getElementById("guirnalda")).display !== "none")) errores.push("Tras una recaída siguen los adornos de las fiestas");
   /* 6c-. El cactus de la portada tampoco se achica con la recaída: crece desde el primer Día 0, no desde el último */
   await pagina.reload(); await pagina.waitForTimeout(300);
   const tamano = await pagina.evaluate(() => { const m = (document.getElementById("cactusCrece").getAttribute("transform") || "").match(/scale\(([\d.]+)\)/); return m ? Number(m[1]) : 0; });

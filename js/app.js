@@ -150,7 +150,7 @@ function renderHoy(){
   renderHitos(d);
   renderLoQueViene(d);
   renderHistoria();
-  renderLive(); renderPledge(); renderSolo(); renderBuenaDelDia(); renderFiestas(); renderVolver(d);
+  renderLive(); renderPledge(); renderSolo(); renderBuenaDelDia(); renderFiestas(); renderVolver(d); renderSigueContando(d);
   checkCelebra(d);
   renderQuiz();
   renderReduccion();
@@ -244,7 +244,7 @@ setInterval(renderLive,1000);
 function renderPledge(){
   const done=S.pledgeDate===todayStr();
   $("pledgeBtn").classList.toggle("done",done);
-  $("pledgeTxt").textContent=done?"Hoy me comprometí. Un día a la vez.":(S.modo==="reducir"?"Hoy me comprometo a respetar mi meta":"Hoy me comprometo a no consumir");
+  $("pledgeTxt").textContent=done?"Hoy me comprometí. Un día a la vez.":(S.modo==="reducir"?"Hoy me comprometo a respetar mi meta":S.events.some(e=>e.type==="relapse"&&todayStrDe(e.ts)===todayStr())?"Por lo que queda de hoy, no sigo":"Hoy me comprometo a no consumir"); /* si hoy ya hubo un consumo, el compromiso es parar aquí */
 }
 /* Si ya te comprometiste hoy, el botón igual responde: un pequeño latido y una frase de ánimo (antes no hacía nada y parecía roto) */
 const frasesCompromisoHecho=["Ya está guardado. Hoy sigue contando.","Tu compromiso de hoy sigue en pie.","Un día a la vez. Este ya lo estás haciendo.","Mañana se renueva. Por hoy, ya está."];
@@ -264,7 +264,7 @@ $("reiniciarHoy").onclick=()=>{
   const el=$("reiniciarHoy");
   if(el.dataset.confirm!=="1"){ el.dataset.confirm="1"; el.textContent="Toca de nuevo para reiniciar"; setTimeout(()=>{ el.dataset.confirm=""; el.textContent="Consumí. Reiniciar mi Día 0"; },4000); return; }
   el.dataset.confirm=""; el.textContent="Consumí. Reiniciar mi Día 0";
-  S.pledgeDate=null; registerRelapse("");
+  S.pledgeDate=null; registerRelapse(""); irAVolver();
 };
 
 /* ---------- No estás solo: una frase por día ---------- */
@@ -283,30 +283,80 @@ function renderSolo(){ const d=daysSince("2020-01-01"); /* días en hora local: 
 
 /* ---------- Volver a empezar ---------- */
 /* Cuidados para las 48 horas después de un consumo. Sin dosis ni formas de uso: solo cuidarse. */
+/* El orden importa: la tarjeta los muestra de a uno, de lo más urgente a lo que puede esperar a mañana.
+   atajo y abre (opcionales): un botón que lleva a algo que ya existe en la app para hacer ese cuidado. */
 const VOLVER=[
-  {id:"dormir",t:"Dormir esta noche, aunque sea temprano",por:"El sueño es lo que más rápido devuelve la calma y baja la paranoia."},
+  {id:"noseguir",t:"No seguir, ni mezclar con alcohol o pastillas",por:"Ahora es cuando la cabeza más empuja a terminar lo que queda. El alcohol con pastillas para dormir o para la ansiedad puede frenar la respiración. ¿Dudas con tus remedios? Salud Responde atiende a toda hora: 600 360 7777.",atajo:"Me cuesta parar: abrir Modo ganas",abre:()=>$("openCrave").click()},
   {id:"comer",t:"Comer algo y tomar agua",por:"Después de consumir el cuerpo queda deshidratado y con el azúcar baja."},
-  {id:"noseguir",t:"No seguir ni mezclar con alcohol",por:"Las primeras horas son cuando la cabeza más empuja a terminar lo que queda."},
+  {id:"dormir",t:"Dormir esta noche, aunque sea temprano",por:"El sueño es lo que más rápido devuelve la calma y baja la paranoia.",atajo:"Respirar 4\u20117\u20118 para dormir",abre:()=>$("openRespira").click()},
+  {id:"hablar",t:"Hablar con alguien o llamar al 1412",por:"Es gratis y anónimo. Contarlo le quita fuerza a la culpa. Si aparecen ideas de hacerte daño, el *4141 atiende a toda hora.",atajo:"Ver mensajes listos para copiar",abre:()=>{ $("volverContar").open=true; irHasta($("volverContar"),{behavior:suave(),block:"start"}); }},
   {id:"contacto",t:"Borrar o bloquear el contacto",por:"Alejar la señal es lo que más ayuda los días siguientes."},
-  {id:"hablar",t:"Hablar con alguien o llamar al 1412",por:"Es gratis y anónimo. Contarlo le quita fuerza a la culpa. Si aparecen ideas de hacerte daño, el *4141 atiende a toda hora."},
+  {id:"anotar",t:"Anotar en Registro qué pasó antes",por:"No para culparte: para reconocer la señal la próxima vez.",atajo:"Abrir Registro",abre:()=>irA("registro")},
   {id:"separar",t:"Si hiciste algo que te avergüenza, separar lo que hiciste de quién eres",por:"La vergüenza a solas empuja a volver a consumir. Mira el hecho y qué puedes reparar, sin convertirlo en una sentencia sobre ti."},
-  {id:"bajon",t:"Si sientes que nunca vas a salir, recordar que es el bajón",por:"Después de días sin dormir, la cabeza queda sin lo que necesita para sentirse bien y todo se ve definitivo. No es la verdad sobre ti. Si antes estuviste un tiempo sin consumir, eso sigue siendo tuyo."},
-  {id:"anotar",t:"Anotar en Registro qué pasó antes",por:"No para culparte: para reconocer la señal la próxima vez."}
+  {id:"bajon",t:"Si sientes que nunca vas a salir, recordar que es el bajón",por:"Después de días sin dormir, la cabeza queda sin lo que necesita para sentirse bien y todo se ve definitivo. No es la verdad sobre ti. Si antes estuviste un tiempo sin consumir, eso sigue siendo tuyo.",atajo:"Ver qué viene estos días",abre:()=>irHasta($("loQueViene"),{behavior:suave(),block:"start"})}
 ];
+/* Con "reducir movimiento" activado en el teléfono, la pantalla salta al lugar en vez de deslizarse */
+const suave=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
 function renderVolver(d){
   /* Se muestra si hay un consumo registrado en el Día 0 actual y pasaron 2 días o menos */
   const hubo=S.day0&&S.events.some(e=>e.type==="relapse"&&todayStrDe(e.ts)===S.day0);
-  $("volver").hidden=!(hubo&&d<=2);
-  if($("volver").hidden) return;
+  const ver=!!hubo&&d<=2;
+  $("volver").hidden=!ver;
+  document.body.classList.toggle("volviendo",ver); /* mientras tanto, los fuegos artificiales y la cuenta de Año Nuevo se guardan (css) */
+  if(!ver) return;
   /* La lista se reinicia con cada Día 0 nuevo */
   if(S.volverDia!==S.day0){ S.volverDia=S.day0; S.volverOk=[]; save(); }
-  const acum=C.limpiosAcumulados(S.events,S.day0,30,undefined,S.inicio);
-  $("volverMes").textContent=acum.enVentana;
-  $("volverTotal").textContent=acum.total;
-  $("volverCount").textContent=S.volverOk.length+" de "+VOLVER.length;
+  const total=C.limpiosAcumulados(S.events,S.day0,30,undefined,S.inicio).total;
+  $("volverTotal").textContent=total; $("volverNumeros").hidden=!total;
+  $("volverRacha").textContent=C.rachaMasLarga(S.events,S.day0,undefined,S.inicio);
   $("volverList").innerHTML=VOLVER.map(x=>{ const on=S.volverOk.includes(x.id); return `<div class="salir ${on?"on":""}"><input type="checkbox" id="volver-${x.id}" ${on?"checked":""}><label for="volver-${x.id}"><span class="small"><b>${esc(x.t)}</b></span><span class="small muted">${esc(x.por)}</span></label></div>`; }).join("");
   renderCorte();
-  $("volverList").querySelectorAll("input").forEach(i=>i.onchange=()=>{ const id=i.id.replace("volver-",""); S.volverOk=i.checked?S.volverOk.concat(id):S.volverOk.filter(x=>x!==id); save(); renderVolver(d); });
+  mostrarCuidado();
+  $("volverList").querySelectorAll("input").forEach(i=>i.onchange=()=>{ marcarCuidado(i.id.replace("volver-",""),i.checked); $(i.id).focus(); });
+}
+/* ---------- Un cuidado a la vez ---------- */
+/* cuidadoActual: el que se ve ahora. Lo hecho se guarda en S.volverOk (el mismo lugar que usa la lista completa);
+   "Ahora no, otro" no guarda nada: pasa al siguiente pendiente y al final da la vuelta */
+let cuidadoActual=null;
+const cuidadosPendientes=()=>VOLVER.filter(x=>!S.volverOk.includes(x.id));
+function mostrarCuidado(){
+  const faltan=cuidadosPendientes();
+  const x=faltan.find(y=>y.id===cuidadoActual)||faltan[0]||null;
+  cuidadoActual=x?x.id:null;
+  const hechos=VOLVER.length-faltan.length;
+  $("volverCount").textContent=x?hechos+" de "+VOLVER.length+" hechos":"Listo ✓"; $("volverCount").hidden=!hechos;
+  $("volverTexto").textContent=x?x.t:"Ya te cuidaste en todo lo de esta lista.";
+  $("volverPor").textContent=x?x.por:"Por ahora no falta nada más. Descansa: mañana seguimos desde aquí.";
+  $("volverHecho").hidden=!x;
+  $("volverOtro").hidden=faltan.length<2;
+  $("volverAtajo").hidden=!(x&&x.atajo);
+  if(x&&x.atajo){ $("volverAtajo").textContent=x.atajo; $("volverAtajo").onclick=x.abre; }
+}
+function marcarCuidado(id,hecho){
+  S.volverOk=hecho?S.volverOk.filter(x=>x!==id).concat(id):S.volverOk.filter(x=>x!==id);
+  save(); renderVolver(diasSobrio());
+}
+/* Al marcar uno, el siguiente pendiente es el que venía después en la lista, no el primero que se saltó */
+function siguienteCuidado(){
+  const i=VOLVER.findIndex(x=>x.id===cuidadoActual), vuelta=VOLVER.slice(i+1).concat(VOLVER.slice(0,i+1));
+  const x=vuelta.find(y=>!S.volverOk.includes(y.id)&&y.id!==cuidadoActual);
+  return x?x.id:null;
+}
+$("volverHecho").onclick=()=>{ const hecho=cuidadoActual, sigue=siguienteCuidado(); cuidadoActual=sigue; marcarCuidado(hecho,true); toast("Guardado ✓"); if(!sigue) $("volverCuidado").focus({preventScroll:true}); };
+$("volverOtro").onclick=()=>{ cuidadoActual=siguienteCuidado()||cuidadoActual; mostrarCuidado(); };
+document.querySelectorAll("[data-copiar-texto]").forEach(b=>b.onclick=()=>copyText($(b.dataset.copiarTexto).textContent));
+/* Después de registrar un consumo, la pantalla baja sola hasta los cuidados: antes quedaban lejos y podían no verse */
+function irAVolver(){
+  irA("hoy");
+  setTimeout(()=>{ if(!$("volver").hidden) $("volver").scrollIntoView({behavior:suave(),block:"start"}); },60);
+}
+/* Lo que sigue contando: con el contador de vuelta en pocos días, la tarjeta principal recuerda los días sin consumir del último mes.
+   Aparece solo si hubo una recaída y ese número es mayor que el contador. Deja de verse cuando el contador lo alcanza. */
+function renderSigueContando(d){
+  const hubo=S.events.some(e=>e.type==="relapse"), n=C.limpiosAcumulados(S.events,S.day0,30,undefined,S.inicio).enVentana;
+  const ver=!!S.day0&&S.modo!=="reducir"&&hubo&&n>d;
+  $("sigueContando").hidden=!ver;
+  if(ver) $("sigueContando").innerHTML=`<b>${n}</b> de los últimos 30 días sin consumir. ${n===1?"Ese sigue siendo tuyo.":"Siguen siendo tuyos."}`;
 }
 $("volverCalma").onclick=()=>$("openCalma").click();
 
@@ -446,12 +496,14 @@ function renderHitos(d){
   $("heroAvance").hidden=!siguiente;
   if(siguiente) $("heroAvance").firstElementChild.style.width=Math.round((d-previo)/(siguiente-previo)*100)+"%";
   $("cactusText").textContent=d<7?"A los 7 días, a tu cactus le sale un brote.":d<30?"A los 30 días se abre la flor de tu cactus.":d<90?"A los 90 días, tu cactus florece entero.":"Tu cactus está florecido entero.";
-  $("hitoRow").innerHTML=C.HITOS.map(x=>`<span class="hito ${d>=x?"on":x===siguiente?"sigue":""}" title="${x} ${x===1?"día":"días"}">${x}</span>`).join("");
+  /* "antes": hitos que la persona ya alcanzó en una racha anterior. Una recaída no los borra: quedan con el borde verde */
+  const mejor=C.rachaMasLarga(S.events,S.day0,undefined,S.inicio), antes=C.HITOS.filter(x=>x<=mejor&&x>d).pop();
+  $("hitoRow").innerHTML=C.HITOS.map(x=>`<span class="hito ${d>=x?"on":(x===siguiente?"sigue ":"")+(x<=mejor?"antes":"")}" title="${x} ${x===1?"día":"días"}${x<=mejor&&x>d?", ya lo lograste antes":""}">${x}</span>`).join("");
   /* Singular o plural según el número: "1 día", "4 días"; y el hito de 1 día se nombra "el primer hito" */
   const ultimo=h.ultimo?`Último hito: ${h.ultimo} ${h.ultimo===1?"día":"días"}. `:"";
   const faltan=h.faltan===1?"Falta 1 día":`Faltan ${h.faltan} días`;
   const meta=h.proximo===1?"el primer hito":`los ${h.proximo}`;
-  $("hitoText").textContent=h.proximo?`${ultimo}${faltan} para ${meta}.`:"Pasaste todos los hitos. Ahora cada día es tuyo.";
+  $("hitoText").textContent=h.proximo?`${ultimo}${faltan} para ${meta}.${antes?` Ya conoces el camino: antes llegaste a ${antes===1?"1 día":"los "+antes}.`:""}`:"Pasaste todos los hitos. Ahora cada día es tuyo.";
 }
 
 /* ---------- Celebración de hito ---------- */
@@ -1484,7 +1536,7 @@ document.querySelectorAll("[data-ayudo]").forEach(b=>b.onclick=()=>{
   $("craveCelebra").scrollIntoView({block:"center",behavior:"smooth"});
 });
 $("craveCelebraOk").onclick=closeCrave;
-$("craveLost").onclick=()=>{ registerRelapse("Desde modo ganas"); closeCrave(); };
+$("craveLost").onclick=()=>{ registerRelapse("Desde modo ganas"); closeCrave(); irAVolver(); };
 
 /* ---------- Modo calma ---------- */
 let bIntC=null;

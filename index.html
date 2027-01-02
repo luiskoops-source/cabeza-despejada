@@ -188,6 +188,8 @@
     <div class="hero-num"><span id="days">0</span><span class="hero-unit" id="daysLabel">días</span></div>
     <p class="hero-live num" id="liveTime"></p>
     <p class="hero-sub" id="sinceText"></p>
+    <!-- Después de una recaída: lo que sigue contando. El número grande vuelve a 0, esto no (js/app.js, renderSigueContando) -->
+    <p class="hero-sigue" id="sigueContando" hidden></p>
     <div class="soloDejar">
       <div class="hitos hero-hitos" id="hitoRow"></div>
       <div class="hero-avance" id="heroAvance" aria-hidden="true"><i></i></div>
@@ -211,15 +213,7 @@
     <p class="small">Cuando lleguen las ganas, toca <b>Tengo ganas de consumir</b>. Eso es lo principal.</p>
     <p class="small muted">Lo demás está guardado en apartados con una <b>flecha</b>. Ábrelos solo si los necesitas.</p>
   </div>
-  <!-- Para este momento: las tres herramientas en una fila compacta (estilo en css/estilos.css, .herramientas) -->
-  <div class="herramientas" role="group" aria-labelledby="herramientasTitulo">
-    <p class="eyebrow" id="herramientasTitulo">Para este momento</p>
-    <button class="herramienta" id="openRespira" type="button" data-respira="478"><svg class="ic" aria-hidden="true"><use href="#ic-viento"/></svg><b>Respirar 4&#8209;7&#8209;8</b><span>ansiedad, ganas, dormir</span></button>
-    <button class="herramienta" id="openRato" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-taza"/></svg><b>Un rato contigo</b><span>aburrimiento, soledad</span></button>
-    <button class="herramienta" id="openDiscusion" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-globos"/></svg><b>Después de una discusión</b><span>familia, pareja</span></button>
-  </div>
-
-  <!-- Volver a empezar: aparece solo los 2 primeros días después de registrar un consumo -->
+  <!-- Volver a empezar: aparece solo los 2 primeros días después de registrar un consumo, justo bajo el botón de ganas -->
   <div class="card volver" id="volver" hidden>
     <!-- El mismo dibujo de la portada, reutilizado con <use> (no se copia de nuevo) -->
     <div class="volver-abrazo">
@@ -230,14 +224,44 @@
         <h2>Esto no te deja en cero</h2>
       </div>
     </div>
-    <p class="small">Una recaída es una púa del cactus: duele, y es parte del camino. El salchicha es el tiempo y la paciencia: no suelta el abrazo, y lo que juntaste sigue ahí.</p>
-    <div class="tiles">
-      <div class="tile"><div class="v num" id="volverMes">0</div><div class="l">días sin consumir en los últimos 30</div></div>
-      <div class="tile"><div class="v num" id="volverTotal">0</div><div class="l">días sin consumir desde que usas la app</div></div>
+    <p class="small">Una recaída es una púa del cactus: duele, y es parte del camino. Un consumo no borra los días anteriores: tu cerebro los vivió igual.</p>
+    <!-- Un cuidado a la vez, igual que en el Modo ganas: después de consumir cuesta leer una lista larga (js/app.js, mostrarCuidado).
+         "Hecho" lo marca en la lista completa, que sigue plegada más abajo. "Ahora no, otro" solo muestra el siguiente. -->
+    <div class="volver-paso" id="volverPaso">
+      <p class="eyebrow">Ahora, solo esto <span class="pill" id="volverCount"></span></p>
+      <div id="volverCuidado" role="status" aria-live="polite" tabindex="-1">
+        <p class="paso-texto" id="volverTexto"></p>
+        <p class="small muted" id="volverPor"></p>
+      </div>
+      <div class="row">
+        <button class="primary" type="button" id="volverHecho">Hecho</button>
+        <button class="ghost" type="button" id="volverOtro">Ahora no, otro</button>
+      </div>
+      <!-- Solo en algunos cuidados: abre lo que ya existe en la app para hacerlo -->
+      <button class="ghost" type="button" id="volverAtajo" hidden></button>
     </div>
-    <p class="small">La voz que dice "ya da igual, sigue" es la adicción hablando con tu voz. Un consumo no borra los días anteriores: tu cerebro los vivió igual.</p>
-    <p class="eyebrow">Las próximas 48 horas <span class="pill" id="volverCount"></span></p>
-    <div class="stack" id="volverList"></div>
+    <details id="volverTodos"><summary class="small">Ver todos los cuidados para 48 horas</summary><div class="stack" id="volverList"></div></details>
+    <!-- Siempre a la vista: las mismas señales de "Cuándo llamar al 131 sin pensarlo" (Ayuda) -->
+    <div class="contact"><div><div class="eyebrow">Dolor en el pecho, latidos que no bajan, convulsiones o mucha confusión: llama sin pensarlo</div><b>131</b></div><button data-copy="131">Copiar</button></div>
+    <button class="ghost" id="volverCalma">Me siento paranoico o raro</button>
+    <!-- Lo avanzado. Si todavía no hay días que mostrar, no aparece un 0 (js/app.js, renderVolver) -->
+    <div class="tiles" id="volverNumeros">
+      <div class="tile"><div class="v num" id="volverTotal">0</div><div class="l">días sin consumir desde que usas la app</div></div>
+      <div class="tile"><div class="v num" id="volverRacha">0</div><div class="l">días, tu racha más larga</div></div>
+    </div>
+    <!-- Contárselo a alguien: mensajes listos. La app no los envía ni los guarda -->
+    <details class="aparte" id="volverContar"><summary class="small">Contárselo a alguien: mensajes listos</summary>
+      <div class="stack">
+        <p class="small muted">Copia el que te sirva y pégalo donde quieras. La app no lo envía ni lo guarda.</p>
+        <p class="small"><b>A alguien de confianza</b></p>
+        <p class="fact" id="contarAmigo">Hola. Tuve una recaída y no quiero guardármelo. No tienes que resolver nada. ¿Me acompañas un rato, aunque sea por aquí?</p>
+        <div class="row"><button class="ghost" type="button" data-copiar-texto="contarAmigo">Copiar mensaje</button></div>
+        <p class="small"><b>Para pedir hora con un profesional</b></p>
+        <p class="fact" id="contarHora">Hola. Quiero pedir una hora. Estoy intentando dejar una sustancia, tuve una recaída hace poco y necesito ayuda para seguir. ¿Qué horas tienen disponibles?</p>
+        <div class="row"><button class="ghost" type="button" data-copiar-texto="contarHora">Copiar mensaje</button></div>
+        <div class="contact"><div><div class="eyebrow">SENDA te orienta sobre dónde pedir ayuda, gratis y anónimo</div><b>1412</b></div><button data-copy="1412">Copiar</button></div>
+      </div>
+    </details>
     <!-- Corté a tiempo: aparte y opcional. Registra que la persona paró antes de terminar (lógica en js/app.js, renderCorte) -->
     <div class="aparte" id="corteBox">
       <p class="small"><b>¿Paraste antes de terminar?</b> Botar lo que quedaba o no comprar más en plena noche es de lo más difícil que hay. Si lo hiciste, márcalo (opcional): también es avanzar.</p>
@@ -245,7 +269,14 @@
       <p class="small muted" id="corteEstado" role="status"></p>
     </div>
     <button class="ghost" id="volverLeer">Leer "Si recaíste": sin culpa, con calma</button>
-    <button class="ghost" id="volverCalma">Me siento paranoico o raro: abrir Modo calma</button>
+  </div>
+
+  <!-- Para este momento: las tres herramientas en una fila compacta (estilo en css/estilos.css, .herramientas) -->
+  <div class="herramientas" role="group" aria-labelledby="herramientasTitulo">
+    <p class="eyebrow" id="herramientasTitulo">Para este momento</p>
+    <button class="herramienta" id="openRespira" type="button" data-respira="478"><svg class="ic" aria-hidden="true"><use href="#ic-viento"/></svg><b>Respirar 4&#8209;7&#8209;8</b><span>ansiedad, ganas, dormir</span></button>
+    <button class="herramienta" id="openRato" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-taza"/></svg><b>Un rato contigo</b><span>aburrimiento, soledad</span></button>
+    <button class="herramienta" id="openDiscusion" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-globos"/></svg><b>Después de una discusión</b><span>familia, pareja</span></button>
   </div>
 
   <!-- Compromiso del día: un toque -->

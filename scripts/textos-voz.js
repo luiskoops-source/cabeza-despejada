@@ -44,6 +44,11 @@ const orden=(pantalla,id)=>pantalla==="s-ayuda"||!pantalla||pantalla==="s-noche"
     if(i===0) await p.reload();
     if(await p.isVisible("#welcome")){ await p.selectOption("#welcomeSust","cocaina"); await p.fill("#welcomeDay0","2026-12-01"); await p.check("#welcomeEdad"); await p.click("#welcomeGo"); await p.waitForTimeout(150); }
     todo=todo.concat(await leer());
+    if(i===0){ /* Volver a empezar solo existe después de registrar un consumo: se anota uno de ejemplo, con todos los cuidados hechos, para leer la tarjeta completa */
+      await p.evaluate(()=>{ const s=JSON.parse(localStorage.getItem("cd.v1")), a=new Date(), hoy=a.toLocaleDateString("sv-SE");
+        s.inicio=s.day0; s.day0=hoy; s.events=[{type:"relapse",ts:a.toISOString(),did:"",trig:""}]; s.volverDia=hoy; s.volverOk=["noseguir","comer","dormir","hablar","contacto","anotar","separar","bajon"]; localStorage.setItem("cd.v1",JSON.stringify(s)); });
+      await p.reload(); todo=todo.concat(await leer());
+    }
     for(const [pantalla,id,k,t] of todo){
       if(!/\p{L}{2}/u.test(t)&&!/^(\*4141|1412|1455|131|133|149|600 360 7777)$/.test(t)) continue; /* de los números sueltos, solo los teléfonos de ayuda */
       if(id==="cuentanCard"&&i>=7&&!frases.has(k)) continue; /* las historias que rotan son muy largas: se graban las de la semana */

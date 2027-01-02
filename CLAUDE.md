@@ -19,6 +19,7 @@ Cabeza Despejada es una app anónima de apoyo para dejar o reducir el consumo de
 - Todo lo que la persona escribe o elige muestra que quedó guardado (un "Guardado", un "Listo ✓" o un resumen). Si se guarda solo, se dice.
 - Cada tarjeta tiene un solo propósito claro. Lo opcional va aparte (separado con una línea) y dice que es opcional; nunca parece un paso que falta.
 - La app puede enganchar (decisión del dueño, 25 de diciembre de 2026): que dé ganas de volver con belleza, el cactus que crece y algo nuevo cada día.
+- Después de registrar un consumo, menos es todavía más: un cuidado a la vez (`VOLVER` en js/app.js), lo urgente primero, el 131 a la vista y nada de celebraciones (clase `volviendo` en body). El 0 nunca va solo: la tarjeta principal muestra lo que sigue contando.
 - Un botón dice lo que hace. No hay botones que lleven a otra cosa sin explicar por qué están ahí.
 - Nada tapa un botón: Kay y Floy, avisos y pantallas completas no se pisan (revisar z-index y momentoTranquilo en js/paseo.js).
 - Probar a 360 px de ancho, en modo claro y oscuro: sin cortes raros, sin scroll horizontal, con contraste suficiente.

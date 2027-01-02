@@ -2,6 +2,13 @@
    La primera de la lista es la más reciente. Ya no aparecen como tarjeta en Hoy.
    Al publicar algo que se note, se agrega una entrada arriba con un id nuevo (la fecha sirve). */
 window.NOVEDADES=[
+  {id:"2027-01-01-volver-de-a-uno", titulo:"Después de una recaída, todo más corto y más cerca", cambios:[
+    "Al reiniciar el Día 0, la pantalla te lleva directo a \"Volver a empezar\". Ahora muestra un solo cuidado a la vez, con \"Hecho\" y \"Ahora no, otro\". La lista completa sigue ahí, plegada.",
+    "El contador vuelve a 0, pero Hoy te recuerda cuántos de los últimos 30 días fueron sin consumir. Los hitos que ya habías alcanzado quedan con borde verde.",
+    "Hay dos mensajes listos para copiar: uno para alguien de confianza y otro para pedir hora con un profesional. La app no los envía ni los guarda.",
+    "El 131 queda a la vista con sus señales de alarma, y se agregó un aviso sobre mezclar alcohol con pastillas.",
+    "Esos días se guardan los fuegos artificiales de Año Nuevo, y el compromiso dice \"Por lo que queda de hoy, no sigo\"."
+  ]},
   {id:"2026-12-31-cuenta-regresiva", titulo:"Cuenta regresiva para el Año Nuevo", cambios:[
     "El 31 de diciembre, arriba de Hoy hay un reloj que baja segundo a segundo hasta las 00:00 de Chile. A medianoche cambia solo a \"Feliz 2027\".",
     "Esa noche, la línea \"Año Nuevo\" parte abierta, con el plan para la noche a la vista."
